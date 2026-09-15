@@ -1,0 +1,176 @@
+# Bar Parameters Reference
+
+**Purpose:** the complete vocabulary of parameters that apply to a **bar**, plus the `GLOBAL`
+parameters that apply to the whole library.
+
+Related: [[Variable-Parameters-Reference]] · [[API-Reference-Bars-and-Variables]]
+
+## Syntax
+
+```c
+TwDefine(" BarName  size='240 400'  alpha=180  iconified=false ");
+TwDefine(" GLOBAL   fontsize=3 ");
+```
+
+- The target is the bar's name, or the literal `GLOBAL` for library-wide settings.
+- Quote names containing spaces: `` TwDefine(" `My Bar` position='10 10' ") ``.
+- Multi-component values are quoted and space-separated: `size='240 400'`, `color='128 64 64'`.
+- Parameter names are case-insensitive; booleans accept `true`/`false` and `1`/`0`.
+- The typed equivalent is `TwSetParam(bar, NULL, "size", TW_PARAM_INT32, 2, values)` — passing
+  `NULL` for the bar targets `GLOBAL`.
+
+![Bar anatomy](images/bar-anatomy.png)
+
+## Appearance
+
+| Parameter | Value | Meaning |
+|---|---|---|
+| `label` | text | Title shown in the bar's title bar. Defaults to the bar's name |
+| `help` | text | Text shown in the help bar when this bar is hovered |
+| `color` | `r g b` (0–255) | Background colour |
+| `alpha` | 0–255 | Background opacity; 0 is fully transparent |
+| `text` | `dark` \| `light` | Text/contrast scheme to use against the background colour |
+
+```c
+TwDefine(" Settings color='40 60 90' alpha=200 text=light ");
+```
+
+![Bar colours](images/bar-colors-alpha.png)
+
+## Geometry
+
+| Parameter | Value | Meaning |
+|---|---|---|
+| `position` | `x y` in pixels | Top-left corner, relative to the window's top-left |
+| `size` | `width height` in pixels | Bar size |
+| `valueswidth` | pixels, or `fit` | Width of the value column; `fit` auto-sizes it to the content |
+| `refresh` | seconds | How often the bar re-reads its variables (e.g. `0.5`) |
+| `resizable` | bool | Allow the user to resize the bar by its corner |
+| `movable` | bool | Allow the user to drag the bar by its title |
+| `contained` | bool | Keep the bar inside the window bounds |
+
+![Position and size](images/bar-position-size.png)
+
+```c
+TwDefine(" Settings position='20 20' size='240 400' valueswidth=fit refresh=0.5 ");
+```
+
+> [!NOTE]
+> `valueswidth=fit` re-measures the widest rendered value each time the bar updates. Variables
+> marked `full_width` are excluded from that measurement — see [[Widgets-and-Layout]].
+
+## Visibility and iconification
+
+| Parameter | Value | Meaning |
+|---|---|---|
+| `visible` | bool | Show or hide the bar entirely |
+| `show` / `hide` | — | Deprecated spellings of `visible=true` / `visible=false` |
+| `iconified` | bool | Collapse the bar to an icon |
+| `iconify` | — | Deprecated spelling of `iconified=true` |
+| `iconifiable` | bool | Whether the user may iconify it |
+
+![Iconified bar](images/bar-iconified.png)
+
+## Stacking
+
+| Parameter | Value | Meaning |
+|---|---|---|
+| `alwaystop` | bool | Keep this bar above all others |
+| `alwaysbottom` | bool | Keep this bar below all others |
+
+## Parameters that are global despite being set on a bar
+
+These are accepted on a bar target but are forwarded to the manager, so they affect **every** bar.
+Setting them via `GLOBAL` is clearer.
+
+`fontsize`, `fontstyle`, `fontresizable`, `iconpos`, `iconalign`, `iconmargin`, `colorscheme`
+
+## `GLOBAL` parameters
+
+| Parameter | Value | Meaning |
+|---|---|---|
+| `fontsize` | `1` \| `2` \| `3` | Small, normal or large font. Resizes existing bars |
+| `fontstyle` | `default` \| `fixed` | Proportional or fixed-width font |
+| `fontresizable` | bool | Whether the user may change the font size from the UI |
+| `fontscaling` | number > 0 | Scale factor applied when the fonts are generated — **before `TwInit()` only**, see below |
+| `colorscheme` | `0` \| `1` | `0` selects the legacy colour scheme, `1` the current one |
+| `contained` | bool | Default `contained` for bars |
+| `buttonalign` | `left` \| `center` \| `right` | Alignment of button labels |
+| `overlap` | bool | Allow bars to overlap the window content area |
+| `iconpos` | `bottomleft`/`bl`, `bottomright`/`br`, `topleft`/`tl`, `topright`/`tr`, and the `lb`/`rb`/`lt`/`rt` spellings | Where iconified bars are parked |
+| `iconalign` | `vertical`/`vert` \| `horizontal`/`horiz` | How iconified bars stack |
+| `iconmargin` | `x y` in pixels | Margin around the icon area |
+| `help` | text | Text shown in the help bar's header |
+
+```c
+TwDefine(" GLOBAL fontsize=3 buttonalign=center iconpos=topright ");
+```
+
+### `fontscaling` — the HiDPI parameter
+
+```c
+TwDefine(" GLOBAL fontscaling=2 ");   /* must come BEFORE TwInit() */
+TwInit(TW_OPENGL_CORE, NULL);
+```
+
+> [!WARNING]
+> `fontscaling` is special-cased at the very top of `TwDefine()` and is honoured **only while the
+> library is uninitialised**. After `TwInit()` has run it is not a recognised parameter at all — the
+> call fails rather than silently doing nothing. Scaling is applied when the font atlases are
+> generated, which happens inside `TwInit()`.
+
+The usual HiDPI recipe is to read the display's content scale from the toolkit and pass it through:
+
+```c
+float sx, sy;
+glfwGetWindowContentScale(window, &sx, &sy);
+if( sx > 1.0f ) {
+    char def[64];
+    snprintf(def, sizeof(def), "GLOBAL fontscaling=%g", (double)sx);
+    TwDefine(def);
+}
+TwInit(TW_OPENGL_CORE, NULL);
+```
+
+Font scaling only affects text size. The framebuffer-pixel sizing of the bars themselves comes from
+`TwWindowSize()` — see [[API-Reference-Management-and-Events]].
+
+## Complete bar parameter index
+
+| Parameter | Value | Scope |
+|---|---|---|
+| `alpha` | 0–255 | bar |
+| `alwaysbottom` | bool | bar |
+| `alwaystop` | bool | bar |
+| `buttonalign` | `left` \| `center` \| `right` | global |
+| `color` | `r g b` | bar |
+| `colorscheme` | `0` \| `1` | global |
+| `contained` | bool | bar / global |
+| `fontresizable` | bool | global |
+| `fontscaling` | number > 0 | global, **pre-`TwInit()` only** |
+| `fontsize` | `1` \| `2` \| `3` | global |
+| `fontstyle` | `default` \| `fixed` | global |
+| `help` | text | bar / global |
+| `hide` | — | deprecated → `visible=false` |
+| `iconalign` | `vertical` \| `horizontal` | global |
+| `iconifiable` | bool | bar |
+| `iconified` | bool | bar |
+| `iconify` | — | deprecated → `iconified=true` |
+| `iconmargin` | `x y` | global |
+| `iconpos` | corner name | global |
+| `label` | text | bar |
+| `movable` | bool | bar |
+| `overlap` | bool | global |
+| `position` | `x y` | bar |
+| `refresh` | seconds | bar |
+| `resizable` | bool | bar |
+| `show` | — | deprecated → `visible=true` |
+| `size` | `width height` | bar |
+| `text` | `dark` \| `light` | bar |
+| `valueswidth` | pixels \| `fit` | bar |
+| `visible` | bool | bar |
+
+---
+
+*Written against commit `902b9f3`. Every parameter listed here was checked against
+`CTwBar_HasAttrib()` in `src/TwBar.c` and `CTwMgr_HasAttrib()` in `src/TwMgr.c`.*

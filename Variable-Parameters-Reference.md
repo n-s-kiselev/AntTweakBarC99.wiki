@@ -1,0 +1,276 @@
+# Variable Parameters Reference
+
+**Purpose:** the complete vocabulary of parameters that can be applied to a variable, either in the
+`def` argument of `TwAddVar*()` / `TwAddButton()` / `TwAddSeparator()` or later with `TwDefine()` /
+`TwSetParam()`.
+
+Related: [[Bar-Parameters-Reference]] · [[API-Reference-Bars-and-Variables]] ·
+[[Widget-Gallery-and-RotoSlider]]
+
+## Syntax
+
+A definition string is a target followed by `name=value` pairs:
+
+```c
+TwDefine(" BarName/VarName  min=0 max=1 step=0.01  label='Opacity' ");
+```
+
+- The target is `` `bar`/`var` ``; in a `def` argument passed to `TwAddVar*()` the target is implied
+  and **omitted** — you write only the parameters.
+- Names containing spaces must be quoted with **single quotes** or back-quotes:
+  `` TwDefine(" `My Bar`/`Sample count` max=500 ") ``.
+- Values containing spaces need single quotes: `label='Rotation speed'`.
+- Several parameters may appear in one call, separated by whitespace.
+- Parameter names are case-insensitive; boolean values accept `true`/`false` and `1`/`0`.
+- A variable name cannot contain a back-quote (`` ` ``).
+
+```c
+/* equivalent ways to say the same thing */
+TwAddVarRW(bar, "Count", TW_TYPE_INT32, &count, " min=1 max=100 label='Sample count' ");
+
+TwAddVarRW(bar, "Count", TW_TYPE_INT32, &count, NULL);
+TwDefine(" Settings/Count min=1 max=100 label='Sample count' ");
+
+TwSetParam(bar, "Count", "min",   TW_PARAM_INT32,   1, &(int){ 1 });
+TwSetParam(bar, "Count", "label", TW_PARAM_CSTRING, 1, "Sample count");
+```
+
+## Parameters common to every variable
+
+Applicable to atoms, groups and struct variables alike.
+
+| Parameter | Value | Meaning |
+|---|---|---|
+| `label` | text | Display text for the row. Defaults to the variable's name |
+| `help` | text | Tooltip text shown in the help bar while hovering |
+| `group` | group name | Puts the variable inside a (possibly new) group |
+| `visible` | bool | Show or hide the row |
+| `show` / `hide` | — | Deprecated spellings of `visible=true` / `visible=false` |
+| `readonly` | bool | Prevent editing; the value is still displayed |
+| `readwrite` | — | Deprecated spelling of `readonly=false` |
+| `order` | integer | Position of the variable within its group |
+| `full_width` | bool | Widget spans the label **and** value columns, with no separate label |
+| `align_right` | bool | Right-align the label within the label column |
+| `align_left` | bool | Left-align the label (the default) |
+
+### Layout parameters in detail
+
+![Label alignment](images/params-label-alignment.png)
+
+`align_left` and `align_right` are two spellings of **one** stored setting, so they are mutually
+exclusive by construction: `align_left=true` is exactly `align_right=false`. Left alignment is the
+default.
+
+Truncation of an over-long label follows the alignment — a left-aligned label keeps its beginning
+and gets a trailing ellipsis, a right-aligned one keeps its end and gets a leading ellipsis:
+
+```text
+align_left    Very long label nam..
+align_right   ..e that will not fit
+```
+
+![full_width](images/params-full-width.png)
+
+`full_width` gives the whole label+value width to the widget itself. It suits buttons, separators
+and wrapped multiline text. A `full_width` variable is excluded from the automatic value-column
+fitting, so a bar containing only such variables gives all its width to them.
+
+```c
+TwAddVarRW(bar, "Notes", TW_TYPE_CDSTRING, &notes, " lines=6 full_width=true ");
+TwAddVarRW(bar, "Red",   TW_TYPE_FLOAT,    &r,     " align_right=true min=0 max=1 step=0.01 ");
+```
+
+## Numeric variables
+
+For `TW_TYPE_CHAR`, the signed/unsigned integer types, `TW_TYPE_FLOAT` and `TW_TYPE_DOUBLE`.
+
+| Parameter | Value | Meaning |
+|---|---|---|
+| `min` | number | Lower bound |
+| `max` | number | Upper bound |
+| `step` | number | Increment per arrow click, per drag unit, and the RotoSlider quantum |
+| `precision` | `-1` … `12` | Digits shown after the decimal point; `-1` restores automatic precision |
+| `hexa` | bool | Display an integer in hexadecimal |
+| `decimal` | — | Deprecated spelling of `hexa=false` |
+
+![Numeric parameters](images/params-min-max-step.png)
+
+Setting both `min` and `max` turns the row into a slider; without them the value is edited
+numerically. `step` also governs how fast dragging changes the value.
+
+```c
+TwAddVarRW(bar, "Zoom",  TW_TYPE_FLOAT, &zoom,  " min=0.1 max=10 step=0.1 precision=2 ");
+TwAddVarRW(bar, "Flags", TW_TYPE_UINT32,&flags, " hexa=true ");
+```
+
+## Boolean variables
+
+| Parameter | Value | Meaning |
+|---|---|---|
+| `true` | text | Label shown in the "on" state (default `1`) |
+| `false` | text | Label shown in the "off" state (default `0`) |
+
+```c
+TwAddVarRW(bar, "Wireframe", TW_TYPE_BOOL32, &wireframe, " true='wire' false='solid' ");
+```
+
+## String variables
+
+For `TW_TYPE_CDSTRING` and `TW_TYPE_CSSTRING(n)`.
+
+| Parameter | Value | Meaning |
+|---|---|---|
+| `lines` | integer ≥ 2 | Turn the field into a multi-line text widget of that many visible rows |
+
+![Multiline text](images/params-multiline-lines.png)
+
+`lines` is rejected with an "unknown type" error on any non-string variable. Each multiline widget
+gets its own scrollbar, and the text wraps to the widget width. Combine with `full_width=true` for
+the widest wrap area.
+
+## Enum variables
+
+| Parameter | Value | Meaning |
+|---|---|---|
+| `enum` | `'0 {Label0}, 1 {Label1}, …'` | Redefine the entries of the variable's enum type |
+
+> [!IMPORTANT]
+> `enum` only works on a variable whose type is **already a registered enum** — one returned by
+> `TwDefineEnum()` or `TwDefineEnumFromString()`. It is rejected on a plain `TW_TYPE_INT32`
+> variable. And because it edits the *type*, it clears and replaces that enum's entries for
+> **every** variable using it.
+
+```c
+TwType modeType = TwDefineEnumFromString("Mode", "Flat,Smooth,Wireframe");
+TwAddVarRW(bar, "Mode", modeType, &mode, NULL);
+
+/* later: relabel the same enum type */
+TwDefine(" Settings/Mode enum='0 {Faceted}, 1 {Smooth}, 2 {Wireframe}' ");
+```
+
+Entries are displayed in ascending value order regardless of the order written. To create an enum in
+the first place, use `TwDefineEnum()` — see [[API-Reference-Types-and-Custom-Types]].
+
+## Buttons and any variable — keyboard shortcuts
+
+| Parameter | Value | Meaning |
+|---|---|---|
+| `key` | key spec | Shortcut that activates a button, or increments a value |
+| `keyincr` | key spec | Shortcut that increments the value (same id as `key`) |
+| `keydecr` | key spec | Shortcut that decrements the value |
+
+A key spec is a key name with optional modifiers: `r`, `SHIFT+r`, `CTRL+ALT+F5`, `Backspace`,
+`Left`, `Home`. The shortcut is shown next to the row.
+
+```c
+TwAddButton(bar, "Reset", ResetCB, NULL, " key=r ");
+TwAddVarRW (bar, "Speed", TW_TYPE_FLOAT, &speed, " keyincr=+ keydecr=- step=0.5 ");
+```
+
+> [!NOTE]
+> Shortcuts only fire when AntTweakBar receives the key — the application must forward it with
+> `TwKeyPressed()`. Use `TwKeyTest()` to ask whether the GUI would consume a key before handling it
+> yourself.
+
+## Groups
+
+Applies to a `group` created by the `group` parameter, and to struct variables.
+
+| Parameter | Value | Meaning |
+|---|---|---|
+| `opened` | bool | Expand or fold the group |
+| `open` / `close` | — | Deprecated spellings of `opened=true` / `opened=false` |
+
+```c
+TwDefine(" Settings/Scene opened=true ");
+```
+
+Two further group parameters, `typeid` and `valptr`, exist for internal struct bookkeeping and are
+not intended for application use.
+
+## Colour variables
+
+For `TW_TYPE_COLOR32`, `TW_TYPE_COLOR3F` and `TW_TYPE_COLOR4F`.
+
+| Parameter | Value | Meaning |
+|---|---|---|
+| `colormode` | `rgb` \| `hls` | Editing mode of the picker |
+| `rgb` / `hls` | — | Deprecated spellings of `colormode=rgb` / `colormode=hls` |
+| `coloralpha` | bool | Show and edit the alpha channel |
+| `alpha` / `noalpha` | — | Deprecated spellings of `coloralpha=true` / `coloralpha=false` |
+| `colororder` | `rgba` \| `argb` | Byte order of a packed `TW_TYPE_COLOR32` value |
+
+```c
+TwAddVarRW(bar, "Tint", TW_TYPE_COLOR4F, tint, " colormode=hls coloralpha=true ");
+```
+
+## Rotation and direction variables
+
+For `TW_TYPE_QUAT4F`, `TW_TYPE_QUAT4D`, `TW_TYPE_DIR3F` and `TW_TYPE_DIR3D`.
+
+| Parameter | Value | Meaning |
+|---|---|---|
+| `axisx` | `x` \| `y` \| `z` \| `-x` \| `-y` \| `-z` \| `+x` \| `+y` \| `+z` | Which world axis the widget's X axis maps to |
+| `axisy` | same | Widget Y axis mapping |
+| `axisz` | same | Widget Z axis mapping |
+| `showval` | bool | Show the numeric components next to the widget |
+| `arrow` | `x y z` | Direction of the arrow drawn inside a rotation widget |
+| `arrowcolor` | `r g b` | Colour of that arrow |
+
+Use the axis parameters to match the widget to your coordinate convention — for example a
+Z-up, right-handed world:
+
+```c
+TwAddVarRW(bar, "Rotation", TW_TYPE_QUAT4F, &rot, " axisz=-z showval=true ");
+```
+
+## Complete parameter index
+
+| Parameter | Applies to | Value |
+|---|---|---|
+| `align_left` | all | bool |
+| `align_right` | all | bool |
+| `alpha` | colour | deprecated → `coloralpha=true` |
+| `arrow` | quaternion | `x y z` |
+| `arrowcolor` | quaternion | `r g b` |
+| `axisx`, `axisy`, `axisz` | quaternion, direction | `[+-]x\|y\|z` |
+| `close` | group | deprecated → `opened=false` |
+| `coloralpha` | colour | bool |
+| `colormode` | colour | `rgb` \| `hls` |
+| `colororder` | colour | `rgba` \| `argb` |
+| `decimal` | numeric | deprecated → `hexa=false` |
+| `enum` | integer | `'0 {A}, 1 {B}'` |
+| `false` | bool | text |
+| `full_width` | all | bool |
+| `group` | all | group name |
+| `help` | all | text |
+| `hexa` | integer | bool |
+| `hide` | all | deprecated → `visible=false` |
+| `hls` | colour | deprecated → `colormode=hls` |
+| `key` | all | key spec (same as `keyincr`) |
+| `keydecr` | numeric | key spec |
+| `keyincr` | numeric, button | key spec |
+| `label` | all | text |
+| `lines` | string | integer ≥ 2 |
+| `max` | numeric | number |
+| `min` | numeric | number |
+| `noalpha` | colour | deprecated → `coloralpha=false` |
+| `open` | group | deprecated → `opened=true` |
+| `opened` | group | bool |
+| `order` | all | integer |
+| `precision` | float, double | `-1` … `12` |
+| `readonly` | all | bool |
+| `readwrite` | all | deprecated → `readonly=false` |
+| `rgb` | colour | deprecated → `colormode=rgb` |
+| `show` | all | deprecated → `visible=true` |
+| `showval` | quaternion, direction | bool |
+| `step` | numeric | number |
+| `true` | bool | text |
+| `typeid`, `valptr` | group | internal, do not use |
+| `val` / `value` | all | set the value directly |
+| `visible` | all | bool |
+
+---
+
+*Written against commit `902b9f3`. Every parameter listed here was checked against the
+`…HasAttrib()` tables in `src/TwBar.c`.*
