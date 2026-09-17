@@ -22,6 +22,10 @@ single C compiler and no external build system.
 | **Single `nob.c` build** | One script, one C compiler — no Makefiles, CMake or Visual Studio projects |
 | `TW_TYPE_STDSTRING` **removed** | `std::string` cannot be named in a C99 header; `TW_TYPE_CDSTRING` covers dynamic strings |
 
+The [README](https://github.com/n-s-kiselev/AntTweakBarC99#readme) carries the canonical feature
+summary, build instructions and supported-platform statement; this wiki explains how each feature
+works and how the implementation is put together.
+
 ![Reworked RotoSlider](images/home-feature-rotoslider.png)
 
 *The reworked RotoSlider: drag feedback around a hidden cursor, with contrast rings and a
@@ -61,7 +65,7 @@ TwDraw();
 
 | Page | What it covers |
 |---|---|
-| [[Getting-Started]] | Build it, link it, and a complete first-bar program |
+| [[Getting-Started]] | A complete first-bar program, and how to compile it against the library |
 | [[Widget-Gallery-and-RotoSlider]] | What each variable type looks like, and how the RotoSlider works |
 | [[Variable-Parameters-Reference]] | Every variable parameter — `min`, `max`, `label`, `full_width`, `align_right`, `lines`, … |
 | [[Bar-Parameters-Reference]] | Every bar parameter, plus the `GLOBAL` settings |
@@ -113,13 +117,6 @@ A short list of the traps documented across this wiki — each one links to the 
 - `TwMouseWheel()` takes an **accumulated position**, not a delta ([[Input-and-Event-Handling]]).
 - `TwTerminate()` must run **before** the GL context is destroyed ([[Architecture]]).
 - Without `TwSetCursorCallback()` the cursor never changes — there is no native fallback ([[Input-and-Event-Handling]]).
-
-## Related repositories
-
-- [AntTweakBarGLFW3](https://github.com/n-s-kiselev/AntTweakBarGLFW3) — the original **C++** ATB
-  implementation adapted to the modern GLFW3 API (this repository is the full C99 rewrite)
-- [AntTweakBar-Legacy](https://github.com/n-s-kiselev/AntTweakBar-Legacy) — the legacy
-  GLFW2/FreeGLUT/OpenGL-compatibility version, buildable with `nob.h`
 
 ## About this wiki
 

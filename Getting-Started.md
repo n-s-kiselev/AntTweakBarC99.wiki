@@ -1,94 +1,16 @@
 # Getting Started
 
-**Purpose:** build the library, run the examples, and get your first bar on screen.
+**Purpose:** get your first bar on screen. Building the library and the examples is covered in the
+repository's [README](https://github.com/n-s-kiselev/AntTweakBarC99#how-to-build) and not repeated
+here.
 
 Related: [[Integration-Guide-GLFW3]] · [[Integration-Guide-SDL3]] · [[Source-Code-Organization]]
 
-## Requirements
+## Before you start
 
-A C compiler. That is the whole list.
-
-GLFW3, SDL3 and SFML3 are **vendored** in the repository and built from source, so a fresh clone
-needs none of them installed, and nothing is downloaded during a build. C++ is only needed if you
-build the `Advanced_cpp_*` examples or any SFML3 example.
-
-## Build the library
-
-Bootstrap the build tool once, then run it:
-
-```sh
-gcc nob.c -o nob      # bootstrap (any C compiler; cc/clang work too)
-./nob                 # build the library
-```
-
-That produces:
-
-```text
-build/lib/libAntTweakBarC99.a                    static library
-build/lib/libAntTweakBarC99.{so,dylib,dll}       shared library
-build/include/AntTweakBar.h                      copy of the public header
-```
-
-`build/` is a self-contained `lib` + `include` pair — point your own project at those two
-directories and nothing else.
-
-> [!NOTE]
-> The library is **backend-independent**: it links against none of GLFW3, SDL3 or SFML3, so there is
-> no backend flag and no separate variant to build. The same library works with any of them.
-
-Other targets:
-
-```sh
-./nob -test           # headless regression checks
-./nob -clean          # remove everything under build/
-./nob -help           # list all flags
-```
-
-Flag order does not matter — `./nob -examples-glfw -dynamic` and `./nob -dynamic -examples-glfw` are
-equivalent.
-
-## Build and run the examples
-
-Each backend ships the same 13 demos:
-
-```sh
-./nob -examples-glfw            # → build/examples/static-glfw/
-./nob -examples-sdl             # → build/examples/static-sdl/
-./nob -examples-sfml            # → build/examples/static-sfml/
-
-./nob -examples-glfw -dynamic   # link against the shared library instead
-```
-
-The examples require the library to have been built first (plain `./nob`).
-
-```sh
-./build/examples/static-glfw/Advanced_c99_glfw
-```
-
-Good ones to start with: **Triangle** (smallest complete integration), **Advanced_c99** (most
-widgets, including the `full_width` and label-alignment demos), **Sponge** (bar interaction under
-load), **MultiWindow** (multi-window support), and **SimpleGL21** / **SimpleGL33** / **SimpleGL41**
-(the two renderers side by side).
-
-![The shipped examples](images/getting-started-examples-grid.png)
-
-### Running the `-dynamic` builds
-
-Executables under `build/examples/shared-*/` need to find the shared library at runtime:
-
-```sh
-# macOS
-cd build/examples/shared-glfw && DYLD_LIBRARY_PATH=../../lib ./Triangle_glfw
-# Linux
-cd build/examples/shared-glfw && LD_LIBRARY_PATH=../../lib ./Triangle_glfw
-```
-
-```bat
-REM Windows
-cd build\examples\shared-glfw
-set PATH=..\..\lib;%PATH%
-Triangle_glfw.exe
-```
+Build the library with `gcc nob.c -o nob` then `./nob` — see the
+[README's "How to build"](https://github.com/n-s-kiselev/AntTweakBarC99#how-to-build) for the full
+list of targets, what lands under `build/`, and how to run the `-dynamic` examples.
 
 ## Your first bar
 

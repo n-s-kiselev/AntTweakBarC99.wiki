@@ -108,7 +108,7 @@ linked into the shared library.
 | `vendor/nob/` | 124 K | build system | `nob.h`, the single-header build library `nob.c` is written against |
 
 Nothing is downloaded at build time and no package manager is involved — a fresh clone builds
-offline.
+offline. How each dependency is compiled is covered in [[Backends-and-Platform-Layer]].
 
 ## `examples/` — 13 demos × 3 backends
 
@@ -140,15 +140,9 @@ builds one backend's examples against it; `./nob -test` and `./nob -test-record`
 the headless regression checks in `tests/`; `./nob -clean` removes build output; `./nob -help` lists
 everything. Flag order does not matter. See [[Getting-Started]].
 
-Build output:
-
-```text
-build/lib/libAntTweakBarC99.a          static library (every platform)
-build/lib/libAntTweakBarC99.{so,dylib,dll}   shared library
-build/include/AntTweakBar.h            copy of the public header
-build/examples/static-{glfw,sdl,sfml}/ statically linked examples
-build/examples/shared-{glfw,sdl,sfml}/ -dynamic examples
-```
+Everything is produced under `build/`; the
+[README](https://github.com/n-s-kiselev/AntTweakBarC99#how-to-build) describes that layout and every
+target in full.
 
 ## `docs/` — design notes
 

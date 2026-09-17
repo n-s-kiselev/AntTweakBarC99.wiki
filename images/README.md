@@ -26,7 +26,6 @@ Reference material already in the source repository that you may want to crop or
 | File | Size | Intended content |
 |---|---|---|
 | `getting-started-first-bar.png` | 960×540 | The result of the page's ~20-line first-bar program: a small window with one bar |
-| `getting-started-examples-grid.png` | 960×540 | Montage of several shipped examples running (Triangle, Shapes, Sponge, Advanced) |
 
 ## Widget-Gallery-and-RotoSlider
 

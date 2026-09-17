@@ -101,7 +101,9 @@ rather than producing a broken build.
 
 ## Vendored dependencies
 
-Nothing is downloaded at build time; a fresh clone builds offline.
+Nothing is downloaded at build time; a fresh clone builds offline. This section covers *how* each
+dependency is built — the [README](https://github.com/n-s-kiselev/AntTweakBarC99#how-to-build) is
+the place for build commands and supported-platform statements.
 
 | Dependency | Consumed by | Built as |
 |---|---|---|
