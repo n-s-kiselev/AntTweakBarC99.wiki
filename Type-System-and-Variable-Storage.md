@@ -207,15 +207,16 @@ Four enums, all in `src/TwBar.c`, each continuing where the shared one ends:
 
 | Enum | Ids | Applies to |
 |---|---|---|
-| `EVarAttribs` (`:958`) | `V_LABEL`, `V_HELP`, `V_GROUP`, `V_SHOW`, `V_HIDE`, `V_READONLY`, `V_READWRITE`, `V_ORDER`, `V_VISIBLE`, `V_FULL_WIDTH`, `V_ALIGN_RIGHT`, `V_ALIGN_LEFT`, `V_ENDTAG` | every variable |
-| `EVarAtomAttribs` (`:1249`) | `VA_KEY_INCR`, `VA_KEY_DECR`, `VA_MIN`, `VA_MAX`, `VA_STEP`, `VA_PRECISION`, `VA_HEXA`, `VA_DECIMAL`, `VA_TRUE`, `VA_FALSE`, `VA_ENUM`, `VA_VALUE`, `VA_LINES` | leaf variables |
-| `EVarGroupAttribs` (`:2301`) | `VG_OPEN`, `VG_CLOSE`, `VG_OPENED`, `VG_TYPEID`, `VG_VALPTR`, `VG_ALPHA`, `VG_NOALPHA`, `VG_COLORALPHA`, `VG_HLS`, `VG_RGB`, `VG_COLORMODE`, `VG_COLORORDER`, `VG_ARROW`, `VG_ARROWCOLOR`, `VG_AXISX`, `VG_AXISY`, `VG_AXISZ`, `VG_SHOWVAL` | groups, colours, quaternions |
-| `EBarAttribs` (`:3066`) | bar-level ids | bars |
+| `EVarAttribs` (`:958`) | `V_LABEL`, `V_HELP`, `V_GROUP`, `V_READONLY`, `V_ORDER`, `V_VISIBLE`, `V_FULL_WIDTH`, `V_ALIGN_RIGHT`, `V_ALIGN_LEFT`, `V_ENDTAG` | every variable |
+| `EVarAtomAttribs` (`:1217`) | `VA_KEY_INCR`, `VA_KEY_DECR`, `VA_MIN`, `VA_MAX`, `VA_STEP`, `VA_PRECISION`, `VA_HEXA`, `VA_TRUE`, `VA_FALSE`, `VA_ENUM`, `VA_VALUE`, `VA_LINES` | leaf variables |
+| `EVarGroupAttribs` (`:2258`) | `VG_OPENED`, `VG_TYPEID`, `VG_VALPTR`, `VG_COLORALPHA`, `VG_COLORMODE`, `VG_COLORORDER`, `VG_ARROW`, `VG_ARROWCOLOR`, `VG_AXISX`, `VG_AXISY`, `VG_AXISZ`, `VG_SHOWVAL` | groups, colours, quaternions |
+| `EBarAttribs` (`:2956`) | bar-level ids | bars |
 
-Note `VA_KEY_INCR` accepts both `keyincr` and `key`; `VA_VALUE` accepts `val` and `value`; several
-`VG_*` ids exist only for backward compatibility (`open`/`close` superseded by `opened`, `alpha`/
-`noalpha` by `coloralpha`, `hls`/`rgb` by `colormode`). The user-facing vocabulary is catalogued in
-[[Variable-Parameters-Reference]] and [[Bar-Parameters-Reference]].
+Note `VA_KEY_INCR` accepts both `keyincr` and `key`. The spellings AntTweakBar kept only for
+backward compatibility — `show`, `hide`, `iconify`, `readwrite`, `decimal`, `val`, `open`, `close`,
+`alpha`, `noalpha`, `hls`, `rgb` — were removed together with the ids that served them, so each
+concept now has exactly one id. The user-facing vocabulary, and what replaced each removed
+spelling, is catalogued in [[Variable-Parameters-Reference]] and [[Bar-Parameters-Reference]].
 
 ### Boolean attributes and the inversion trick
 
@@ -264,4 +265,4 @@ an invalid parameter in `def` reports the same parse error.
 
 ---
 
-*Written against commit `2209055`. Function and type names are the stable anchor.*
+*Written against commit `8aaa5f3`. Function and type names are the stable anchor.*

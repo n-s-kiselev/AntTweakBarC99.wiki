@@ -64,9 +64,7 @@ TwDefine(" Settings position='20 20' size='240 400' valueswidth=fit refresh=0.5 
 | Parameter | Value | Meaning |
 |---|---|---|
 | `visible` | bool | Show or hide the bar entirely |
-| `show` / `hide` | — | Deprecated spellings of `visible=true` / `visible=false` |
 | `iconified` | bool | Collapse the bar to an icon |
-| `iconify` | — | Deprecated spelling of `iconified=true` |
 | `iconifiable` | bool | Whether the user may iconify it |
 
 ![Iconified bar](images/bar-iconified.png)
@@ -151,11 +149,9 @@ Font scaling only affects text size. The framebuffer-pixel sizing of the bars th
 | `fontsize` | `1` \| `2` \| `3` | global |
 | `fontstyle` | `default` \| `fixed` | global |
 | `help` | text | bar / global |
-| `hide` | — | deprecated → `visible=false` |
 | `iconalign` | `vertical` \| `horizontal` | global |
 | `iconifiable` | bool | bar |
 | `iconified` | bool | bar |
-| `iconify` | — | deprecated → `iconified=true` |
 | `iconmargin` | `x y` | global |
 | `iconpos` | corner name | global |
 | `label` | text | bar |
@@ -164,12 +160,25 @@ Font scaling only affects text size. The framebuffer-pixel sizing of the bars th
 | `position` | `x y` | bar |
 | `refresh` | seconds | bar |
 | `resizable` | bool | bar |
-| `show` | — | deprecated → `visible=true` |
 | `size` | `width height` | bar |
 | `text` | `dark` \| `light` | bar |
 | `valueswidth` | pixels \| `fit` | bar |
 | `visible` | bool | bar |
 
+## Parameters removed in AntTweakBarC99
+
+Legacy AntTweakBar accepted these spellings for backward compatibility. Each was a valueless flag
+duplicating a current parameter, and none of them could be read back with `TwGetParam()`. They were
+removed; using one is now a parse error ("Unknown attribute").
+
+| Removed | Use instead |
+|---|---|
+| `show` | `visible=true` |
+| `hide` | `visible=false` |
+| `iconify` | `iconified=true` |
+
+The variable-scope removals are listed in [[Variable-Parameters-Reference]].
+
 ---
 
-*Written against commit `2209055`. Function and type names are the stable anchor.*
+*Written against commit `8aaa5f3`. Function and type names are the stable anchor.*

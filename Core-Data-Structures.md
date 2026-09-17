@@ -318,4 +318,4 @@ implementations are `TwGraphOpenGL` and the Core-profile equivalent. Text object
 
 ---
 
-*Written against commit `2209055`. Function and type names are the stable anchor.*
+*Written against commit `8aaa5f3`. Function and type names are the stable anchor.*

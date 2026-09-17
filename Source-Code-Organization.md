@@ -11,7 +11,7 @@ is compiled into the library, what is only used by the examples, and what is del
 ```text
 AntTweakBarC99/
 ├── include/AntTweakBar.h     the one public header (395 lines)
-├── src/                      the library implementation (18 files, 23,583 lines)
+├── src/                      the library implementation (18 files, 23,452 lines)
 ├── examples/                 13 demos × 3 backends (glfw, sdl, sfml)
 ├── vendor/                   GLAD, sds, GLFW3, SDL3, SFML3, nob.h
 ├── tests/                    headless regression harness (see ./nob -test)
@@ -33,7 +33,7 @@ headers are private to the library and are **not** installed.
 
 | File | Lines | Role |
 |---|---:|---|
-| [`src/TwBar.c`](https://github.com/n-s-kiselev/AntTweakBarC99/blob/main/src/TwBar.c) | 8,655 | The tweak bar itself: variable tree, layout, drawing of every widget, mouse/keyboard behaviour, edit-in-place, RotoSlider. The largest file in the project — over a third of `src/`. |
+| [`src/TwBar.c`](https://github.com/n-s-kiselev/AntTweakBarC99/blob/main/src/TwBar.c) | 8,524 | The tweak bar itself: variable tree, layout, drawing of every widget, mouse/keyboard behaviour, edit-in-place, RotoSlider. The largest file in the project — over a third of `src/`. |
 | [`src/TwMgr.c`](https://github.com/n-s-kiselev/AntTweakBarC99/blob/main/src/TwMgr.c) | 6,481 | The global manager: `TwInit`/`TwTerminate`/`TwDraw`, bar list and z-order, the type registries, definition-string parsing, event routing, multi-window support. |
 | [`src/TwFonts.c`](https://github.com/n-s-kiselev/AntTweakBarC99/blob/main/src/TwFonts.c) | 4,038 | Bitmap fonts. Almost entirely embedded glyph-atlas data tables plus `TwGenerateFont`/`TwGenerateDefaultFonts`. |
 | [`src/TwOpenGLCore.c`](https://github.com/n-s-kiselev/AntTweakBarC99/blob/main/src/TwOpenGLCore.c) | 1,153 | `TW_OPENGL_CORE` renderer — shaders, VAOs/VBOs, GLAD. |
@@ -169,4 +169,4 @@ Legacy AntTweakBar shipped much more than this fork keeps. Missing files are not
 
 ---
 
-*Written against commit `2209055`. Function and type names are the stable anchor.*
+*Written against commit `8aaa5f3`. Function and type names are the stable anchor.*

@@ -261,4 +261,4 @@ mutating state, but it does not make concurrent API use safe.
 
 ---
 
-*Written against commit `2209055`. Function and type names are the stable anchor.*
+*Written against commit `8aaa5f3`. Function and type names are the stable anchor.*

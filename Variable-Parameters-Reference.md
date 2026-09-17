@@ -45,10 +45,8 @@ Applicable to atoms, groups and struct variables alike.
 | `help` | text | Tooltip text shown in the help bar while hovering |
 | `group` | group name | Puts the variable inside a (possibly new) group |
 | `visible` | bool | Show or hide the row |
-| `show` / `hide` | — | Deprecated spellings of `visible=true` / `visible=false` |
 | `readonly` | bool | Prevent editing; the value is still displayed |
-| `readwrite` | — | Deprecated spelling of `readonly=false` |
-| `order` | integer | Position of the variable within its group |
+| `order` | `ogl` \| `dx` | Legacy alias of `colororder` on colour variables (`ogl` = `rgba`, `dx` = `argb`); rejected on any other variable |
 | `full_width` | bool | Widget spans the label **and** value columns, with no separate label |
 | `align_right` | bool | Right-align the label within the label column |
 | `align_left` | bool | Left-align the label (the default) |
@@ -91,7 +89,6 @@ For `TW_TYPE_CHAR`, the signed/unsigned integer types, `TW_TYPE_FLOAT` and `TW_T
 | `step` | number | Increment per arrow click, per drag unit, and the RotoSlider quantum |
 | `precision` | `-1` … `12` | Digits shown after the decimal point; `-1` restores automatic precision |
 | `hexa` | bool | Display an integer in hexadecimal |
-| `decimal` | — | Deprecated spelling of `hexa=false` |
 
 ![Numeric parameters](images/params-min-max-step.png)
 
@@ -179,7 +176,6 @@ Applies to a `group` created by the `group` parameter, and to struct variables.
 | Parameter | Value | Meaning |
 |---|---|---|
 | `opened` | bool | Expand or fold the group |
-| `open` / `close` | — | Deprecated spellings of `opened=true` / `opened=false` |
 
 ```c
 TwDefine(" Settings/Scene opened=true ");
@@ -195,9 +191,7 @@ For `TW_TYPE_COLOR32`, `TW_TYPE_COLOR3F` and `TW_TYPE_COLOR4F`.
 | Parameter | Value | Meaning |
 |---|---|---|
 | `colormode` | `rgb` \| `hls` | Editing mode of the picker |
-| `rgb` / `hls` | — | Deprecated spellings of `colormode=rgb` / `colormode=hls` |
 | `coloralpha` | bool | Show and edit the alpha channel |
-| `alpha` / `noalpha` | — | Deprecated spellings of `coloralpha=true` / `coloralpha=false` |
 | `colororder` | `rgba` \| `argb` | Byte order of a packed `TW_TYPE_COLOR32` value |
 
 ```c
@@ -230,23 +224,18 @@ TwAddVarRW(bar, "Rotation", TW_TYPE_QUAT4F, &rot, " axisz=-z showval=true ");
 |---|---|---|
 | `align_left` | all | bool |
 | `align_right` | all | bool |
-| `alpha` | colour | deprecated → `coloralpha=true` |
 | `arrow` | quaternion | `x y z` |
 | `arrowcolor` | quaternion | `r g b` |
 | `axisx`, `axisy`, `axisz` | quaternion, direction | `[+-]x\|y\|z` |
-| `close` | group | deprecated → `opened=false` |
 | `coloralpha` | colour | bool |
 | `colormode` | colour | `rgb` \| `hls` |
 | `colororder` | colour | `rgba` \| `argb` |
-| `decimal` | numeric | deprecated → `hexa=false` |
 | `enum` | integer | `'0 {A}, 1 {B}'` |
 | `false` | bool | text |
 | `full_width` | all | bool |
 | `group` | all | group name |
 | `help` | all | text |
 | `hexa` | integer | bool |
-| `hide` | all | deprecated → `visible=false` |
-| `hls` | colour | deprecated → `colormode=hls` |
 | `key` | all | key spec (same as `keyincr`) |
 | `keydecr` | numeric | key spec |
 | `keyincr` | numeric, button | key spec |
@@ -254,22 +243,40 @@ TwAddVarRW(bar, "Rotation", TW_TYPE_QUAT4F, &rot, " axisz=-z showval=true ");
 | `lines` | string | integer ≥ 2 |
 | `max` | numeric | number |
 | `min` | numeric | number |
-| `noalpha` | colour | deprecated → `coloralpha=false` |
-| `open` | group | deprecated → `opened=true` |
 | `opened` | group | bool |
-| `order` | all | integer |
+| `order` | colour | `ogl` \| `dx` (legacy alias of `colororder`) |
 | `precision` | float, double | `-1` … `12` |
 | `readonly` | all | bool |
-| `readwrite` | all | deprecated → `readonly=false` |
-| `rgb` | colour | deprecated → `colormode=rgb` |
-| `show` | all | deprecated → `visible=true` |
 | `showval` | quaternion, direction | bool |
 | `step` | numeric | number |
 | `true` | bool | text |
 | `typeid`, `valptr` | group | internal, do not use |
-| `val` / `value` | all | set the value directly |
+| `value` | all | set the value directly |
 | `visible` | all | bool |
+
+## Parameters removed in AntTweakBarC99
+
+Legacy AntTweakBar accepted these spellings for backward compatibility. Each was a valueless flag
+duplicating a current parameter, and none of them could be read back with `TwGetParam()`. They were
+removed; using one is now a parse error ("Unknown attribute").
+
+| Removed | Applies to | Use instead |
+|---|---|---|
+| `show` | all | `visible=true` |
+| `hide` | all | `visible=false` |
+| `readwrite` | all | `readonly=false` |
+| `decimal` | numeric | `hexa=false` |
+| `val` | integer | `enum` |
+| `open` | group | `opened=true` |
+| `close` | group | `opened=false` |
+| `alpha` | colour | `coloralpha=true` |
+| `noalpha` | colour | `coloralpha=false` |
+| `hls` | colour | `colormode=hls` |
+| `rgb` | colour | `colormode=rgb` |
+
+`order=ogl` / `order=dx` was kept — see the index above. The bar-scope removals are listed in
+[[Bar-Parameters-Reference]].
 
 ---
 
-*Written against commit `2209055`. Function and type names are the stable anchor.*
+*Written against commit `8aaa5f3`. Function and type names are the stable anchor.*

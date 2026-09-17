@@ -299,4 +299,4 @@ The `align_right`/`align_left` change is a worked example of exactly this path â
 
 ---
 
-*Written against commit `2209055`. Function and type names are the stable anchor.*
+*Written against commit `8aaa5f3`. Function and type names are the stable anchor.*

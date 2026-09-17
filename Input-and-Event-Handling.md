@@ -210,4 +210,4 @@ that window's own bars. See [[Architecture]].
 
 ---
 
-*Written against commit `2209055`. Function and type names are the stable anchor.*
+*Written against commit `8aaa5f3`. Function and type names are the stable anchor.*

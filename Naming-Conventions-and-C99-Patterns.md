@@ -281,4 +281,4 @@ A worked example of adding a feature end to end is in [[Extending-AntTweakBar]].
 
 ---
 
-*Written against commit `2209055`. Function and type names are the stable anchor.*
+*Written against commit `8aaa5f3`. Function and type names are the stable anchor.*
