@@ -205,6 +205,11 @@ contrast rings so the widget stays legible over any scene, rebalanced dot sizes,
 sweep arc that correctly tracks direction past 180° — the original lost track of which way you were
 turning once the arc passed half a revolution.
 
+A later refactor made the whole widget **scale with the active font**. Its artwork was authored for
+the normal 14 px font and used to stay that size at every font setting; rings, bound spokes, comet
+tail and the activation radius used for hit testing are now derived from the font height, and are
+bit-for-bit unchanged at 14 px. See [[Style-and-Theming]].
+
 **Tuning it** — the same parameters that govern the slider govern the RotoSlider:
 
 ```c
@@ -216,4 +221,4 @@ lines. A variable with no bounds rotates freely.
 
 ---
 
-*Written against commit `902b9f3`. Figures are placeholders — see `images/README.md`.*
+*Written against commit `2209055`. Function and type names are the stable anchor.*

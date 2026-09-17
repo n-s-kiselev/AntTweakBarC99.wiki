@@ -372,4 +372,4 @@ snippets are drawn from. Build and run it with:
 
 ---
 
-*Written against commit `902b9f3`. Mappings reproduce `examples/sdl/Triangle_sdl.c`.*
+*Written against commit `2209055`. Function and type names are the stable anchor.*

@@ -30,6 +30,34 @@ code they came from.
 > Do not rename these when contributing. `AGENTS.md` makes preserving existing public and internal
 > names an explicit rule — a rename is only acceptable when a symbol is genuinely impossible to keep.
 
+## The newer convention for new internal code
+
+A 2026 refactoring pass introduced a second convention for **newly added** internal code, which now
+coexists with the one above. Existing `C`-prefixed types and `m_`-prefixed members keep their names;
+new types, fields and locals use descriptive lower-case names carrying their unit as a suffix.
+
+| Suffix | Means | Real examples |
+|---|---|---|
+| `_px` | screen pixels | `group_indent_step_px`, `title_height_px`, `row_height_px`, `label_width_limit_px` |
+| `_rows` / `_count` | a count, not a measurement | `visible_row_count`, `visible_line_count` |
+| `_glyphs` | a count of characters | `popup_max_label_glyphs` (planned) |
+| `_seconds`, `_deg` / `_rad` | time and angles | reserved for future use |
+
+New internal *types* take a `Tw` prefix without the `C` (`TwStyle`, `TwStyleGeometry`,
+`TwBarLayout`), and new functions use `TwSubsystem_Action()` — `TwStyle_Init()` is the first
+example, and is a `static inline` in `src/TwBar.h` rather than a function in a `.c` file.
+
+Where the two conventions meet, the rule is simply *do not mix them inside one struct*. `CTwBar`
+therefore keeps its `m_`-prefixed members, including the two that hold the new structures
+(`m_Style`, `m_Layout`), while the fields *inside* those structures use the new style.
+
+Examples of locals renamed by that pass, which you will meet while reading `src/TwBar.c`:
+`LevelSpace` → `group_indent_px`, `Space` → `space_glyph_width_px`, `RowH` → `row_height_px`,
+`WidthMax` → `label_width_limit_px`, `Avail` → `available_text_width_px`, `ContentWidth` →
+`measured_label_width_px`, `KeptWidth` → `truncated_label_width_px`, and the file-static wrap
+scratch buffers to `help_wrap_cache`, `full_width_wrap_cache`, `value_wrap_cache`,
+`edit_wrap_cache`, `full_width_value_string` and `summary_scratch`.
+
 ## The C++ → C99 translation catalogue
 
 Every pattern below is a real, load-bearing idiom in this codebase. The headers themselves carry
@@ -96,9 +124,10 @@ bool CTwVar_IsReadOnly(const CTwVar *_Var);
 Call sites that already know the concrete type keep calling `CTwVarAtom_*` / `CTwVarGroup_*`
 directly — the dispatcher is only for the "unknown kind" case.
 
-Shared base behaviour that C++ inherited became explicit `…Base` fallbacks:
-`CTwVar_HasAttribBase()`, `CTwVar_SetAttribBase()`, `CTwVar_GetAttribBase()`, called by each
-concrete type's own attribute handler.
+Shared base behaviour that C++ inherited became explicit `…CommonAttrib` fallbacks:
+`CTwVar_HasCommonAttrib()`, `CTwVar_SetCommonAttrib()`, `CTwVar_GetCommonAttrib()`, called by each
+concrete type's own attribute handler. ("Common" states that these own the properties shared by
+atoms and groups; they were originally named `…AttribBase`.)
 
 ### 4. A pure-virtual interface → a function-pointer vtable
 
@@ -252,4 +281,4 @@ A worked example of adding a feature end to end is in [[Extending-AntTweakBar]].
 
 ---
 
-*Written against commit `902b9f3`. Function and type names are the stable anchor.*
+*Written against commit `2209055`. Function and type names are the stable anchor.*

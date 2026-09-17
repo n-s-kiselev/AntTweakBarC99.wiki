@@ -11,11 +11,12 @@ is compiled into the library, what is only used by the examples, and what is del
 ```text
 AntTweakBarC99/
 ├── include/AntTweakBar.h     the one public header (395 lines)
-├── src/                      the library implementation (18 files, 23,479 lines)
+├── src/                      the library implementation (18 files, 23,583 lines)
 ├── examples/                 13 demos × 3 backends (glfw, sdl, sfml)
 ├── vendor/                   GLAD, sds, GLFW3, SDL3, SFML3, nob.h
-├── docs/                     design notes; docs/plans/ holds 13 task plans
-├── nob.c                     the entire build system (1,313 lines)
+├── tests/                    headless regression harness (see ./nob -test)
+├── docs/                     design notes; docs/plans/ holds 14 task plans
+├── nob.c                     the entire build system (1,370 lines)
 ├── AGENTS.md / CLAUDE.md     development rules for contributors
 ├── PLANS.md                  how the plans under docs/plans/ are written
 ├── README.md                 build instructions and feature summary
@@ -32,7 +33,7 @@ headers are private to the library and are **not** installed.
 
 | File | Lines | Role |
 |---|---:|---|
-| [`src/TwBar.c`](https://github.com/n-s-kiselev/AntTweakBarC99/blob/main/src/TwBar.c) | 8,627 | The tweak bar itself: variable tree, layout, drawing of every widget, mouse/keyboard behaviour, edit-in-place, RotoSlider. The largest file in the project — over a third of `src/`. |
+| [`src/TwBar.c`](https://github.com/n-s-kiselev/AntTweakBarC99/blob/main/src/TwBar.c) | 8,655 | The tweak bar itself: variable tree, layout, drawing of every widget, mouse/keyboard behaviour, edit-in-place, RotoSlider. The largest file in the project — over a third of `src/`. |
 | [`src/TwMgr.c`](https://github.com/n-s-kiselev/AntTweakBarC99/blob/main/src/TwMgr.c) | 6,481 | The global manager: `TwInit`/`TwTerminate`/`TwDraw`, bar list and z-order, the type registries, definition-string parsing, event routing, multi-window support. |
 | [`src/TwFonts.c`](https://github.com/n-s-kiselev/AntTweakBarC99/blob/main/src/TwFonts.c) | 4,038 | Bitmap fonts. Almost entirely embedded glyph-atlas data tables plus `TwGenerateFont`/`TwGenerateDefaultFonts`. |
 | [`src/TwOpenGLCore.c`](https://github.com/n-s-kiselev/AntTweakBarC99/blob/main/src/TwOpenGLCore.c) | 1,153 | `TW_OPENGL_CORE` renderer — shaders, VAOs/VBOs, GLAD. |
@@ -42,7 +43,7 @@ headers are private to the library and are **not** installed.
 
 | Header | Lines | Role |
 |---|---:|---|
-| `src/TwBar.h` | 613 | `CTwBar`, `CTwVar`/`CTwVarAtom`/`CTwVarGroup`, `CTwVal`, `CHierTag`, `CRotoSlider` |
+| `src/TwBar.h` | 689 | `CTwBar`, `CTwVar`/`CTwVarAtom`/`CTwVarGroup`, `CTwVal`, `CHierTag`, `CRotoSlider` |
 | `src/TwMgr.h` | 604 | `CTwMgr`, `CStruct`/`CEnum` registries, internal manager API |
 | `src/MiniGLFW.h` | 111 | Private stand-in for GLFW's header so `TwEventGLFW.c` compiles without GLFW installed |
 | `src/TwPrecomp.h` | 101 | Common includes for `TwBar.c`/`TwMgr.c`; pulls in `sds.h` and the platform/GL headers |
@@ -52,7 +53,7 @@ headers are private to the library and are **not** installed.
 | `src/TwFonts.h` | 74 | `CTexFont` and the default-font globals |
 | `src/TwTime.h` | 52 | Self-contained monotonic clock (`TwGetTimeSeconds()`) |
 | `src/TwOpenGLCore.h` | 32 | `TwGraphOpenGLCore_Create()` |
-| `src/resource.h` | 29 | Legacy Visual C++ resource IDs, included only under `ANT_WINDOWS` (`src/TwMgr.c:25`). The `.rc` file it was generated for is **not** part of this fork — native cursors were replaced by `TwSetCursorCallback()`. |
+| `src/resource.h` | 29 | Legacy Visual C++ resource IDs, included only under `ANT_WINDOWS` (`src/TwMgr.c`). The `.rc` file it was generated for is **not** part of this fork — native cursors were replaced by `TwSetCursorCallback()`. |
 
 `src/res/` holds the source artwork the font tables in `TwFonts.c` were generated from once
 (`FontChars.txt` plus `FontSmall.pgm`, `FontNormal.pgm`, `FontNormalAA.pgm`, `FontLargeAA.pgm`,
@@ -125,7 +126,7 @@ because SFML has no C API. The examples are the reference material for
 
 ## `nob.c` — the build system
 
-One 1,313-line C file, bootstrapped with `gcc nob.c -o nob`, is the entire build. Its shape:
+One 1,370-line C file, bootstrapped with `gcc nob.c -o nob`, is the entire build. Its shape:
 
 | Area | Functions |
 |---|---|
@@ -135,8 +136,9 @@ One 1,313-line C file, bootstrapped with `gcc nob.c -o nob`, is the entire build
 | Housekeeping | `make_dirs()`, `build_needed()`, `clean()`, `usage()`, `main()` |
 
 Targets: `./nob` builds the library; `./nob -examples-glfw|-examples-sdl|-examples-sfml [-dynamic]`
-builds one backend's examples against it; `./nob -clean` removes build output; `./nob -help` lists
-everything. See [[Getting-Started]].
+builds one backend's examples against it; `./nob -test` and `./nob -test-record` run and re-record
+the headless regression checks in `tests/`; `./nob -clean` removes build output; `./nob -help` lists
+everything. Flag order does not matter. See [[Getting-Started]].
 
 Build output:
 
@@ -150,7 +152,7 @@ build/examples/shared-{glfw,sdl,sfml}/ -dynamic examples
 
 ## `docs/` — design notes
 
-`docs/plans/` holds 13 task plans (8,602 lines) written before and during each significant change —
+`docs/plans/` holds 14 task plans written before and during each significant change —
 `c99-rewrite.md` (the C++→C99 audit and migration plan), `sdl3-backend.md`, `sfml3-backend.md`,
 `sds-string-migration.md`, `multiline-text-widget.md`, `self-contained-windows-dll.md`,
 `glfw3-cursor-ownership-fix.md` and others. They record *why* decisions were made and are the best
@@ -173,5 +175,4 @@ Legacy AntTweakBar shipped much more than this fork keeps. Missing files are not
 
 ---
 
-*Written against commit `902b9f3`. Line-number references are valid for that commit; function names
-are the stable anchor.*
+*Written against commit `2209055`. Function and type names are the stable anchor.*

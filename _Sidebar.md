@@ -22,6 +22,7 @@
 - [[Core-Data-Structures]]
 - [[Type-System-and-Variable-Storage]]
 - [[Widgets-and-Layout]]
+- [[Style-and-Theming]]
 - [[Rendering-and-Text]]
 - [[Input-and-Event-Handling]]
 - [[Backends-and-Platform-Layer]]

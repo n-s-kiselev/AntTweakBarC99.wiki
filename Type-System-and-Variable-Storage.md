@@ -24,7 +24,7 @@ flowchart LR
     A --- B --- C --- D --- E --- F
 ```
 
-The bases are declared in `src/TwMgr.h:436-441`:
+The bases are declared in `src/TwMgr.h`:
 
 ```c
 static const TwType TW_TYPE_STRUCT_BASE   = (TwType)(0x10000000);
@@ -49,7 +49,7 @@ if( _Type>=TW_TYPE_STRUCT_BASE && _Type<TW_TYPE_STRUCT_BASE+(TwType)g_TwMgr->m_S
 ### Internal types you will meet in the code
 
 `TW_TYPE_SHORTCUT`, `TW_TYPE_BUTTON`, and the help bar's `TW_TYPE_HELP_GRP`, `TW_TYPE_HELP_ATOM`,
-`TW_TYPE_HELP_HEADER`, `TW_TYPE_HELP_STRUCT` (`src/TwMgr.h:428-433`). They are ordinary atoms as far
+`TW_TYPE_HELP_HEADER`, `TW_TYPE_HELP_STRUCT` (`src/TwMgr.h`). They are ordinary atoms as far
 as the tree is concerned; only drawing treats them specially.
 
 `TW_TYPE_CDSTDSTRING` (0xfff7) and the `TW_TYPE_STDSTRING_VS200x` ABI-disambiguation values were
@@ -176,7 +176,7 @@ flowchart TD
     H["CTwVar_SetAttrib()<br/><i>variable attributes</i>"]
     I["CTwVarAtom_SetAttrib()"]
     J["CTwVarGroup_SetAttrib()"]
-    K["CTwVar_SetAttribBase()<br/><i>shared fallback</i>"]
+    K["CTwVar_SetCommonAttrib()<br/><i>shared fallback</i>"]
 
     A --> B --> C --> D --> E
     E -->|"no bar"| F
@@ -191,6 +191,15 @@ flowchart TD
 Name→id lookup and id→action are deliberately split: `…HasAttrib()` maps a string to a numeric id
 (and reports whether the attribute expects a value), and `…SetAttrib()`/`…GetAttrib()` switch on
 that id. Adding a parameter means touching both.
+
+The three shared fallbacks — properties common to atoms *and* groups — are
+`CTwVar_HasCommonAttrib()`, `CTwVar_SetCommonAttrib()` and `CTwVar_GetCommonAttrib()`. Each concrete
+dispatcher calls the matching one when it does not recognise the id itself.
+
+> [!NOTE]
+> These were named `CTwVar_*AttribBase()` until a 2026 naming pass. The lookup variant also lost a
+> parameter in the process: `CTwVar_HasCommonAttrib(const char *_Attrib, bool *_HasValue)` no longer
+> takes a `CTwVar *`, because a pure name→id mapping never needed the variable.
 
 ### The attribute id enums
 
@@ -255,5 +264,4 @@ an invalid parameter in `def` reports the same parse error.
 
 ---
 
-*Written against commit `902b9f3`. Line-number references are valid for that commit; function and
-type names are the stable anchor.*
+*Written against commit `2209055`. Function and type names are the stable anchor.*

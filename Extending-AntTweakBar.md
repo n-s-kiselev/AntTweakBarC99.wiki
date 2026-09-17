@@ -58,7 +58,7 @@ enum EVarAttribs { /* ... */ V_FULL_WIDTH, V_ALIGN_RIGHT, V_ALIGN_LEFT, V_ENDTAG
 > collides two id spaces.
 
 **4. Name → id** — add the spelling in the matching `…HasAttrib` function
-(`CTwVar_HasAttribBase()`, `CTwVarAtom_HasAttrib()`, `CTwVarGroup_HasAttrib()`,
+(`CTwVar_HasCommonAttrib()`, `CTwVarAtom_HasAttrib()`, `CTwVarGroup_HasAttrib()`,
 `CTwBar_HasAttrib()`). The `_HasValue` out-parameter tells the parser whether the attribute expects
 `=value`.
 
@@ -122,7 +122,22 @@ The touch points, in the order a change flows through them:
 The multiline-text widget is the fullest worked example in the tree — it touches every one of these
 steps plus its own `CTwVal` member — and `full_width` is the smallest, touching only steps 2 and 4.
 
-## Recipe 4 — add a graphics backend
+## Recipe 4 — add or change a visual metric
+
+Font-derived pixel metrics belong in the bar's style context, not inline in the code that uses them.
+
+1. Add an `int` field to `TwStyleGeometry` in `src/TwBar.h`, named with the `_px` suffix.
+2. Resolve it in `TwStyle_Init()` using the **exact** expression the call sites use today —
+   same operator grouping, same integer rounding — so the result is byte-identical.
+3. Replace each call site with a read of `_Bar->m_Style.geometry.<field>`.
+4. Update drawing **and** hit testing together. A metric read by only one of the two is exactly how
+   artwork and interactive regions drift apart.
+5. Remember `TwStyle_Init()` runs only at bar creation and font change; a metric that must react to
+   anything else needs a new call site.
+
+Full field inventory and reasoning: [[Style-and-Theming]].
+
+## Recipe 5 — add a graphics backend
 
 1. Create `src/TwXxx.c` and `src/TwXxx.h` with a combined struct whose **first** member is an
    `ITwGraph`:
@@ -143,7 +158,7 @@ steps plus its own `CTwVal` member — and `full_width` is the smallest, touchin
 Save and restore **all** graphics state you touch — the application's state must survive `TwDraw()`
 untouched. See how both OpenGL backends bracket their work in [[Rendering-and-Text]].
 
-## Recipe 5 — support another windowing toolkit
+## Recipe 6 — support another windowing toolkit
 
 Do this in your **application**, not in `src/`. Adding a `TwEventXxx.c` to the library would give a
 deliberately toolkit-free library a toolkit dependency. The work is:
@@ -164,11 +179,13 @@ Details in [[Source-Code-Organization]].
 
 ## Testing your change
 
-There is no automated test suite. The practical routine:
+The practical routine — `./nob -test` runs the headless regression checks, then exercise the result
+by hand, since most failure modes are visual:
 
 ```sh
 gcc nob.c -o nob            # rebuild the build tool if nob.c changed
 ./nob                       # build the library
+./nob -test                 # headless regression checks
 ./nob -examples-glfw        # build the examples you can run
 ./build/examples/static-glfw/Advanced_c99_glfw
 ```
@@ -200,4 +217,4 @@ Exercise by hand, since the failure modes are visual:
 
 ---
 
-*Written against commit `902b9f3`. Function names are the stable anchor.*
+*Written against commit `2209055`. Function and type names are the stable anchor.*

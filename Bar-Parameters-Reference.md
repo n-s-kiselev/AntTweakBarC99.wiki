@@ -172,5 +172,4 @@ Font scaling only affects text size. The framebuffer-pixel sizing of the bars th
 
 ---
 
-*Written against commit `902b9f3`. Every parameter listed here was checked against
-`CTwBar_HasAttrib()` in `src/TwBar.c` and `CTwMgr_HasAttrib()` in `src/TwMgr.c`.*
+*Written against commit `2209055`. Function and type names are the stable anchor.*

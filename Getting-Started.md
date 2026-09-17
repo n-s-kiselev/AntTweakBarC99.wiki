@@ -39,9 +39,13 @@ directories and nothing else.
 Other targets:
 
 ```sh
+./nob -test           # headless regression checks
 ./nob -clean          # remove everything under build/
 ./nob -help           # list all flags
 ```
+
+Flag order does not matter — `./nob -examples-glfw -dynamic` and `./nob -dynamic -examples-glfw` are
+equivalent.
 
 ## Build and run the examples
 
@@ -230,5 +234,4 @@ Define `TW_STATIC` when linking the static library; **omit it** when linking the
 
 ---
 
-*Written against commit `902b9f3`. The program above was compiled and linked against the real
-library before publication.*
+*Written against commit `2209055`. Function and type names are the stable anchor.*

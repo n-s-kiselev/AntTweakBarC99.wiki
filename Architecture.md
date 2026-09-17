@@ -80,9 +80,9 @@ flowchart LR
     Bar --> Hier
 ```
 
-One `CTwMgr` exists **per window id**, held in the file-scope table `g_Wnds` (`src/TwMgr.c:65`).
-`TwSetCurrentWindow()` (`src/TwMgr.c:1936`) switches `g_TwMgr` to that window's manager, creating one
-on first use. `g_TwMasterMgr` (`src/TwMgr.c:84`) is the one created by `TwInit()` and owns the
+One `CTwMgr` exists **per window id**, held in the file-scope table `g_Wnds` (`src/TwMgr.c`).
+`TwSetCurrentWindow()` (`src/TwMgr.c`) switches `g_TwMgr` to that window's manager, creating one
+on first use. `g_TwMasterMgr` (`src/TwMgr.c`) is the one created by `TwInit()` and owns the
 process-wide resources (the renderer and the default fonts). Field-by-field detail is in
 [[Core-Data-Structures]].
 
@@ -112,10 +112,10 @@ sequenceDiagram
     Init-->>App: 1 on success, else TwTerminate() and 0
 ```
 
-`TwInit()` is at `src/TwMgr.c:1806`. Note the ordering constraint it creates: **font scaling is read
+`TwInit()` is at `src/TwMgr.c`. Note the ordering constraint it creates: **font scaling is read
 when the fonts are generated**, which is why `TwDefine("GLOBAL fontscaling=…")` must be called
 *before* `TwInit()`. Backend selection is the one place the `TwGraphAPI` enum is switched on —
-`TwCreateGraph()` (`src/TwMgr.c:1711`) maps `TW_OPENGL` → `TwGraphOpenGL_Create()` and
+`TwCreateGraph()` (`src/TwMgr.c`) maps `TW_OPENGL` → `TwGraphOpenGL_Create()` and
 `TW_OPENGL_CORE` → `TwGraphOpenGLCore_Create()`, and rejects the Direct3D values.
 
 ## One frame: `TwDraw()`
@@ -145,11 +145,20 @@ sequenceDiagram
     App->>App: swap buffers
 ```
 
-`TwDraw()` is at `src/TwMgr.c:1981`. Two details that surprise people: it **mutates state**, because
+`TwDraw()` is at `src/TwMgr.c`. Two details that surprise people: it **mutates state**, because
 mouse-button autorepeat is replayed from inside the draw call, and it is a **no-op when the window
 size is zero**, so a minimised window costs nothing. Resizing goes through `TwWindowSize()`
-(`src/TwMgr.c:2095`), which stores the new size, rebuilds the cached text objects and calls the
+(`src/TwMgr.c`), which stores the new size, rebuilds the cached text objects and calls the
 backend's `Restore()`.
+
+Two cached structures sit behind a bar's appearance, refreshed on different schedules:
+
+| Structure | Holds | Refreshed |
+|---|---|---|
+| `CTwBar.m_Style` (`TwStyle`) | font-derived pixel metrics — indentation, content insets, title height, RotoSlider geometry | bar creation and font change only |
+| `CTwBar.m_Layout` (`TwBarLayout`) | derived content bounds and row height, in absolute screen coordinates | each `CTwBar_Update()` |
+
+Neither is recomputed per frame. See [[Style-and-Theming]] and [[Widgets-and-Layout]].
 
 ## Shutdown: `TwTerminate()`
 
@@ -175,7 +184,7 @@ sequenceDiagram
     Term-->>App: 1
 ```
 
-`TwTerminate()` is at `src/TwMgr.c:1864`.
+`TwTerminate()` is at `src/TwMgr.c`.
 
 > [!WARNING]
 > `TwTerminate()` releases OpenGL objects through the backend, so it must run **while the GL context
@@ -187,12 +196,12 @@ sequenceDiagram
 What actually happens when the application forwards a mouse move:
 
 ```text
-TwMouseMotion(x, y)                       src/TwMgr.c:5533   public entry point
-└─ TwMouseEvent(TW_MOUSE_MOTION, ...)     src/TwMgr.c:5402   shared mouse path
+TwMouseMotion(x, y)                       src/TwMgr.c   public entry point
+└─ TwMouseEvent(TW_MOUSE_MOTION, ...)     src/TwMgr.c   shared mouse path
    ├─ reject if g_TwMgr or m_Graph is NULL
    ├─ record g_TwMgr->m_LastMouseX / m_LastMouseY
    └─ walk bars in m_Order, front-most first
-      └─ CTwBar_MouseMotion(bar, x, y)    src/TwBar.c:6009   per-bar hit test
+      └─ CTwBar_MouseMotion(bar, x, y)    src/TwBar.c   per-bar hit test
          ├─ update highlight / hover row
          ├─ advance an active drag (move, resize, slider, RotoSlider, edit)
          └─ return "handled" to stop the walk
@@ -200,7 +209,7 @@ TwMouseMotion(x, y)                       src/TwMgr.c:5533   public entry point
 
 `TwMouseButton()` and `TwMouseWheel()` join the same `TwMouseEvent()` path and additionally promote
 the handling bar with `TwSetTopBar()`. Keyboard input takes a sibling route: `TwKeyPressed()`
-(`src/TwMgr.c:5752`) normalises the key through `TranslateKey()` (`src/TwMgr.c:5545`) and then makes
+(`src/TwMgr.c`) normalises the key through `TranslateKey()` (`src/TwMgr.c`) and then makes
 three dispatch passes — the bar under the mouse, then non-minimised bars in z-order, then minimised
 ones. Full detail in [[Input-and-Event-Handling]].
 
@@ -211,17 +220,17 @@ the definition-string parser:
 
 ```text
 TwAddVarRW(bar, "Count", TW_TYPE_INT32, &count, " min=1 max=100 ")
-                                          src/TwMgr.c:4181
-└─ AddVar(...)                            src/TwMgr.c:3895
+                                          src/TwMgr.c
+└─ AddVar(...)                            src/TwMgr.c
    ├─ build the CTwVarAtom (or a struct proxy group) and set type defaults
    ├─ append it to bar->m_VarRoot.m_Vars
    └─ if a def string was given, synthesise `bar`/`name` def and call:
-      └─ TwDefine(" `Bar`/`Count` min=1 max=100 ")   src/TwMgr.c:4515
+      └─ TwDefine(" `Bar`/`Count` min=1 max=100 ")   src/TwMgr.c
          ├─ ParseToken()             tokenise name / attrib pairs
-         ├─ GetBarVarFromString()    src/TwMgr.c:4382  resolve bar + var
-         ├─ BarVarHasAttrib()        src/TwMgr.c:4443  attribute name → id
-         └─ BarVarSetAttrib()        src/TwMgr.c:4459  apply the value
-            └─ CTwVar_SetAttribBase() src/TwBar.c:1041 shared per-variable attributes
+         ├─ GetBarVarFromString()    src/TwMgr.c  resolve bar + var
+         ├─ BarVarHasAttrib()        src/TwMgr.c  attribute name → id
+         └─ BarVarSetAttrib()        src/TwMgr.c  apply the value
+            └─ CTwVar_SetCommonAttrib() src/TwBar.c shared per-variable attributes
 ```
 
 This is why `TwAddVarRW(..., def)` and a later `TwDefine()` behave identically — they are the same
@@ -234,11 +243,11 @@ The library keeps process-wide state rather than handing the application a conte
 
 | Global | Where | What it is |
 |---|---|---|
-| `g_TwMgr` | `src/TwMgr.c:35` | The **current** manager — every internal function reads it |
-| `g_TwMasterMgr` | `src/TwMgr.c:84` | The manager created by `TwInit()`; owns renderer and fonts |
-| `g_Wnds` | `src/TwMgr.c:65` | window id → manager table, for multi-window applications |
+| `g_TwMgr` | `src/TwMgr.c` | The **current** manager — every internal function reads it |
+| `g_TwMasterMgr` | `src/TwMgr.c` | The manager created by `TwInit()`; owns renderer and fonts |
+| `g_Wnds` | `src/TwMgr.c` | window id → manager table, for multi-window applications |
 | `g_DefaultSmallFont` … | `src/TwFonts.c` | The shared bitmap fonts |
-| `g_ErrorHandler`, `g_BreakOnError` | `src/TwMgr.c:36-37` | Error reporting installed by `TwHandleErrors()` |
+| `g_ErrorHandler`, `g_BreakOnError` | `src/TwMgr.c` | Error reporting installed by `TwHandleErrors()` |
 
 This is inherited from the C++ original and was kept deliberately by the C99 rewrite, since changing
 it would break the public API. Practical implications: **the library is not thread-safe**, only one
@@ -247,7 +256,7 @@ than by passing a handle.
 
 ## Asynchronous drawing
 
-`ITwGraph` exposes an `IsDrawing()` predicate, and `TwFreeAsyncDrawing()` (`src/TwMgr.c:1744`) spins
+`ITwGraph` exposes an `IsDrawing()` predicate, and `TwFreeAsyncDrawing()` (`src/TwMgr.c`) spins
 — sleeping 1 ms at a time, for at most 0.25 s — until the backend reports that it has finished. Both
 `TwDraw()` and `TwTerminate()` call it first. Neither shipped OpenGL backend draws asynchronously,
 so in practice this is a guard inherited from the Direct3D-era design; it matters only if a new
@@ -263,5 +272,4 @@ backend defers work to another thread. See [[Rendering-and-Text]].
 
 ---
 
-*Written against commit `902b9f3`. Line-number references are valid for that commit; function names
-are the stable anchor.*
+*Written against commit `2209055`. Function and type names are the stable anchor.*

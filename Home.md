@@ -18,7 +18,7 @@ single C compiler and no external build system.
 | **Clipboard via a callback** (`TwSetClipboardCallback()`) | The library no longer reaches the system clipboard itself, so it needs no toolkit linkage and no companion DLL on Windows |
 | **Cursor shapes via a callback** (`TwSetCursorCallback()`) | Toolkits that own the cursor (GLFW3's Cocoa backend, for one) stay authoritative instead of fighting the library |
 | **New layout parameters** `full_width`, `align_left`, `align_right` | Per-widget control of the label column: span the full width, or right-align a label with direction-aware ellipsis |
-| **Reworked RotoSlider** | Drag feedback redrawn around a hidden cursor, with contrast rings and a comet-tail arc that tracks direction past 180° |
+| **Reworked RotoSlider** | Drag feedback redrawn around a hidden cursor, with contrast rings and a comet-tail arc that tracks direction past 180° — and, since the style refactor, artwork and hit radius that scale with the active font |
 | **Single `nob.c` build** | One script, one C compiler — no Makefiles, CMake or Visual Studio projects |
 | `TW_TYPE_STDSTRING` **removed** | `std::string` cannot be named in a C99 header; `TW_TYPE_CDSTRING` covers dynamic strings |
 
@@ -91,6 +91,7 @@ TwDraw();
 | [[Core-Data-Structures]] | `CTwMgr`, `CTwBar`, `CTwVar` and friends, field by field |
 | [[Type-System-and-Variable-Storage]] | `TwType` ids, registries, and the definition-string pipeline |
 | [[Widgets-and-Layout]] | How the variable tree becomes rows, columns and pixels |
+| [[Style-and-Theming]] | The per-bar style context, font-derived metrics, and the planned theme API |
 | [[Rendering-and-Text]] | The `ITwGraph` backend interface, both GL renderers, fonts |
 | [[Input-and-Event-Handling]] | Mouse and keyboard dispatch, clipboard and cursor |
 | [[Backends-and-Platform-Layer]] | GLFW3 / SDL3 / SFML3, vendoring, build and link requirements |
@@ -122,8 +123,8 @@ A short list of the traps documented across this wiki — each one links to the 
 
 ## About this wiki
 
-Pages describe the implementation as of the commit named in each page's footer. Where a page cites
-a line number, the function or type name next to it is the stable anchor — line numbers drift, names
+Pages describe the implementation as of the commit named in each page's footer. Source references
+name a **file and a function or type**, never a line number: names survive refactoring, line numbers
 do not.
 
 Figures under `images/` are placeholders pending real screenshots;

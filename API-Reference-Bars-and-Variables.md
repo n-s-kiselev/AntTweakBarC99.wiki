@@ -272,4 +272,4 @@ Checking every return value is tedious; installing a handler once is usually bet
 
 ---
 
-*Written against commit `902b9f3`.*
+*Written against commit `2209055`. Function and type names are the stable anchor.*

@@ -227,4 +227,4 @@ Detail and pitfalls in [[Extending-AntTweakBar]].
 
 ---
 
-*Written against commit `902b9f3`. Function and field names are the stable anchor.*
+*Written against commit `2209055`. Function and type names are the stable anchor.*

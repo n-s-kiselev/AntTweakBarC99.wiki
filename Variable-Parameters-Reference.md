@@ -272,5 +272,4 @@ TwAddVarRW(bar, "Rotation", TW_TYPE_QUAT4F, &rot, " axisz=-z showval=true ");
 
 ---
 
-*Written against commit `902b9f3`. Every parameter listed here was checked against the
-`…HasAttrib()` tables in `src/TwBar.c`.*
+*Written against commit `2209055`. Function and type names are the stable anchor.*

@@ -23,10 +23,14 @@ flowchart TD
     F["if valueswidth=fit:<br/>CTwBar_ComputeValuesWidth()<br/><i>then re-derive m_VarX1</i>"]
     G["CTwBar_ListLabels() / CTwBar_ListValues()<br/><i>build the row strings</i>"]
     H["ITwGraph BuildText into<br/>m_LabelsTextObj / m_ValuesTextObj"]
-    I["CTwBar_Draw()<br/><i>backgrounds, widgets, text, handles</i>"]
+    I["resolve m_Layout<br/><i>TwBarLayout: content bounds, row height</i>"]
+    J["CTwBar_Draw()<br/><i>backgrounds, widgets, text, handles</i>"]
 
-    A --> B --> C --> D --> E --> F --> G --> H --> I
+    A --> B --> C --> D --> E --> F --> G --> H --> I --> J
 ```
+
+Font-derived visual metrics are **not** recomputed here: they live in the bar's style context
+(`m_Style`), resolved once at bar creation and on font change. See [[Style-and-Theming]].
 
 ## Step 1 — flattening the tree into rows
 
@@ -84,13 +88,55 @@ Two clamps always follow: the label column keeps at least 32 px (`m_VarX1 >= m_V
 `m_VarX1` never exceeds `m_VarX2`. The vertical counterparts `m_VarY0`/`m_VarY1`/`m_VarY2` bound the
 row area below the title bar.
 
+The insets those expressions use now come from the style context —
+`content_left_inset_px`, `content_right_inset_px`, `content_top_inset_px` and
+`content_bottom_inset_px`, defaulting to `h+1`, `h+3`, `h+9` and `h+3` for a font of height `h`.
+
+### `TwBarLayout` — the shared derived bounds
+
+A second, smaller structure is resolved at the end of `CTwBar_Update()` and stored as
+`CTwBar.m_Layout`. Its purpose is to give drawing and hit testing one shared source for row
+positions instead of each rederiving them:
+
+```c
+typedef struct TwBarLayout {
+    int content_x0, content_x1;   /* half-open */
+    int content_y0, content_y1;   /* half-open */
+    int row_height_px;            /* m_CharHeight + m_LineSep */
+    int visible_row_count;
+} TwBarLayout;
+```
+
+Unlike the `m_Var*` fields it is in **absolute screen coordinates** (it folds in `m_PosX`/`m_PosY`)
+and its bounds are **half-open**; the inclusive endpoints the renderer wants are formed at the call
+site. Four helpers consume it:
+
+| Helper | Purpose |
+|---|---|
+| `CTwBar_LayoutRowY(bar, line)` | top Y of a row — `content_y0 + line*row_height_px` |
+| `CTwBar_LayoutRowAtY(bar, y)` | the inverse, for hit testing |
+| `CTwBar_MultilineBlockY(bar, line, *y0, *y1)` | half-open Y span of a multiline block, clamped |
+| `CTwBar_MultilineBlockYForAtom(bar, atom, *y0, *y1)` | same, addressed by atom |
+
+Row highlighting, pointer hit testing, keyboard activation, RotoSlider activation and enum popup
+anchoring all go through these.
+
+> [!NOTE]
+> `TwBarLayout` is **derived from, not a replacement for**, `m_VarX0/X1/X2` and `m_VarY0/Y1/Y2`,
+> which are still computed first and still used by the large majority of the code (~167 references
+> versus ~10 for `m_Layout`). Treat it as a partial migration in progress.
+>
+> Only `content_y0`, `content_y1` and `row_height_px` currently have readers; `content_x0`,
+> `content_x1` and `visible_row_count` are populated but not yet consumed anywhere.
+
 ## Step 3 — fitting the columns
 
 Two functions measure content in font pixels by summing `m_CharWidth[c]` per character.
 
 **`CTwBar_ComputeLabelsWidth()`** walks `m_HierTags` and returns the widest
-`indent + label text + 3 spaces`, where `indent = m_Level * LevelSpace` and
-`LevelSpace = max(m_CharHeight - 6, 4)` — the same spacing the hierarchy handles are drawn in. The
+`indent + label text + 3 spaces`, where `indent = m_Level * group_indent_px` and the step comes from
+the bar's style context (`m_Style.geometry.group_indent_step_px`, default
+`max(m_CharHeight - 6, 4)`) — the same spacing the hierarchy handles are drawn in. The
 three-space margin is what visually separates the label column from the value column. Custom-type
 rows are excluded. A variable with an empty `m_Label` falls back to its `m_Name`.
 
@@ -116,8 +162,8 @@ static inline int CTwBar_RowWidgetX0(const CTwBar *_Bar, const CTwVar *_Var, int
 {
     if( _Var->m_FullWidth )
     {
-        int LevelSpace = max(_Bar->m_Font->m_CharHeight-6, 4);
-        return _Bar->m_PosX + _Bar->m_VarX0 + _Level*LevelSpace;
+        int group_indent_px = _Bar->m_Style.geometry.group_indent_step_px;
+        return _Bar->m_PosX + _Bar->m_VarX0 + _Level*group_indent_px;
     }
     return _Bar->m_PosX + _Bar->m_VarX1;
 }
@@ -143,7 +189,7 @@ buttons, separators, multiline text and custom widgets uniformly.
 Every row is drawn through a single fixed-position `DrawText()` call, so per-row alignment cannot be
 expressed as a coordinate — it has to live in the string. `CTwBar_ListLabels()` therefore **left-pads
 the label with spaces** until its right edge lands on the label column's boundary, which is
-`WidthMax - 3*Space`: the same `WidthMax` the left-aligned path clips against, minus the same
+`label_width_limit_px - 3*space_glyph_width_px`: the same limit the left-aligned path clips against, minus the same
 three-space gap `CTwBar_ComputeLabelsWidth()` adds past the longest label. Reserving that gap is what
 stops a right-aligned label touching the value column.
 
@@ -238,8 +284,8 @@ Presentation detail is in [[Widget-Gallery-and-RotoSlider]].
 The touch points, in the order a change usually flows through them:
 
 1. **Storage** — a field on `CTwVar` (all variables) or in `CTwVal` (type-specific).
-2. **Parameter** — an id in `EVarAttribs`, a string in `CTwVar_HasAttribBase()`, cases in
-   `CTwVar_SetAttribBase()` and `CTwVar_GetAttribBase()`.
+2. **Parameter** — an id in `EVarAttribs`, a string in `CTwVar_HasCommonAttrib()`, cases in
+   `CTwVar_SetCommonAttrib()` and `CTwVar_GetCommonAttrib()`.
 3. **Row generation** — `CTwBar_BrowseHierarchy()` if it changes how many rows a variable occupies.
 4. **Fitting** — `CTwBar_ComputeLabelsWidth()` / `CTwBar_ComputeValuesWidth()` if it changes measured
    width.
@@ -253,4 +299,4 @@ The `align_right`/`align_left` change is a worked example of exactly this path �
 
 ---
 
-*Written against commit `902b9f3`. Function and field names are the stable anchor.*
+*Written against commit `2209055`. Function and type names are the stable anchor.*

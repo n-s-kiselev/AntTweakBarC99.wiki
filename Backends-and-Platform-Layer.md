@@ -93,8 +93,8 @@ their own events, which is a dozen lines — see the integration guides.
 | Backend | Examples | Language | Validated on |
 |---|---|---|---|
 | **GLFW3** | `examples/glfw/` (13) | C99, except `Advanced_cpp_glfw.cpp` | Linux, macOS, Windows/MinGW |
-| **SDL3** | `examples/sdl/` (13) | C99, except `Advanced_cpp_sdl.cpp` | macOS; Windows link set determined but unvalidated; Linux not yet validated |
-| **SFML3** | `examples/sfml/` (13) | **all C++** — SFML has no C API | macOS; Windows/Linux not yet validated |
+| **SDL3** | `examples/sdl/` (13) | C99, except `Advanced_cpp_sdl.cpp` | macOS and Windows (MinGW); Linux not yet built or tested |
+| **SFML3** | `examples/sfml/` (13) | **all C++** — SFML has no C API | macOS and Windows (MinGW); Linux not yet built or tested |
 
 The unvalidated combinations are marked as such in `nob.c` itself, which fails with a clear message
 rather than producing a broken build.
@@ -108,8 +108,8 @@ Nothing is downloaded at build time; a fresh clone builds offline.
 | **GLAD** (`vendor/glad/`) | library **and** examples | `glad.c`, compiled twice — once into the library (its own private function pointers, loaded by `gladLoadGL()` in the core renderer) and once more as `GLAD_OBJ` for the examples |
 | **sds** (`vendor/sds/`) | library | `sds.c`, compiled into the library |
 | **GLFW3** (`vendor/glfw/`) | GLFW examples | unity build of `vendor/glfw/glfw_unity.c` → `GLFW_OBJ` |
-| **SDL3** (`vendor/sdl/`) | SDL examples | per-file compilation of a curated source list → `libsdl3_vendored.a`, using this project's own trimmed `vendor/sdl/config/SDL_build_config.h` (video + events + GL only; audio, joystick, haptic, sensor, camera, GPU and dialog compiled out) |
-| **SFML3** (`vendor/sfml/`) | SFML examples | C++ sources → `SFML_OBJ` |
+| **SDL3** (`vendor/sdl/`) | SDL examples | per-file compilation of a common source list plus a per-platform one (`sdl_sources_macos[]` / `sdl_sources_win32[]`) → `libsdl3_vendored.a`, using this project's own trimmed `vendor/sdl/config/SDL_build_config.h` (video + events + GL only; audio, joystick, haptic, sensor, camera, GPU and dialog compiled out) |
+| **SFML3** (`vendor/sfml/`) | SFML examples | C++ sources → `SFML_OBJ`, from `sfml_unity.mm` on macOS but `sfml_unity_windows.cpp` on Windows, because MinGW GCC has no Objective-C++ front end |
 | **nob.h** (`vendor/nob/`) | the build itself | header-only, used by `nob.c` |
 
 > [!NOTE]
@@ -129,8 +129,8 @@ and SFML sources. (Linking C99 examples through the C++ driver would silently co
 | Backend | Include flags | macOS frameworks | Windows libs | Linux libs |
 |---|---|---|---|---|
 | **GLFW3** | `-Ivendor/glfw/include/` | `Cocoa`, `IOKit`, `CoreVideo`, `OpenGL` | `-lopengl32 -lgdi32` | `-lGL -lX11 -ldl -lpthread` |
-| **SDL3** | `-Ivendor/sdl/include/` | `Cocoa`, `IOKit`, `CoreVideo`, `Carbon`, `OpenGL`, `CoreFoundation`, `UniformTypeIdentifiers` | `-luser32 -lgdi32 -lopengl32 -limm32 -lole32 -loleaut32 -luuid -lwinmm -lsetupapi -lversion` | not yet validated |
-| **SFML3** | SFML include dirs, `-DSFML_STATIC` | `Foundation`, `AppKit`, `IOKit`, `Carbon`, `OpenGL` | `-lopengl32 -lgdi32 -luser32 -lwinmm -lole32` | not yet validated |
+| **SDL3** | `-Ivendor/sdl/include/` | `Cocoa`, `IOKit`, `CoreVideo`, `Carbon`, `OpenGL`, `CoreFoundation`, `UniformTypeIdentifiers` | `-luser32 -lgdi32 -lopengl32 -limm32 -lole32 -loleaut32 -luuid -lwinmm -lsetupapi -lversion` | not yet built or tested |
+| **SFML3** | SFML include dirs, `-DSFML_STATIC` (all platforms) | `Foundation`, `AppKit`, `IOKit`, `Carbon`, `OpenGL` | `-lopengl32 -lgdi32 -luser32 -lwinmm -lole32` | not yet built or tested |
 
 On Linux the GLFW link set is deliberately minimal: `-lXrandr`, `-lXi` and `-lXxf86vm` are **not**
 linked because GLFW `dlopen`s those X11 extensions at runtime and degrades gracefully without them —
@@ -166,4 +166,4 @@ a library that is deliberately free of them. See [[Extending-AntTweakBar]].
 
 ---
 
-*Written against commit `902b9f3`. Function names and `nob.c` function names are the stable anchor.*
+*Written against commit `2209055`. Function and type names are the stable anchor.*

@@ -201,4 +201,4 @@ value to disk. Internals: [[Type-System-and-Variable-Storage]].
 
 ---
 
-*Written against commit `902b9f3`.*
+*Written against commit `2209055`. Function and type names are the stable anchor.*

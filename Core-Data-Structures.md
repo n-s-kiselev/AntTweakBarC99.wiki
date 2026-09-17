@@ -33,6 +33,8 @@ classDiagram
         color32 m_Col... (45 colours)
         int m_VarX0, m_VarX1, m_VarX2
         CHierTagArray m_HierTags
+        TwStyle m_Style
+        TwBarLayout m_Layout
         CRotoSlider m_Roto
         CEditInPlace m_EditInPlace
     }
@@ -115,9 +117,9 @@ One per window; declared in `src/TwMgr.h`. It is the root of everything.
 
 | Global | Declared | Meaning |
 |---|---|---|
-| `g_TwMgr` | `src/TwMgr.c:35` | The **current** manager. Every internal function reads it |
-| `g_TwMasterMgr` | `src/TwMgr.c:84` | The manager created by `TwInit()`; owns the renderer and the default fonts |
-| `g_Wnds` | `src/TwMgr.c:65` | `static CTwWndArray` mapping window id → manager, for multi-window applications |
+| `g_TwMgr` | `src/TwMgr.c` | The **current** manager. Every internal function reads it |
+| `g_TwMasterMgr` | `src/TwMgr.c` | The manager created by `TwInit()`; owns the renderer and the default fonts |
+| `g_Wnds` | `src/TwMgr.c` | `static CTwWndArray` mapping window id → manager, for multi-window applications |
 
 `TwSetCurrentWindow(id)` finds or creates that window's manager and points `g_TwMgr` at it. A
 single-window application never sees this machinery: everything runs against
@@ -143,9 +145,38 @@ interaction state.
 | Row list | `m_HierTags` (`CHierTagArray`) — the flattened rows |
 | Cached text | `m_TitleTextObj`, `m_LabelsTextObj`, `m_ValuesTextObj`, `m_ShortcutTextObj`, `m_HeadersTextObj` — opaque `ITwGraph` text objects |
 | Widgets | `m_Roto` (`CRotoSlider`), `m_EditInPlace` (`CEditInPlace`), `m_CustomRecords` (`CustomMap`) |
+| Resolved style | `m_Style` (`TwStyle`) — font-derived pixel metrics, resolved at creation and font change |
+| Derived layout | `m_Layout` (`TwBarLayout`) — shared content bounds and row height, resolved each update |
 
 `m_VarX0` / `m_VarX1` / `m_VarX2` are the column boundaries that drive all layout — see
 [[Widgets-and-Layout]].
+
+### `TwStyle` — resolved visual metrics
+
+```c
+typedef struct TwStyle { TwStyleGeometry geometry; } TwStyle;
+```
+
+`TwStyleGeometry` holds 18 `int` fields in screen pixels — group indentation, label origin, the four
+content insets, title height, and the full RotoSlider metric set — each derived from the active
+font. `TwStyle_Init()` (a `static inline` in `src/TwBar.h`) resolves them, and is called only from
+`CTwBar_Create()` and `CTwMgr_SetFont()`, never per frame. There is deliberately no colour half; see
+[[Style-and-Theming]] for the fields, defaults and reasoning.
+
+### `TwBarLayout` — derived screen-space bounds
+
+```c
+typedef struct TwBarLayout {
+    int content_x0, content_x1, content_y0, content_y1;   /* half-open, absolute */
+    int row_height_px;
+    int visible_row_count;
+} TwBarLayout;
+```
+
+Computed at the end of `CTwBar_Update()` from the `m_Var*` fields plus `m_PosX`/`m_PosY`, and read
+through `CTwBar_LayoutRowY()`, `CTwBar_LayoutRowAtY()` and the two multiline-block helpers. It
+supplements rather than replaces the `m_Var*` fields, and three of its six members currently have no
+readers — detail in [[Widgets-and-Layout]].
 
 ## `CTwVar`, `CTwVarAtom`, `CTwVarGroup` — the variable tree
 
@@ -222,8 +253,8 @@ them apart by `m_SubLine`.
 
 | Struct | Held by | Purpose |
 |---|---|---|
-| `CRotoSlider` | `CTwBar.m_Roto` | RotoSlider drag: `m_Var`, `m_PreciseValue`, `m_Value0`, `m_Angle0`, `m_AngleDT`, `m_Origin`/`m_Current`/`m_Previous` (`CPoint`), `m_Subdiv` |
-| `CEditInPlace` | `CTwBar.m_EditInPlace` | Text editing: `m_Var`, `m_String` (`sds`), `m_CaretPos`, `m_SelectionStart`, `m_FirstChar`, `m_Clipboard` fallback buffer, `m_DesiredX` for Up/Down column memory |
+| `CRotoSlider` | `CTwBar.m_Roto` | RotoSlider drag: `m_Var`, `m_PreciseValue`, `m_Value0`, `m_Angle0`, `m_AngleDT`, `m_Origin`/`m_Current`/`m_Previous` (`CPoint`), `m_Subdiv`. Cleared by `CRotoSlider_ClearInteraction()` when a drag ends. The widget's *dimensions* live in `m_Style`, not here; the older `CTwBar.m_RotoMinRadius` is now seeded from the style and never read |
+| `CEditInPlace` | `CTwBar.m_EditInPlace` | Text editing: `m_Var`, `m_String` (`sds`), `m_CaretPos`, `m_SelectionStart`, `m_FirstChar`, `m_Clipboard` fallback buffer, `m_DesiredX` for Up/Down column memory. `CTwBar_EditInPlaceClearInteraction()` releases ownership after commit or cancel, keeping the buffers for reuse |
 | `CCustomRecord` / `CustomMap` | `CTwBar.m_CustomRecords` | Per-frame bookkeeping for custom struct widgets, rebuilt each frame |
 | `CPoint` | various | Trivial `{x, y}` with `CPoint_Make()` / `CPoint_Sub()` |
 
@@ -275,6 +306,7 @@ implementations are `TwGraphOpenGL` and the Core-profile equivalent. Text object
 | `CStruct` / `CEnum` entries | `TwDefineStruct()` / `TwDefineEnum()` | manager teardown | Never individually removed; ids stay valid for the session |
 | `CStructProxy` / `CMemberProxy` | appended as list nodes by `AddVar()` | freed all at once at manager teardown | Addresses must stay stable |
 | Text objects (`void *`) | `ITwGraph::NewTextObj()` | `ITwGraph::DeleteTextObj()` | Rebuilt on resize and font change |
+| `TwStyle` / `TwBarLayout` | resolved in place inside `CTwBar` | — | Plain value members; no allocation, nothing to free |
 | `sds` fields | `sdsnew()`/`sdscpy()` at their owner's init | `sdsfree()` in the owner's `_Free` | Never `free()`d directly |
 
 ## Where to go next
@@ -286,5 +318,4 @@ implementations are `TwGraphOpenGL` and the Core-profile equivalent. Text object
 
 ---
 
-*Written against commit `902b9f3`. Line-number references are valid for that commit; type and field
-names are the stable anchor.*
+*Written against commit `2209055`. Function and type names are the stable anchor.*

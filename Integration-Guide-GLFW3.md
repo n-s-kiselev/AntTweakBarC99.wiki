@@ -330,4 +330,4 @@ the smallest complete one.
 
 ---
 
-*Written against commit `902b9f3`. Mappings reproduce `examples/glfw/Triangle_glfw.c`.*
+*Written against commit `2209055`. Function and type names are the stable anchor.*
