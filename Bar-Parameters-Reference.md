@@ -50,7 +50,7 @@ TwDefine(" Settings color='40 60 90' alpha=200 text=light ");
 | `contained` | bool | Keep the bar inside the window bounds |
 | `labelalign` | `left` \| `right` | Sets `align_right` on every variable already in the bar (groups keep their labels on the left). Reads back the last value set; default `left` |
 | `valuealign` | `default` \| `left` \| `center` \| `right` | Sets `valuealign` on every variable already in the bar, struct members and group summaries included; `default` restores each type's default. Reads back the last value set; default `default` |
-| `snap` | bool | Snap the bar to the window's edges while it is dragged, when `GLOBAL snapdistance` is above 0. Default `true`; also toggled by the title's **U** button |
+| `snap` | bool | Snap the bar to the window's edges and to other bars while it is dragged or resized by a corner, when `GLOBAL snapdistance` is above 0. Default `true`; also toggled by the title's **U** button |
 
 ![Position and size](images/bar-position-size.png)
 
@@ -98,7 +98,7 @@ Setting them via `GLOBAL` is clearer.
 | `contained` | bool | Default `contained` for bars |
 | `buttonalign` | `left` \| `center` \| `right` | Alignment of button labels |
 | `overlap` | bool | Allow bars to overlap the window content area |
-| `snapdistance` | pixels ≥ 0 | While a bar is dragged, an edge of the bar within this distance of a window edge (inside or outside) is pulled flush to it; corners follow from both axes. `0` (default) disables snapping |
+| `snapdistance` | pixels ≥ 0 | While a bar is dragged or resized by a corner, an edge of the bar within this distance of a window edge (inside or outside) or of another bar's edge is pulled flush to it; corners follow from both axes. `0` (default) disables snapping |
 | `iconpos` | `bottomleft`/`bl`, `bottomright`/`br`, `topleft`/`tl`, `topright`/`tr`, and the `lb`/`rb`/`lt`/`rt` spellings | Where iconified bars are parked |
 | `iconalign` | `vertical`/`vert` \| `horizontal`/`horiz` | How iconified bars stack |
 | `iconmargin` | `x y` in pixels | Margin around the icon area |
@@ -144,11 +144,26 @@ TwDefine(" GLOBAL snapdistance=12 ");   /* snap within 12 px of an edge */
 TwDefine(" Settings snap=false ");      /* except this bar */
 ```
 
-Snapping applies only while the user drags a bar; `position=`, resizing a bar and resizing the
-window leave it alone. A snapped bar comes off the edge once the pointer has moved more than
-`snapdistance` pixels past it. While `snapdistance` is above 0, every movable bar shows a **U**
+Snapping applies while the user drags a bar, and while they resize it by a corner: then only the
+edges being pulled snap, and never below the bar's minimum size. `position=`, `size=` and
+resizing the window leave bars alone. A snapped bar comes off the edge once the pointer has moved
+more than `snapdistance` pixels past it.
+
+Besides the window's edges, a bar snaps to the other visible, expanded bars of the same window
+(minimized bars and popup lists do not count):
+
+- **flush** — its left edge against another bar's right edge, its top against a bottom, and so
+  on, when the two bars overlap along the other axis, give or take `snapdistance`;
+- **lined up** — its left edge with another bar's left edge, its top with a top, and so on, only
+  when along the other axis the two bars already touch, give or take `snapdistance`. A bar placed
+  beside another therefore lines up corner to corner only if their tops were already within
+  `snapdistance`; otherwise it just sits flush against it.
+
+The bars touch with no gap. Snapping is a magnet only: once released, every bar moves on its own
+again. While `snapdistance` is above 0, every movable bar shows a **U**
 button next to the **F** button in its title: a bright U means snapping is on for that bar, a faded
-U that it is off; clicking it toggles the bar's `snap` parameter.
+U that it is off; clicking it toggles the bar's `snap` parameter. The flag only decides whether that
+bar snaps when it is moved or resized; other bars snap to it either way.
 
 ## Complete bar parameter index
 

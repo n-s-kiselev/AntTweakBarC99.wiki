@@ -19,7 +19,7 @@ single C compiler and no external build system.
 | **Cursor shapes via a callback** (`TwSetCursorCallback()`) | Toolkits that own the cursor (GLFW3's Cocoa backend, for one) stay authoritative instead of fighting the library |
 | **New layout parameters** `full_width`, `align_left`, `align_right`, `valuealign` | Per-widget control of both columns: span the full width, right-align a label with direction-aware ellipsis, or place a value left, centred or right |
 | **Bar-wide alignment** `labelalign`, `valuealign` | Align every label or value in a bar with one `TwDefine` |
-| **Edge snapping** `snapdistance`, `snap` | A dragged bar is pulled flush to a nearby window edge; the title's **U** button turns it off per bar |
+| **Edge snapping** `snapdistance`, `snap` | A bar dragged or resized by a corner is pulled flush to a nearby window edge or another bar, corner to corner when it already touches it; the title's **U** button turns it off per bar |
 | **Reworked RotoSlider** | A thin ring with a progress arc (yellow towards min, violet towards max) that tracks direction past 180°, bound ticks when the range fits in one turn, and a disc in place of the hidden cursor. It scales with the font; `rotosteps` sets the steps per turn |
 | **Embedded TrueType font** | Every font is rasterized from one Rubik face, so text and button glyphs stay sharp at any size and `fontscaling` |
 | **Single `nob.c` build** | One script, one C compiler — no Makefiles, CMake or Visual Studio projects |
