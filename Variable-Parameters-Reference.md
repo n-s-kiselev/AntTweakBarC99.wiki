@@ -50,6 +50,7 @@ Applicable to atoms, groups and struct variables alike.
 | `full_width` | bool | Widget spans the label **and** value columns, with no separate label |
 | `align_right` | bool | Right-align the label within the label column |
 | `align_left` | bool | Left-align the label (the default) |
+| `valuealign` | `default` \| `left` \| `center` \| `right` | Position of the value's text in the value column. `default`: `center` for enum lists, `left` for everything else |
 
 ### Layout parameters in detail
 
@@ -65,6 +66,23 @@ and gets a trailing ellipsis, a right-aligned one keeps its end and gets a leadi
 ```text
 align_left    Very long label nam..
 align_right   ..e that will not fit
+```
+
+`valuealign` does for the value column what `align_right` does for labels. A value that does not
+fit is always clipped on the right with a trailing ellipsis, whatever its alignment, so only values
+that fit move. An enum list's drop-down entries follow the list's own `valuealign`, so by default
+they are centred too. Values that are not one line of text (buttons, custom types, multiline text)
+ignore it; buttons have their own bar parameter, `buttonalign`. While a row is hovered, its
+`+`/`-`, `[o]` or list buttons take room on the right, and centred or right-aligned text moves
+left to make space.
+
+The bar parameters `labelalign` and `valuealign` set the same values on every variable already in
+the bar in one call; variables added later keep their own defaults.
+
+```text
+valuealign=left     |0.50          |
+valuealign=center   |     0.50     |
+valuealign=right    |          0.50|
 ```
 
 ![full_width](images/params-full-width.png)
@@ -88,6 +106,7 @@ For `TW_TYPE_CHAR`, the signed/unsigned integer types, `TW_TYPE_FLOAT` and `TW_T
 | `max` | number | Upper bound |
 | `step` | number | Increment per arrow click, per drag unit, and the RotoSlider quantum |
 | `precision` | `-1` … `12` | Digits shown after the decimal point; `-1` restores automatic precision |
+| `rotosteps` | integer ≥ 0 | RotoSlider steps per turn. `0` (default) chooses automatically: 256, or three times the range for a range shorter than 85 steps, so it fits in a third of a turn. Reads back the steps in use |
 | `hexa` | bool | Display an integer in hexadecimal |
 
 ![Numeric parameters](images/params-min-max-step.png)
@@ -247,6 +266,7 @@ TwAddVarRW(bar, "Rotation", TW_TYPE_QUAT4F, &rot, " axisz=-z showval=true ");
 | `order` | colour | `ogl` \| `dx` (legacy alias of `colororder`) |
 | `precision` | float, double | `-1` … `12` |
 | `readonly` | all | bool |
+| `rotosteps` | numeric | integer ≥ 0 |
 | `showval` | quaternion, direction | bool |
 | `step` | numeric | number |
 | `true` | bool | text |

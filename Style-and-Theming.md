@@ -62,16 +62,20 @@ With `h` = the active font's `m_CharHeight`:
 | `content_bottom_inset_px` | `h + 3` | Clearance above the bottom edge |
 | `title_height_px` | `h + 2` | Title background, separator and header highlight |
 | `roto_activation_radius_px` | `(24h+7)/14` | Radius outside which a RotoSlider drag engages |
-| `roto_ring_inner_radius_px` | `(31h+7)/14` | Inner contrast ring |
-| `roto_ring_middle_radius_px` | `(32h+7)/14` | Middle ring |
-| `roto_ring_outer_radius_px` | `(33h+7)/14` | Outer contrast ring |
-| `roto_bound_spoke_length_px` | `(40h+7)/14` | Length of the min/max bound spokes |
-| `roto_max_bound_dot_radius_px` | `(7h+7)/14` | Dot marking the maximum bound |
-| `roto_min_bound_dot_radius_px` | `(4h+7)/14` | Dot marking the minimum bound |
-| `roto_stroke_offset_px` | `max((h+7)/14, 1)` | Stroke offset for the cursor marker |
-| `roto_tail_outline_px` | `max((h+7)/14, 1)` | Outline width of the comet-tail dots |
-| `roto_tail_arc_offset_px[6]` | `{36, 17, 0, -16, -30, -43}` scaled by `h/14` | Arc positions of the six tail dots |
-| `roto_tail_dot_radius_px[6]` | `{8, 7, 6, 5, 4, 3}` scaled by `h/14`, floor 1 | Radii of the six tail dots |
+| `roto_ring_radius_px` | `5*IncrBtnWidth(h)/2` (25 at 14 px) | Middle of the ring: 2.5 widths of the `+`/`-` value buttons |
+| `roto_ring_width_px` | `max((2h+7)/14, 2)` | Ring and progress arc |
+| `roto_tick_overhang_px` | `max((5h+7)/14, 1)` | Bound tick length = ring width + 2× this |
+| `roto_max_tick_gap_px` | `max((6h+7)/14, 2)` | Distance between the two max ticks |
+| `roto_tick_width_px` | `max((2h+7)/14, 1)` | Bound tick stroke |
+| `roto_cursor_line_width_px` | `roto_tick_width_px` | Line from the centre to the handle |
+| `roto_cursor_line_gap_px` | `(4h+7)/14` | The line stops this far before the handle |
+| `roto_handle_diameter_px` | `2*((max(h-6,6)+2)/2)` (10 at 14 px) | Handle at the hidden cursor, the size of a title-bar button |
+| `roto_center_dot_diameter_px` | `max((4h+7)/14, 2)` | Centre dot |
+
+The RotoSlider's colours are `TW_ROTO_*` constants next to `CTwBar_DrawRotoSlider()` in
+`src/TwBar.c`: white ring at alpha 0.6, yellow `#E8C340` for the min bound, light violet `#B07CFF`
+for the max bound, and the same white at alpha 0.6 for the cursor line, the handle and the centre
+dot. There is no backdrop disc: the widget is drawn straight over the bar and the scene.
 
 ## Font-scaled RotoSlider
 
@@ -79,10 +83,10 @@ The `/14` divisors are not arbitrary: the RotoSlider artwork was authored agains
 font**, and the original code used those pixel constants directly. Resolving them through the style
 context means:
 
-- at 14 px the geometry is **bit-for-bit what it always was**, and
-- at the small, large and `fontscaling`-scaled fonts the whole widget — rings, bound spokes, comet
-  tail, *and the activation radius used for hit testing* — now scales with the text instead of
-  staying at its 14 px size.
+- at 14 px the sizes are the ones the artwork was drawn for, and
+- at the small, large and `fontscaling`-scaled fonts the whole widget — ring, arc, ticks, handle
+  *and the activation radius used for hit testing* — scales with the text instead of staying at
+  its 14 px size.
 
 > [!NOTE]
 > This is the one visible behaviour change of the style migration. Every other field reproduces its

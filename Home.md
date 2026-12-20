@@ -17,8 +17,11 @@ single C compiler and no external build system.
 | **OpenGL Core Profile** renderer (`TW_OPENGL_CORE`) | Works with modern 3.3/4.1 core contexts, not only the compatibility profile |
 | **Clipboard via a callback** (`TwSetClipboardCallback()`) | The library no longer reaches the system clipboard itself, so it needs no toolkit linkage and no companion DLL on Windows |
 | **Cursor shapes via a callback** (`TwSetCursorCallback()`) | Toolkits that own the cursor (GLFW3's Cocoa backend, for one) stay authoritative instead of fighting the library |
-| **New layout parameters** `full_width`, `align_left`, `align_right` | Per-widget control of the label column: span the full width, or right-align a label with direction-aware ellipsis |
-| **Reworked RotoSlider** | Drag feedback redrawn around a hidden cursor, with contrast rings and a comet-tail arc that tracks direction past 180° — and, since the style refactor, artwork and hit radius that scale with the active font |
+| **New layout parameters** `full_width`, `align_left`, `align_right`, `valuealign` | Per-widget control of both columns: span the full width, right-align a label with direction-aware ellipsis, or place a value left, centred or right |
+| **Bar-wide alignment** `labelalign`, `valuealign` | Align every label or value in a bar with one `TwDefine` |
+| **Edge snapping** `snapdistance`, `snap` | A dragged bar is pulled flush to a nearby window edge; the title's **U** button turns it off per bar |
+| **Reworked RotoSlider** | A thin ring with a progress arc (yellow towards min, violet towards max) that tracks direction past 180°, bound ticks when the range fits in one turn, and a disc in place of the hidden cursor. It scales with the font; `rotosteps` sets the steps per turn |
+| **Embedded TrueType font** | Every font is rasterized from one Rubik face, so text and button glyphs stay sharp at any size and `fontscaling` |
 | **Single `nob.c` build** | One script, one C compiler — no Makefiles, CMake or Visual Studio projects |
 | `TW_TYPE_STDSTRING` **removed** | `std::string` cannot be named in a C99 header; `TW_TYPE_CDSTRING` covers dynamic strings |
 
@@ -28,8 +31,8 @@ works and how the implementation is put together.
 
 ![Reworked RotoSlider](images/home-feature-rotoslider.png)
 
-*The reworked RotoSlider: drag feedback around a hidden cursor, with contrast rings and a
-comet-tail sweep arc. See [[Widget-Gallery-and-RotoSlider]].*
+*The reworked RotoSlider: a thin ring with a progress arc and bound ticks, and a disc in place of
+the hidden cursor. See [[Widget-Gallery-and-RotoSlider]].*
 
 ![Label alignment and full width](images/home-feature-alignment.png)
 

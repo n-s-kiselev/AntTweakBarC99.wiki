@@ -48,6 +48,9 @@ TwDefine(" Settings color='40 60 90' alpha=200 text=light ");
 | `resizable` | bool | Allow the user to resize the bar by its corner |
 | `movable` | bool | Allow the user to drag the bar by its title |
 | `contained` | bool | Keep the bar inside the window bounds |
+| `labelalign` | `left` \| `right` | Sets `align_right` on every variable already in the bar (groups keep their labels on the left). Reads back the last value set; default `left` |
+| `valuealign` | `default` \| `left` \| `center` \| `right` | Sets `valuealign` on every variable already in the bar, struct members and group summaries included; `default` restores each type's default. Reads back the last value set; default `default` |
+| `snap` | bool | Snap the bar to the window's edges while it is dragged, when `GLOBAL snapdistance` is above 0. Default `true`; also toggled by the title's **U** button |
 
 ![Position and size](images/bar-position-size.png)
 
@@ -95,6 +98,7 @@ Setting them via `GLOBAL` is clearer.
 | `contained` | bool | Default `contained` for bars |
 | `buttonalign` | `left` \| `center` \| `right` | Alignment of button labels |
 | `overlap` | bool | Allow bars to overlap the window content area |
+| `snapdistance` | pixels ≥ 0 | While a bar is dragged, an edge of the bar within this distance of a window edge (inside or outside) is pulled flush to it; corners follow from both axes. `0` (default) disables snapping |
 | `iconpos` | `bottomleft`/`bl`, `bottomright`/`br`, `topleft`/`tl`, `topright`/`tr`, and the `lb`/`rb`/`lt`/`rt` spellings | Where iconified bars are parked |
 | `iconalign` | `vertical`/`vert` \| `horizontal`/`horiz` | How iconified bars stack |
 | `iconmargin` | `x y` in pixels | Margin around the icon area |
@@ -133,6 +137,19 @@ TwInit(TW_OPENGL_CORE, NULL);
 Font scaling only affects text size. The framebuffer-pixel sizing of the bars themselves comes from
 `TwWindowSize()` — see [[API-Reference-Management-and-Events]].
 
+### `snapdistance` — edge snapping
+
+```c
+TwDefine(" GLOBAL snapdistance=12 ");   /* snap within 12 px of an edge */
+TwDefine(" Settings snap=false ");      /* except this bar */
+```
+
+Snapping applies only while the user drags a bar; `position=`, resizing a bar and resizing the
+window leave it alone. A snapped bar comes off the edge once the pointer has moved more than
+`snapdistance` pixels past it. While `snapdistance` is above 0, every movable bar shows a **U**
+button next to the **F** button in its title: a bright U means snapping is on for that bar, a faded
+U that it is off; clicking it toggles the bar's `snap` parameter.
+
 ## Complete bar parameter index
 
 | Parameter | Value | Scope |
@@ -161,6 +178,8 @@ Font scaling only affects text size. The framebuffer-pixel sizing of the bars th
 | `refresh` | seconds | bar |
 | `resizable` | bool | bar |
 | `size` | `width height` | bar |
+| `snap` | bool | bar |
+| `snapdistance` | pixels ≥ 0 | global |
 | `text` | `dark` \| `light` | bar |
 | `valueswidth` | pixels \| `fit` | bar |
 | `visible` | bool | bar |

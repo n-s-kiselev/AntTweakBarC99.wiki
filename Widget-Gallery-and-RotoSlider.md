@@ -187,10 +187,10 @@ not something you add — every numeric variable has one.
 **How to use it**, in the library's own words from the help bar:
 
 > To modify a numerical value, click on its label or on its roto `[.]` button, then move the mouse
-> outside of the grey circle while keeping the mouse button pressed, and turn around the circle to
-> increase or decrease the numerical value. The two grey lines depict the min and max bounds. Moving
-> the mouse far from the circle allows precise increase or decrease, while moving near the circle
-> allows fast increase or decrease.
+> outside of the circle while keeping the mouse button pressed, and turn around the circle to
+> increase or decrease the numerical value. The yellow tick marks the min bound, the two violet ticks
+> the max bound. Moving the mouse far from the circle allows precise increase or decrease, while
+> moving near the circle allows fast increase or decrease.
 
 The middle mouse button starts it directly on a value.
 
@@ -200,15 +200,25 @@ The middle mouse button starts it directly on a value.
 range; far from it the same turn covers very little, so you can land on an exact value without
 releasing the button. The pointer is hidden for the duration of the drag and restored on release.
 
-**What this fork changed.** The drag feedback was redrawn around the hidden cursor, gaining white
-contrast rings so the widget stays legible over any scene, rebalanced dot sizes, and a comet-tail
-sweep arc that correctly tracks direction past 180° — the original lost track of which way you were
-turning once the arc passed half a revolution.
+**What this fork changed.** The drag feedback is drawn in a minimal style, back to front:
+
+- a white ring at alpha 0.6;
+- a progress arc on the ring, from the angle where the drag engaged to the current angle. It is
+  yellow while the value is below its starting value (moving towards min) and violet while above
+  it (towards max), with round ends. It tracks direction past 180° — the original lost track of
+  which way you were turning once the arc passed half a revolution. After a full turn it fills the
+  ring;
+- radial ticks across the ring where the value would reach its bounds: one yellow tick for min,
+  two violet ticks for max, the bound itself exactly between them. They are shown only when the
+  whole range fits in one turn; a range one step short of a turn puts the yellow tick between the
+  violet ones;
+- a line from the centre to a round handle that replaces the hidden pointer, and a centre dot,
+  all in the ring's white at alpha 0.6. The handle is a solid disc sized like the F and U
+  title-bar buttons.
 
 A later refactor made the whole widget **scale with the active font**. Its artwork was authored for
-the normal 14 px font and used to stay that size at every font setting; rings, bound spokes, comet
-tail and the activation radius used for hit testing are now derived from the font height, and are
-bit-for-bit unchanged at 14 px. See [[Style-and-Theming]].
+the normal 14 px font and used to stay that size at every font setting; the ring, arc, ticks, handle
+and the activation radius used for hit testing are now derived from the font height. See [[Style-and-Theming]].
 
 **Tuning it** — the same parameters that govern the slider govern the RotoSlider:
 
@@ -216,8 +226,16 @@ bit-for-bit unchanged at 14 px. See [[Style-and-Theming]].
 TwAddVarRW(bar, "Angle", TW_TYPE_FLOAT, &angle, " min=-180 max=180 step=0.5 ");
 ```
 
-`step` is the quantum each subdivision advances, and `min`/`max` are drawn as the two grey bound
-lines. A variable with no bounds rotates freely.
+`step` is the quantum each subdivision advances, and `min`/`max` are drawn as the bound ticks. A
+variable with no bounds rotates freely.
+
+`rotosteps` sets how many steps one turn covers. By default it is 256, or three times the range when
+the range is shorter than 85 steps. More steps per turn cover a long range faster, fewer make it
+easier to land on an exact value near the circle:
+
+```c
+TwAddVarRW(bar, "Ambient", TW_TYPE_FLOAT, &ambient, " min=0 max=1 step=0.001 rotosteps=1000 ");
+```
 
 ---
 
