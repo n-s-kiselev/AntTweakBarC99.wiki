@@ -140,7 +140,8 @@ For `TW_TYPE_CDSTRING` and `TW_TYPE_CSSTRING(n)`.
 
 ![Multiline text](images/params-multiline-lines.png)
 
-`lines` is rejected with an "unknown type" error on any non-string variable. Each multiline widget
+`lines` is rejected with an "unknown type" error on any variable other than a string or an XY plot
+(see [XY plot variables](#xy-plot-variables)). Each multiline widget
 gets its own scrollbar, and the text wraps to the widget width. Combine with `full_width=true` for
 the widest wrap area.
 
@@ -237,6 +238,26 @@ Z-up, right-handed world:
 TwAddVarRW(bar, "Rotation", TW_TYPE_QUAT4F, &rot, " axisz=-z showval=true ");
 ```
 
+## XY plot variables
+
+For `TW_TYPE_PLOTXY`; see [[Widget-Gallery-and-RotoSlider#xy-plots]] for what the widget shows and
+how the mouse works with it.
+
+| Parameter | Value | Meaning |
+|---|---|---|
+| `lines` | integer ≥ 8 | Height of the widget in rows, the header row and the row of x buttons included (default 8) |
+| `xrange`, `yrange` | `lo hi` (lo < hi) \| `auto` | Limits for that axis's autoscale, which then fits the data within them; `auto` removes the limits. Either value also returns the axis to autoscale. Reading the parameter gives the range shown now |
+| `plotcolor` | `r g b` \| `a r g b` (0–255) | Colour of the line and the cursor dot; by default the bar's value text colour |
+
+```c
+TwAddVarRO(bar, "Orbit", TW_TYPE_PLOTXY, &orbit, " lines=12 yrange='-10 10' plotcolor='120 200 255' ");
+double shown[2];
+TwGetParam(bar, "Orbit", "xrange", TW_PARAM_DOUBLE, 2, shown);   /* the x range on screen */
+```
+
+`xrange`, `yrange` and `plotcolor` are rejected with an "unknown type" error on any other variable
+type; `lines` also applies to strings (above).
+
 ## Complete parameter index
 
 | Parameter | Applies to | Value |
@@ -259,11 +280,12 @@ TwAddVarRW(bar, "Rotation", TW_TYPE_QUAT4F, &rot, " axisz=-z showval=true ");
 | `keydecr` | numeric | key spec |
 | `keyincr` | numeric, button | key spec |
 | `label` | all | text |
-| `lines` | string | integer ≥ 2 |
+| `lines` | string, XY plot | integer ≥ 2 (string), ≥ 8 (XY plot) |
 | `max` | numeric | number |
 | `min` | numeric | number |
 | `opened` | group | bool |
 | `order` | colour | `ogl` \| `dx` (legacy alias of `colororder`) |
+| `plotcolor` | XY plot | `r g b` \| `a r g b` |
 | `precision` | float, double | `-1` … `12` |
 | `readonly` | all | bool |
 | `rotosteps` | numeric | integer ≥ 0 |
@@ -273,6 +295,7 @@ TwAddVarRW(bar, "Rotation", TW_TYPE_QUAT4F, &rot, " axisz=-z showval=true ");
 | `typeid`, `valptr` | group | internal, do not use |
 | `value` | all | set the value directly |
 | `visible` | all | bool |
+| `xrange`, `yrange` | XY plot | `lo hi` \| `auto` |
 
 ## Parameters removed in AntTweakBarC99
 

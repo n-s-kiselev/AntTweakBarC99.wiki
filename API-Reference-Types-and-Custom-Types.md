@@ -32,6 +32,25 @@ variable you bind.
 | `TW_TYPE_CSSTRING(n)` | `char[n]`, fixed size | editable text |
 | `TW_TYPE_QUAT4F` / `TW_TYPE_QUAT4D` | `float[4]` / `double[4]`, `{qx,qy,qz,qs}` | rotation ball |
 | `TW_TYPE_DIR3F` / `TW_TYPE_DIR3D` | `float[3]` / `double[3]` | direction arrow |
+| `TW_TYPE_PLOTXY` | `TwPlotXY` (below) | XY plot: points joined by lines |
+
+### `TwPlotXY`
+
+```c
+typedef struct CTwPlotXY
+{
+    const float *   X;
+    const float *   Y;
+    int             Count;
+} TwPlotXY;
+```
+
+The variable bound with `TW_TYPE_PLOTXY` is this descriptor, not the points: `Count` points, point
+`i` at `(X[i], Y[i])`. The plot joins each point to the next in array order, so the points may lie
+anywhere on the plane; a point whose x or y is not finite breaks the line. The library only reads
+the data, on every draw, and never writes it: bind with `TwAddVarRO()`, or with `TwAddVarCB()` and
+a get callback that fills a `TwPlotXY` (its fields start zeroed). Change the arrays, or `Count`, at
+any time between draws. See [[Widget-Gallery-and-RotoSlider#xy-plots]].
 
 > [!WARNING]
 > Binding storage of the wrong width is the most common cause of mysterious corruption. In C99 there

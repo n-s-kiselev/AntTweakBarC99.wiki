@@ -1,6 +1,6 @@
 # Wiki figures
 
-Every file in this directory is currently a **blank placeholder** (a grey panel with a diagonal
+Every file in this directory except `widget-plotxy.png` is currently a **blank placeholder** (a grey panel with a diagonal
 cross). Replace each one with a real screenshot or drawing, keeping the **same filename** — the wiki
 pages reference these names directly, so no page edits are needed after substitution.
 
@@ -40,6 +40,7 @@ Reference material already in the source repository that you may want to crop or
 | `widget-button-separator.png` | 640×240 | A button row and a separator row together |
 | `widget-string-editinplace.png` | 640×240 | A `TW_TYPE_CDSTRING` row during edit-in-place, caret visible |
 | `widget-multiline-text.png` | 640×240 | A multiline text widget (`lines=N`) with its scrollbar |
+| `widget-plotxy.png` | 560×430 | A `TW_TYPE_PLOTXY` widget showing a Lissajous figure (a real capture of `Advanced_c99_glfw`, not a placeholder) |
 | `widget-group-nesting.png` | 640×240 | Two levels of nested groups, one open and one folded, showing indentation |
 | `widget-struct-summary.png` | 640×240 | A struct group folded, showing its summary string, and expanded below |
 | `widget-help-bar.png` | 640×240 | The help bar showing wrapped help text for a hovered variable |

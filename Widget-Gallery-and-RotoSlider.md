@@ -83,6 +83,58 @@ TwAddVarRW(bar, "Light dir", TW_TYPE_DIR3F, lightDir, " axisz=-z ");
 
 A draggable arrow for a unit direction vector — typically a light or camera direction.
 
+## XY plots
+
+![XY plot](images/widget-plotxy.png)
+
+```c
+float xs[N], ys[N];                       /* filled and updated by the application */
+TwPlotXY path = { xs, ys, N };
+TwAddVarRO(bar, "Path", TW_TYPE_PLOTXY, &path, " lines=10 plotcolor='255 200 80' ");
+```
+
+A plot of the points `(xs[i], ys[i])`, each joined to the next by a straight line in array order.
+The points need not be sorted by x: a function's samples, a closed figure or a trajectory all work.
+A point whose x or y is not finite (NaN, infinity) breaks the line there. The arrays stay owned by
+the application and are read every time the bar is drawn, so the plot follows changing data live.
+
+The widget spans the full row width over `lines` rows (at least 8):
+
+- a **header row** with the label and, while the mouse is over the plot, the x and y of the point
+  nearest to it, marked with a dot;
+- the **framed plot**: a grid at 1, 2 or 5 times a power of ten, axis numbers, the zero lines, and
+  the line through the points;
+- per axis, three **buttons**: `L`/`U` at each end lock or unlock that bound, and `A` half way
+  between them returns the axis to autoscale. The x buttons sit under the plot, the y buttons left
+  of it.
+
+With the mouse:
+
+| Action | Effect |
+|---|---|
+| Drag inside the plot | Pans both axes; an axis with a locked bound does not move |
+| Wheel inside the plot | Zooms both axes around the mouse |
+| Wheel over the x numbers (bottom band) or the y numbers (left band) | Zooms that axis only |
+| `A` | Autoscales that axis again |
+| `L` / `U` | Locks or unlocks that bound |
+
+Neither the drag nor the wheel scrolls the bar while the mouse is over a plot.
+
+**Autoscale.** An axis in autoscale follows the data on every frame, from exactly the lowest to the
+highest coordinate, with no margin (a flat range gets ±0.5). Each axis fits the part of the line the
+other axis lets through: y fits the part within the x range shown; x fits the part within the
+y range shown when y has been panned or zoomed, and otherwise only within y's locked bounds and
+`yrange` limits. `xrange`/`yrange` limit autoscale; they do not fix the range.
+
+**Locks.** A locked bound (`L`) stays where it is through panning, zooming and autoscale: the wheel
+zooms around it, an axis locked at both ends does not zoom, and an axis with a locked bound does not
+pan. Toggling a lock never moves the view: an axis in autoscale that the toggle would move leaves
+autoscale instead, and its `A` turns bright; press it to refit. Panning or zooming an axis also
+leaves autoscale. A faded `A` means the axis is already in autoscale.
+
+Parameters: `lines`, `xrange`, `yrange`, `plotcolor` — see
+[[Variable-Parameters-Reference#xy-plot-variables]].
+
 ## Enumerations
 
 ![Enum popup](images/widget-enum-popup.png)

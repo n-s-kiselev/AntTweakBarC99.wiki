@@ -21,6 +21,7 @@ single C compiler and no external build system.
 | **Bar-wide alignment** `labelalign`, `valuealign` | Align every label or value in a bar with one `TwDefine` |
 | **Edge snapping** `snapdistance`, `snap` | A bar dragged or resized by a corner is pulled flush to a nearby window edge or another bar, corner to corner when it already touches it; the title's **U** button turns it off per bar |
 | **Reworked RotoSlider** | A thin ring with a progress arc (yellow towards min, violet towards max) that tracks direction past 180°, bound ticks when the range fits in one turn, and a disc in place of the hidden cursor. It scales with the font; `rotosteps` sets the steps per turn |
+| **XY plot widget** `TW_TYPE_PLOTXY` | Plots the application's points (x, y), joined in order by lines, live, over several full-width rows: pan, zoom, per-axis autoscale and bound locks with the mouse, and the nearest point's coordinates under the cursor |
 | **Embedded TrueType font** | Every font is rasterized from one Rubik face, so text and button glyphs stay sharp at any size and `fontscaling` |
 | **Single `nob.c` build** | One script, one C compiler — no Makefiles, CMake or Visual Studio projects |
 | `TW_TYPE_STDSTRING` **removed** | `std::string` cannot be named in a C99 header; `TW_TYPE_CDSTRING` covers dynamic strings |
