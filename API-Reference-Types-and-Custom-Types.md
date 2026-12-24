@@ -33,6 +33,7 @@ variable you bind.
 | `TW_TYPE_QUAT4F` / `TW_TYPE_QUAT4D` | `float[4]` / `double[4]`, `{qx,qy,qz,qs}` | rotation ball |
 | `TW_TYPE_DIR3F` / `TW_TYPE_DIR3D` | `float[3]` / `double[3]` | direction arrow |
 | `TW_TYPE_PLOTXY` | `TwPlotXY` (below) | XY plot: points joined by lines |
+| `TW_TYPE_COLORPICKER` | `float[4]` | Colour picker: hue strip, saturation × value square, alpha strip, hex code; r, g, b, a in 0..1 |
 
 ### `TwPlotXY`
 

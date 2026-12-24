@@ -218,6 +218,20 @@ For `TW_TYPE_COLOR32`, `TW_TYPE_COLOR3F` and `TW_TYPE_COLOR4F`.
 TwAddVarRW(bar, "Tint", TW_TYPE_COLOR4F, tint, " colormode=hls coloralpha=true ");
 ```
 
+## Colour picker variables
+
+For `TW_TYPE_COLORPICKER`.
+
+| Parameter | Value | Meaning |
+|---|---|---|
+| `coloralpha` | bool | Show the alpha strip and edit alpha, the fourth float (default false) |
+
+The picker is always eight rows high; `lines` is rejected.
+
+```c
+TwAddVarRW(bar, "Tint", TW_TYPE_COLORPICKER, tint, " coloralpha=true ");
+```
+
 ## Rotation and direction variables
 
 For `TW_TYPE_QUAT4F`, `TW_TYPE_QUAT4D`, `TW_TYPE_DIR3F` and `TW_TYPE_DIR3D`.
@@ -267,7 +281,7 @@ type; `lines` also applies to strings (above).
 | `arrow` | quaternion | `x y z` |
 | `arrowcolor` | quaternion | `r g b` |
 | `axisx`, `axisy`, `axisz` | quaternion, direction | `[+-]x\|y\|z` |
-| `coloralpha` | colour | bool |
+| `coloralpha` | colour, colour picker | bool |
 | `colormode` | colour | `rgb` \| `hls` |
 | `colororder` | colour | `rgba` \| `argb` |
 | `enum` | integer | `'0 {A}, 1 {B}'` |

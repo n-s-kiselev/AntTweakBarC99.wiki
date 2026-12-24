@@ -55,9 +55,38 @@ TwAddVarRW(bar, "Sky",   TW_TYPE_COLOR3F, sky,    NULL);
 TwAddVarRW(bar, "Fog",   TW_TYPE_COLOR32, &fog32, " colororder=argb ");
 ```
 
-Colour variables expand into a picker with a colour wheel and per-channel sliders. `colormode`
-switches between RGB and HLS editing, `coloralpha` shows the alpha channel, and `colororder` sets
-the byte order of a packed `TW_TYPE_COLOR32`.
+Colour variables show a swatch and expand into per-channel rows (Red, Green, Blue or Hue,
+Lightness, Saturation, and Alpha). `colormode` switches between RGB and HLS editing, `coloralpha`
+shows the alpha channel, and `colororder` sets the byte order of a packed `TW_TYPE_COLOR32`. For
+picking a colour by eye, see the [colour picker](#colour-picker) below.
+
+## Colour picker
+
+```c
+float tint[4] = { 1, 0.5f, 0.2f, 1 };   /* r, g, b, a, each 0..1 */
+TwAddVarRW(bar, "Tint", TW_TYPE_COLORPICKER, tint, " coloralpha=true ");
+```
+
+`TW_TYPE_COLORPICKER` is a picker in the manner of GLV's colour picker, eight full-width rows
+high:
+
+| Row | What |
+|---|---|
+| 1 | The label, a swatch of the colour and its 0–255 values, `r,g,b` or `r,g,b,a` |
+| 2 | The hue strip, red through yellow, green, cyan, blue and magenta back to red |
+| 3–6 | The saturation × value square: saturation grows to the right, value downwards falls to black (rows 3–7 without alpha) |
+| 7 | With `coloralpha=true`, the alpha strip over a checker board |
+| 8 | `Hex` and the colour's code, `#RRGGBB` or `#RRGGBBAA` with alpha |
+
+A click on the hue strip, the square or the alpha strip sets the colour there, and the knob then
+follows the mouse wherever it goes, clamped to its part. A click on the code opens it for editing,
+with the code selected: type or paste a code (`#` optional, any case; `RGB`, `RRGGBB` or
+`RRGGBBAA`) and press Enter. A code that does not parse changes nothing; Esc cancels.
+
+The variable is always four floats. Without `coloralpha` the fourth is neither read nor written.
+The picker keeps its own hue, so a colour taken to grey or black and back keeps the hue it had.
+A read-only picker shows the colour, and its code can still be selected and copied.
+Parameters: [[Variable-Parameters-Reference#colour-picker-variables]].
 
 ## Rotations
 
