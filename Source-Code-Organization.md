@@ -23,7 +23,8 @@ AntTweakBarC99/
 └── License.txt               original AntTweakBar license (zlib/libpng)
 ```
 
-Everything the build produces lands under `build/` (git-ignored); the repository root stays
+Everything the build produces lands under `build/<os>/` — `linux`, `macos` or `windows`, so the
+platforms sharing one checkout do not overwrite each other (git-ignored); the repository root stays
 source-only.
 
 ## `src/` — the library
@@ -66,8 +67,8 @@ during a build, and the tables are maintained as source.
 application includes. It declares 47 public functions — 52 `TW_API` declaration lines, of which five
 are the `…GLFWcdecl` aliases selected by `#ifdef GLFW_CDECL` — plus the public enums, callback
 typedefs and the opaque `TwBar` handle. One function, `TwHandleX11SelectionRequest()`, is declared
-only under `_UNIX`. The build copies it verbatim to `build/include/AntTweakBar.h` so that
-`build/` is a self-contained `lib`+`include` pair. See [[API-Reference-Bars-and-Variables]] and its
+only under `_UNIX`. The build copies it verbatim to `build/<os>/include/AntTweakBar.h` so that
+`build/<os>/` is a self-contained `lib`+`include` pair. See [[API-Reference-Bars-and-Variables]] and its
 companion pages.
 
 ## What is compiled into the library
@@ -92,8 +93,8 @@ SRC_FOLDER "TwEventGLFW.c",
 > into the library at all — they are only used by the examples. See
 > [[Backends-and-Platform-Layer]].
 
-Each of the nine is compiled twice per `./nob` run — once into `build/static/` with `-DTW_STATIC`
-and once into `build/shared/` with `-DTW_EXPORTS` — then archived into `libAntTweakBarC99.a` and
+Each of the nine is compiled twice per `./nob` run — once into `build/<os>/obj/static/` with
+`-DTW_STATIC` and once into `build/<os>/obj/shared/` with `-DTW_EXPORTS` — then archived into `libAntTweakBarC99.a` and
 linked into the shared library.
 
 ## `vendor/` — third-party code
@@ -140,7 +141,7 @@ builds one backend's examples against it; `./nob -test` and `./nob -test-record`
 the headless regression checks in `tests/`; `./nob -clean` removes build output; `./nob -help` lists
 everything. Flag order does not matter. See [[Getting-Started]].
 
-Everything is produced under `build/`; the
+Everything is produced under `build/<os>/`; the
 [README](https://github.com/n-s-kiselev/AntTweakBarC99#how-to-build) describes that layout and every
 target in full.
 

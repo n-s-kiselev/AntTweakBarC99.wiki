@@ -10,7 +10,7 @@ Related: [[Integration-Guide-GLFW3]] · [[Integration-Guide-SDL3]] · [[Source-C
 
 Build the library with `gcc nob.c -o nob` then `./nob` — see the
 [README's "How to build"](https://github.com/n-s-kiselev/AntTweakBarC99#how-to-build) for the full
-list of targets, what lands under `build/`, and how to run the `-dynamic` examples.
+list of targets, what lands under `build/<os>/` (`linux`, `macos` or `windows`), and how to run the `-dynamic` examples.
 
 ## Your first bar
 
@@ -25,10 +25,14 @@ A complete GLFW3 program with three tweakable variables:
 static float g_BgColor[3] = { 0.1f, 0.2f, 0.4f };
 static int   g_Count      = 10;    /* TW_TYPE_INT32/BOOL32 need 4-byte storage */
 static int   g_Wireframe  = 0;
+static float g_MouseScaleX = 1.0f, g_MouseScaleY = 1.0f;   /* framebuffer / window: 2 on Retina */
 
 static void FramebufferSizeCB(GLFWwindow *window, int width, int height)
 {
-    (void)window;
+    int winW, winH;
+    glfwGetWindowSize(window, &winW, &winH);
+    g_MouseScaleX = (winW > 0) ? (float)width  / (float)winW : 1.0f;
+    g_MouseScaleY = (winH > 0) ? (float)height / (float)winH : 1.0f;
     glViewport(0, 0, width, height);
     TwWindowSize(width, height);          /* framebuffer pixels, not logical size */
 }
@@ -42,7 +46,7 @@ static void MouseButtonCB(GLFWwindow *window, int button, int action, int mods)
 static void CursorPosCB(GLFWwindow *window, double x, double y)
 {
     (void)window;
-    if (TwMouseMotion((int)x, (int)y)) return;
+    if (TwMouseMotion((int)(x * g_MouseScaleX), (int)(y * g_MouseScaleY))) return;   /* to framebuffer pixels */
 }
 
 static void ScrollCB(GLFWwindow *window, double xoff, double yoff)
@@ -68,6 +72,14 @@ int main(void)
     glfwMakeContextCurrent(window);
     gladLoadGLLoader((GLADloadproc)glfwGetProcAddress);
 
+    float sx, sy;                          /* HiDPI: scale the fonts, BEFORE TwInit() */
+    glfwGetWindowContentScale(window, &sx, &sy);
+    if (sx > 1.0f) {
+        char def[64];
+        snprintf(def, sizeof(def), "GLOBAL fontscaling=%g", (double)sx);
+        TwDefine(def);
+    }
+
     if (!TwInit(TW_OPENGL, NULL)) {
         fprintf(stderr, "TwInit failed: %s\n", TwGetLastError());
         glfwTerminate();
@@ -79,6 +91,8 @@ int main(void)
     FramebufferSizeCB(window, fbw, fbh);   /* set the size before the first frame */
 
     TwBar *bar = TwNewBar("Settings");
+    int size[2] = { (int)(220 * sx), (int)(85 * sy) };   /* bar sizes are framebuffer pixels too */
+    TwSetParam(bar, NULL, "size", TW_PARAM_INT32, 2, size);
     TwAddVarRW(bar, "Background", TW_TYPE_COLOR3F, g_BgColor,    " label='Background' ");
     TwAddVarRW(bar, "Count",      TW_TYPE_INT32,   &g_Count,     " min=1 max=100 step=1 ");
     TwAddVarRW(bar, "Wireframe",  TW_TYPE_BOOL32,  &g_Wireframe, " key=w ");
@@ -106,7 +120,7 @@ int main(void)
 
 ![First bar](images/getting-started-first-bar.png)
 
-Drag the bar by its title, click a value to edit it, drag a slider, or press `w` to toggle the
+Drag the bar by its title, click a value to edit it, turn a RotoSlider, or press `w` to toggle the
 checkbox.
 
 > [!NOTE]
@@ -123,13 +137,14 @@ To build it standalone, you supply your own GLFW3 and an OpenGL loader:
 
 ```sh
 cc -Wall -O2 -DTW_STATIC \
-   -Ibuild/include -Ivendor/glad/include -Ivendor/glfw/include \
-   first_bar.c glad.o glfw.o build/lib/libAntTweakBarC99.a \
+   -Ibuild/macos/include -Ivendor/glad/include -Ivendor/glfw/include \
+   first_bar.c glad.o glfw.o build/macos/lib/libAntTweakBarC99.a \
    -o first_bar \
    -framework Cocoa -framework IOKit -framework CoreVideo -framework OpenGL   # macOS
 ```
 
-Replace the frameworks with `-lopengl32 -lgdi32` on Windows or `-lGL -lX11 -ldl -lpthread` on Linux.
+Replace `build/macos/` with `build/windows/` or `build/linux/`, and the frameworks with
+`-lopengl32 -lgdi32` on Windows or `-lGL -lX11 -ldl -lpthread` on Linux.
 Define `TW_STATIC` when linking the static library; **omit it** when linking the shared one.
 
 > [!TIP]

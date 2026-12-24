@@ -187,7 +187,7 @@ gcc nob.c -o nob            # rebuild the build tool if nob.c changed
 ./nob                       # build the library
 ./nob -test                 # headless regression checks
 ./nob -examples-glfw        # build the examples you can run
-./build/examples/static-glfw/Advanced_c99_glfw
+./build/macos/examples/static-glfw/Advanced_c99_glfw   # build/linux/, build/windows/ elsewhere
 ```
 
 Exercise by hand, since the failure modes are visual:

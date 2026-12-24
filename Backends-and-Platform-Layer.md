@@ -142,8 +142,9 @@ hard-linking would break builds on distros that no longer package the legacy one
 
 You do not need `nob.c` to *use* the library. The requirements are:
 
-1. `include/AntTweakBar.h` on the include path (or `build/include/`).
-2. Link `build/lib/libAntTweakBarC99.a` (define `TW_STATIC`) or the shared library (do not define it).
+1. `include/AntTweakBar.h` on the include path (or `build/<os>/include/`, where `<os>` is `linux`,
+   `macos` or `windows`).
+2. Link `build/<os>/lib/libAntTweakBarC99.a` (define `TW_STATIC`) or the shared library (do not define it).
 3. An OpenGL loader in your application for your own GL calls — the library carries its own private
    GLAD copy for its internal use, so the two do not conflict.
 4. Your toolkit of choice, linked by you. The library adds no toolkit dependency.

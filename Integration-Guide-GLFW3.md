@@ -9,7 +9,7 @@ Related: [[Integration-Guide-SDL3]] · [[Getting-Started]] · [[API-Reference-Ma
 
 | Item | Notes |
 |---|---|
-| `AntTweakBar.h` | the only header; from `include/` or `build/include/` |
+| `AntTweakBar.h` | the only header; from `include/` or `build/<os>/include/` |
 | `libAntTweakBarC99.a` or the shared library | built with `./nob` |
 | GLFW3 | **yours** — the library does not link it |
 | An OpenGL loader | for *your* GL calls; the library carries its own private copy |
@@ -287,14 +287,14 @@ glfwTerminate();
 
 ```sh
 # macOS
-cc -Wall -O2 -DTW_STATIC -Ibuild/include -Iglad/include -Iglfw/include \
-   app.c glad.o glfw.o build/lib/libAntTweakBarC99.a -o app \
+cc -Wall -O2 -DTW_STATIC -Ibuild/macos/include -Iglad/include -Iglfw/include \
+   app.c glad.o glfw.o build/macos/lib/libAntTweakBarC99.a -o app \
    -framework Cocoa -framework IOKit -framework CoreVideo -framework OpenGL
 
-# Windows (MinGW)
+# Windows (MinGW): build/windows/ instead of build/macos/
 cc ... -lopengl32 -lgdi32
 
-# Linux
+# Linux: build/linux/ instead of build/macos/
 cc ... -lGL -lX11 -ldl -lpthread
 ```
 

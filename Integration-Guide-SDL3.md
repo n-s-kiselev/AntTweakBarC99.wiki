@@ -15,7 +15,7 @@ Related: [[Integration-Guide-GLFW3]] · [[Getting-Started]] · [[API-Reference-M
 
 | Item | Notes |
 |---|---|
-| `AntTweakBar.h` | the only header; from `include/` or `build/include/` |
+| `AntTweakBar.h` | the only header; from `include/` or `build/<os>/include/` |
 | `libAntTweakBarC99.a` or the shared library | built with `./nob` |
 | SDL3 | **yours** — the library does not link it |
 | An OpenGL loader | for *your* GL calls; the library carries its own private copy |
@@ -324,12 +324,12 @@ SDL_Quit();
 
 ```sh
 # macOS
-cc -Wall -O2 -DTW_STATIC -Ibuild/include -Iglad/include -Isdl/include \
-   app.c glad.o libsdl3.a build/lib/libAntTweakBarC99.a -o app \
+cc -Wall -O2 -DTW_STATIC -Ibuild/macos/include -Iglad/include -Isdl/include \
+   app.c glad.o libsdl3.a build/macos/lib/libAntTweakBarC99.a -o app \
    -framework Cocoa -framework IOKit -framework CoreVideo -framework Carbon \
    -framework OpenGL -framework CoreFoundation -framework UniformTypeIdentifiers
 
-# Windows (MinGW)
+# Windows (MinGW): build/windows/ instead of build/macos/
 cc ... -luser32 -lgdi32 -lopengl32 -limm32 -lole32 -loleaut32 -luuid \
        -lwinmm -lsetupapi -lversion
 ```
@@ -347,7 +347,7 @@ right flags.
 snippets are drawn from. Build and run it with:
 
 ```sh
-./nob -examples-sdl && ./build/examples/static-sdl/Triangle_sdl
+./nob -examples-sdl && ./build/macos/examples/static-sdl/Triangle_sdl   # build/linux/, build/windows/ elsewhere
 ```
 
 ![Result](images/integration-sdl3-result.png)
