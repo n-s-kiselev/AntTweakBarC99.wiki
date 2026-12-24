@@ -26,7 +26,7 @@ TwDefine(" GLOBAL   fontsize=3 ");
 | Parameter | Value | Meaning |
 |---|---|---|
 | `label` | text | Title shown in the bar's title bar. Defaults to the bar's name |
-| `help` | text | Text shown in the help bar when this bar is hovered |
+| `help` | text | Text listed under the bar's name in the help bar |
 | `color` | `r g b` (0–255) | Background colour |
 | `alpha` | 0–255 | Background opacity; 0 is fully transparent |
 | `text` | `dark` \| `light` | Text/contrast scheme to use against the background colour |

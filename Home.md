@@ -4,8 +4,10 @@
 (ATB), the small GUI library by Philippe Decaudin that lets a graphics application expose its
 variables as interactive tweak bars. This fork keeps ATB's public `Tw*` API and its visual style,
 but replaces the original C++ implementation with strict C99, targets modern OpenGL alongside the
-legacy compatibility profile, and ships vendored GLFW3, SDL3 and SFML3 examples that build with a
-single C compiler and no external build system.
+legacy compatibility profile, and ships vendored GLFW3, SDL3, SFML3 and raylib examples that build
+with a single C compiler and no external build system. It also extends what a bar can do: new
+widgets (an XY plot and a colour picker), new label and value alignment options, edge snapping
+between bars, a reworked RotoSlider and a scalable TrueType font — see the table below.
 
 ![AntTweakBarC99](images/home-hero.png)
 

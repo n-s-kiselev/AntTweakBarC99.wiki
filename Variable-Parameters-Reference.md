@@ -42,12 +42,12 @@ Applicable to atoms, groups and struct variables alike.
 | Parameter | Value | Meaning |
 |---|---|---|
 | `label` | text | Display text for the row. Defaults to the variable's name |
-| `help` | text | Tooltip text shown in the help bar while hovering |
+| `help` | text | Text listed under the variable in the help bar |
 | `group` | group name | Puts the variable inside a (possibly new) group |
 | `visible` | bool | Show or hide the row |
 | `readonly` | bool | Prevent editing; the value is still displayed |
 | `order` | `ogl` \| `dx` | Legacy alias of `colororder` on colour variables (`ogl` = `rgba`, `dx` = `argb`); rejected on any other variable |
-| `full_width` | bool | Widget spans the label **and** value columns, with no separate label |
+| `full_width` | bool | Widget spans the label **and** value columns, with no separate label; a button shows its caption centred on it |
 | `align_right` | bool | Right-align the label within the label column |
 | `align_left` | bool | Left-align the label (the default) |
 | `valuealign` | `default` \| `left` \| `center` \| `right` | Position of the value's text in the value column. `default`: `center` for enum lists, `left` for everything else |
@@ -111,8 +111,9 @@ For `TW_TYPE_CHAR`, the signed/unsigned integer types, `TW_TYPE_FLOAT` and `TW_T
 
 ![Numeric parameters](images/params-min-max-step.png)
 
-Setting both `min` and `max` turns the row into a slider; without them the value is edited
-numerically. `step` also governs how fast dragging changes the value.
+`min` and `max` bound the value, which is shown in another colour at a bound; the row stays a
+value field with `-`/`+` buttons and the RotoSlider either way. `step` also governs how fast
+dragging changes the value.
 
 ```c
 TwAddVarRW(bar, "Zoom",  TW_TYPE_FLOAT, &zoom,  " min=0.1 max=10 step=0.1 precision=2 ");

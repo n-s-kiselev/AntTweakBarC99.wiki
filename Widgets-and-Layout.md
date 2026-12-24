@@ -178,7 +178,7 @@ buttons, separators, multiline text and custom widgets uniformly.
 
 | Parameter | Stored in | Effect |
 |---|---|---|
-| `full_width` | `CTwVar.m_FullWidth` | Widget spans label + value width; the row draws no separate label, and the atom is excluded from value-column fitting |
+| `full_width` | `CTwVar.m_FullWidth` | Widget spans label + value width; the row draws no separate label (a button centres its caption on its rect), and the atom is excluded from value-column fitting |
 | `align_right` | `CTwVar.m_AlignRight = true` | Label is right-aligned inside the label column; over-long labels keep their **end** and get a leading ellipsis |
 | `align_left` | `CTwVar.m_AlignRight = false` | The default; over-long labels keep their **start** and get a trailing ellipsis |
 

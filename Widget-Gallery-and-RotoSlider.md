@@ -9,9 +9,10 @@ Related: [[API-Reference-Types-and-Custom-Types]] · [[Variable-Parameters-Refer
 ## How a type becomes a widget
 
 You never choose a widget directly. You bind a variable with a `TwType`, and the library picks the
-representation: numbers get sliders, booleans get checkboxes, colours get a picker, quaternions get
-a rotation ball. Parameters then adjust the details — `min`/`max` turn a numeric field into a
-slider, `lines` turns a string into a text box, `full_width` lets a widget span both columns.
+representation: numbers get a value field with `-`/`+` buttons and the RotoSlider, booleans get
+checkboxes, colours get a swatch with per-channel rows, quaternions get a rotation ball. Parameters
+then adjust the details — `min`/`max` bound a number, `lines` turns a string into a text box,
+`full_width` lets a widget span both columns.
 
 Every row is laid out as a **label column** and a **value column**; see [[Widgets-and-Layout]].
 
@@ -30,7 +31,7 @@ can be replaced with the `true` and `false` parameters.
 
 ## Numbers
 
-![Slider](images/widget-numeric-slider.png)
+![Numbers](images/widget-numeric-slider.png)
 
 ```c
 TwAddVarRW(bar, "Count", TW_TYPE_INT32, &count, " min=1 max=100 step=1 ");
@@ -39,10 +40,11 @@ TwAddVarRW(bar, "Seed",  TW_TYPE_UINT32,&seed,  " hexa=true ");
 TwAddVarRO(bar, "FPS",   TW_TYPE_FLOAT, &fps,   " precision=1 ");
 ```
 
-With `min` and `max` the row becomes a slider; without them it is a numeric field with
-increment/decrement arrows. Every numeric row also offers the RotoSlider (below). `precision`
-controls displayed decimals, `hexa` shows integers in hex, and a read-only row (`TwAddVarRO`, or
-`readonly=true`) displays without allowing edits.
+A number is a value field: click it to type a value, or hover the row for its `-` and `+` buttons,
+which step the value by `step`, and its RotoSlider button (below). `min` and `max` bound the value,
+and a value at a bound is shown in another colour. `precision` controls displayed decimals, `hexa`
+shows integers in hex, and a read-only row (`TwAddVarRO`, or `readonly=true`) displays without
+allowing edits.
 
 ## Colours
 
@@ -61,6 +63,10 @@ shows the alpha channel, and `colororder` sets the byte order of a packed `TW_TY
 picking a colour by eye, see the [colour picker](#colour-picker) below.
 
 ## Colour picker
+
+![Colour pickers without and with alpha](images/widget-colorpicker.png)
+
+Above: `Leaf`, a picker without alpha, and `Tint`, one with `coloralpha=true` over a checker board.
 
 ```c
 float tint[4] = { 1, 0.5f, 0.2f, 1 };   /* r, g, b, a, each 0..1 */
@@ -249,8 +255,10 @@ callback produced. See [[API-Reference-Types-and-Custom-Types]].
 
 ![Help bar](images/widget-help-bar.png)
 
-Hovering a variable shows its `help` text in a separate, automatically managed bar, which also lists
-the active keyboard shortcuts and explains the RotoSlider. It is an ordinary bar internally — but
+The `help` texts of every bar and variable are listed in a separate, automatically managed bar,
+grouped by bar, next to each variable's keyboard shortcuts; it also explains the RotoSlider. Hovering
+a row does not show its help: the line at the bottom of its own bar shows only its shortcut keys, if
+it has any. It is an ordinary bar internally — but
 `TwDeleteBar()` refuses to delete it.
 
 ```c
@@ -301,7 +309,7 @@ A later refactor made the whole widget **scale with the active font**. Its artwo
 the normal 14 px font and used to stay that size at every font setting; the ring, arc, ticks, handle
 and the activation radius used for hit testing are now derived from the font height. See [[Style-and-Theming]].
 
-**Tuning it** — the same parameters that govern the slider govern the RotoSlider:
+**Tuning it** — the numeric parameters `min`, `max` and `step` govern the RotoSlider too:
 
 ```c
 TwAddVarRW(bar, "Angle", TW_TYPE_FLOAT, &angle, " min=-180 max=180 step=0.5 ");
