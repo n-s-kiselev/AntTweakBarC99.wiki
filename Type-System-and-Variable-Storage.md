@@ -102,7 +102,7 @@ A struct variable is not a leaf: `AddVar()` expands it into a `CTwVarGroup` cont
 atom per member, each pointing at `base + m_Offset`. Folding the group shows the summary string
 produced by `m_SummaryCallback`.
 
-### "Ext" structs — how colours and quaternions work
+### "Ext" structs — how colors and quaternions work
 
 The `m_IsExt` half of `CStruct` exists for types whose *edited* representation differs from the
 client's storage. `TwDefineStructExt()` registers a struct with three extra callbacks
@@ -112,7 +112,7 @@ between the client's value and an internal "ext" object.
 This is how the built-in composite types are implemented: the manager registers them at init and
 stores their ids in `m_TypeColor32`, `m_TypeColor3F`, `m_TypeColor4F`, `m_TypeQuat4F`,
 `m_TypeQuat4D`, `m_TypeDir3F`, `m_TypeDir3D`. So `TW_TYPE_COLOR3F` is, internally, a registered
-struct whose ext object carries the extra editing state (HLS/RGB mode, alpha, colour order) that the
+struct whose ext object carries the extra editing state (HLS/RGB mode, alpha, color order) that the
 client's three floats cannot hold.
 
 ## Proxies — binding callback-backed structs
@@ -134,7 +134,7 @@ appended, never individually removed, and are freed together at manager teardown
 
 A `CTwVarAtom` stores the value access strategy, not the value:
 
-| Added with | Fields used | Behaviour |
+| Added with | Fields used | Behavior |
 |---|---|---|
 | `TwAddVarRW()` | `m_Ptr` | Read and write the client's memory directly |
 | `TwAddVarRO()` | `m_Ptr`, `m_ReadOnly = true` | Read directly; the UI refuses edits |
@@ -152,7 +152,7 @@ Conversion between the stored representation and what the UI needs goes through 
 |---|---|
 | `CTwVarAtom_ValueToString()` | Render for display and for value-column width fitting |
 | `CTwVarAtom_ValueToDouble()` | Uniform numeric view for sliders and the RotoSlider |
-| `CTwVarAtom_ValueFromDouble()` | Write back a numeric edit, honouring min/max/step |
+| `CTwVarAtom_ValueFromDouble()` | Write back a numeric edit, honoring min/max/step |
 | `CTwVarAtom_MinMaxStepToDouble()` | Read the per-type limits out of the `CTwVal` union |
 
 The per-type limits live in the union member matching `m_Type` (`m_Int32`, `m_Float32`, …), each
@@ -161,13 +161,13 @@ The per-type limits live in the union member matching `m_Type` (`m_Int32`, `m_Fl
 ## Definition strings: from text to stored attributes
 
 `TwDefine()` is the single entry point for every attribute change. `TwAddVar*`'s `def` argument is
-not a separate mechanism: `AddVar()` builds the variable, then synthesises a definition string and
+not a separate mechanism: `AddVar()` builds the variable, then synthesizes a definition string and
 calls `TwDefine()` with it.
 
 ```mermaid
 flowchart TD
     A["TwDefine(\" `Bar`/`Count` min=1 max=100 \")<br/><i>TwMgr.c</i>"]
-    B["ParseToken()<br/><i>tokenise name and key=value pairs</i>"]
+    B["ParseToken()<br/><i>tokenize name and key=value pairs</i>"]
     C["GetBarVarFromString()<br/><i>resolve bar, var, parent group, index</i>"]
     D["BarVarHasAttrib()<br/><i>attribute name → numeric id</i>"]
     E["BarVarSetAttrib()<br/><i>dispatch on what was resolved</i>"]
@@ -194,7 +194,7 @@ that id. Adding a parameter means touching both.
 
 The three shared fallbacks — properties common to atoms *and* groups — are
 `CTwVar_HasCommonAttrib()`, `CTwVar_SetCommonAttrib()` and `CTwVar_GetCommonAttrib()`. Each concrete
-dispatcher calls the matching one when it does not recognise the id itself.
+dispatcher calls the matching one when it does not recognize the id itself.
 
 > [!NOTE]
 > These were named `CTwVar_*AttribBase()` until a 2026 naming pass. The lookup variant also lost a
@@ -209,14 +209,14 @@ Four enums, all in `src/TwBar.c`, each continuing where the shared one ends:
 |---|---|---|
 | `EVarAttribs` (`:958`) | `V_LABEL`, `V_HELP`, `V_GROUP`, `V_READONLY`, `V_ORDER`, `V_VISIBLE`, `V_FULL_WIDTH`, `V_ALIGN_RIGHT`, `V_ALIGN_LEFT`, `V_ENDTAG` | every variable |
 | `EVarAtomAttribs` (`:1217`) | `VA_KEY_INCR`, `VA_KEY_DECR`, `VA_MIN`, `VA_MAX`, `VA_STEP`, `VA_PRECISION`, `VA_HEXA`, `VA_TRUE`, `VA_FALSE`, `VA_ENUM`, `VA_VALUE`, `VA_LINES` | leaf variables |
-| `EVarGroupAttribs` (`:2258`) | `VG_OPENED`, `VG_TYPEID`, `VG_VALPTR`, `VG_COLORALPHA`, `VG_COLORMODE`, `VG_COLORORDER`, `VG_ARROW`, `VG_ARROWCOLOR`, `VG_AXISX`, `VG_AXISY`, `VG_AXISZ`, `VG_SHOWVAL` | groups, colours, quaternions |
+| `EVarGroupAttribs` (`:2258`) | `VG_OPENED`, `VG_TYPEID`, `VG_VALPTR`, `VG_COLORALPHA`, `VG_COLORMODE`, `VG_COLORORDER`, `VG_ARROW`, `VG_ARROWCOLOR`, `VG_AXISX`, `VG_AXISY`, `VG_AXISZ`, `VG_SHOWVAL` | groups, colors, quaternions |
 | `EBarAttribs` (`:2956`) | bar-level ids | bars |
 
 Note `VA_KEY_INCR` accepts both `keyincr` and `key`. The spellings AntTweakBar kept only for
 backward compatibility — `show`, `hide`, `iconify`, `readwrite`, `decimal`, `val`, `open`, `close`,
 `alpha`, `noalpha`, `hls`, `rgb` — were removed together with the ids that served them, so each
 concept now has exactly one id. The user-facing vocabulary, and what replaced each removed
-spelling, is catalogued in [[Variable-Parameters-Reference]] and [[Bar-Parameters-Reference]].
+spelling, is cataloged in [[Variable-Parameters-Reference]] and [[Bar-Parameters-Reference]].
 
 ### Boolean attributes and the inversion trick
 
@@ -244,13 +244,13 @@ one field — and `align_left=false` means exactly `align_right=true`.
 `TwAddVarRW()`, `TwAddVarRO()`, `TwAddVarCB()`, `TwAddButton()` and `TwAddSeparator()` all converge
 on `AddVar()` in `src/TwMgr.c`, which:
 
-1. rejects the call if the library is not initialised or the name is already taken;
+1. rejects the call if the library is not initialized or the name is already taken;
 2. decides the shape from `_Type` — a plain atom, or, for a struct/ext type, a `CTwVarGroup` with one
    child atom per member (creating a `CStructProxy`/`CMemberProxy` when the access is callback-based);
 3. applies per-type defaults via `CTwVarAtom_SetDefaults()` (min/max/step/precision for numerics,
    true/false labels for booleans, …);
 4. appends the new node to the bar's `m_VarRoot.m_Vars`;
-5. if a `def` string was supplied, synthesises `` `BarName`/`VarName` <def> `` and calls `TwDefine()`;
+5. if a `def` string was supplied, synthesizes `` `BarName`/`VarName` <def> `` and calls `TwDefine()`;
 6. marks the bar out of date so the next `TwDraw()` recomputes layout.
 
 Step 5 is why a `def` passed to `TwAddVarRW()` and a later `TwDefine()` behave identically, and why

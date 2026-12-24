@@ -6,7 +6,7 @@ variables as interactive tweak bars. This fork keeps ATB's public `Tw*` API and 
 but replaces the original C++ implementation with strict C99, targets modern OpenGL alongside the
 legacy compatibility profile, and ships vendored GLFW3, SDL3, SFML3 and raylib examples that build
 with a single C compiler and no external build system. It also extends what a bar can do: new
-widgets (an XY plot and a colour picker), new label and value alignment options, edge snapping
+widgets (an XY plot and a color picker), new label and value alignment options, edge snapping
 between bars, a reworked RotoSlider and a scalable TrueType font — see the table below.
 
 ![AntTweakBarC99](images/home-hero.png)
@@ -19,12 +19,12 @@ between bars, a reworked RotoSlider and a scalable TrueType font — see the tab
 | **OpenGL Core Profile** renderer (`TW_OPENGL_CORE`) | Works with modern 3.3/4.1 core contexts, not only the compatibility profile |
 | **Clipboard via a callback** (`TwSetClipboardCallback()`) | The library no longer reaches the system clipboard itself, so it needs no toolkit linkage and no companion DLL on Windows |
 | **Cursor shapes via a callback** (`TwSetCursorCallback()`) | Toolkits that own the cursor (GLFW3's Cocoa backend, for one) stay authoritative instead of fighting the library |
-| **New layout parameters** `full_width`, `align_left`, `align_right`, `valuealign` | Per-widget control of both columns: span the full width, right-align a label with direction-aware ellipsis, or place a value left, centred or right |
+| **New layout parameters** `full_width`, `align_left`, `align_right`, `valuealign` | Per-widget control of both columns: span the full width, right-align a label with direction-aware ellipsis, or place a value left, centered or right |
 | **Bar-wide alignment** `labelalign`, `valuealign` | Align every label or value in a bar with one `TwDefine` |
 | **Edge snapping** `snapdistance`, `snap` | A bar dragged or resized by a corner is pulled flush to a nearby window edge or another bar, corner to corner when it already touches it; the title's **U** button turns it off per bar |
-| **Reworked RotoSlider** | A thin ring with a progress arc (yellow towards min, violet towards max) that tracks direction past 180°, bound ticks when the range fits in one turn, and a disc in place of the hidden cursor. It scales with the font; `rotosteps` sets the steps per turn |
+| **Reworked RotoSlider** | A thin ring with a progress arc (yellow toward min, violet toward max) that tracks direction past 180°, bound ticks when the range fits in one turn, and a disc in place of the hidden cursor. It scales with the font; `rotosteps` sets the steps per turn |
 | **XY plot widget** `TW_TYPE_PLOTXY` | Plots the application's points (x, y), joined in order by lines, live, over several full-width rows: pan, zoom, per-axis autoscale and bound locks with the mouse, and the nearest point's coordinates under the cursor |
-| **Colour picker widget** `TW_TYPE_COLORPICKER` | Picks a `float[4]` RGBA colour by eye: a hue strip over a saturation × value square, an optional alpha strip, and an editable hex code |
+| **Color picker widget** `TW_TYPE_COLORPICKER` | Picks a `float[4]` RGBA color by eye: a hue strip over a saturation × value square, an optional alpha strip, and an editable hex code |
 | **Embedded TrueType font** | Every font is rasterized from one Rubik face, so text and button glyphs stay sharp at any size and `fontscaling` |
 | **Single `nob.c` build** | One script, one C compiler — no Makefiles, CMake or Visual Studio projects |
 | `TW_TYPE_STDSTRING` **removed** | `std::string` cannot be named in a C99 header; `TW_TYPE_CDSTRING` covers dynamic strings |

@@ -41,7 +41,7 @@ static void mousebuttonCallback(GLFWwindow *w, int button, int action, int mods)
 flowchart TD
     A["TwMouseButton / TwMouseMotion / TwMouseWheel"]
     B["TwMouseEvent()<br/><i>shared path, TwMgr.c</i>"]
-    C{"initialised?<br/>window size > 0?"}
+    C{"initialized?<br/>window size > 0?"}
     D["TwFreeAsyncDrawing()"]
     E["update m_LastMouseX / m_LastMouseY<br/><i>TW_MOUSE_NOMOTION keeps the old value</i>"]
     F["record autorepeat state on press"]
@@ -81,17 +81,17 @@ movement according to whichever flag is set.
 
 ## Keyboard dispatch
 
-`TwKeyPressed(key, modifiers)` calls the internal `KeyPressed()`, which normalises the key with
+`TwKeyPressed(key, modifiers)` calls the internal `KeyPressed()`, which normalizes the key with
 `TranslateKey()` and then makes **three passes** over the bars, stopping at the first that handles it:
 
 1. the bar **under the mouse pointer** (or the popup bar, if one is open);
-2. all visible, non-minimised bars, front-most first;
-3. minimised bars, front-most first.
+2. all visible, non-minimized bars, front-most first;
+3. minimized bars, front-most first.
 
 `TwKeyTest()` runs the identical dispatch with a test-only flag, letting an application ask "would
 the GUI consume this key?" before deciding to handle it itself.
 
-`TranslateKey()` handles two normalisations:
+`TranslateKey()` handles two normalizations:
 
 - **Ctrl + letter case folding**, taking Caps Lock into account, so `Ctrl+A` and `Ctrl+a` behave the
   same;
@@ -190,7 +190,7 @@ typedef void (TW_CALL *TwCursorCB)(ETwCursor cursor, const unsigned char *rgba32
 `TW_CURSOR_HAND`, `TW_CURSOR_CROSS`, `TW_CURSOR_UPARROW`, `TW_CURSOR_NO`, `TW_CURSOR_IBEAM`,
 `TW_CURSOR_CUSTOM`, `TW_CURSOR_HIDDEN` — so the application maps each to its own toolkit's cursor.
 
-Two behaviours to know:
+Two behaviors to know:
 
 - **`TW_CURSOR_HIDDEN`** is requested while a RotoSlider drag is active; the next non-hidden request
   means "show it again".
@@ -200,7 +200,7 @@ Two behaviours to know:
 > [!WARNING]
 > There is **no native cursor fallback**. The per-platform cursor code was deleted rather than
 > ported during the C99 rewrite, so if no callback is installed the cursor simply never changes.
-> (The comment in `include/AntTweakBar.h` claiming native behaviour is preserved is stale.)
+> (The comment in `include/AntTweakBar.h` claiming native behavior is preserved is stale.)
 
 ## Multi-window input
 

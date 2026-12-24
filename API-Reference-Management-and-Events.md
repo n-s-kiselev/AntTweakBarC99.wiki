@@ -1,13 +1,13 @@
 # API Reference — Management and Events
 
-**Purpose:** reference for initialisation and shutdown, drawing, window size, multi-window support,
+**Purpose:** reference for initialization and shutdown, drawing, window size, multi-window support,
 event injection, error handling, and the cursor/clipboard callbacks.
 
 **Header:** `include/AntTweakBar.h`
 
 Related: [[Input-and-Event-Handling]] · [[Integration-Guide-GLFW3]] · [[Integration-Guide-SDL3]]
 
-## Initialisation and shutdown
+## Initialization and shutdown
 
 ```c
 typedef enum ETwGraphAPI {
@@ -73,7 +73,7 @@ Draws every visible bar. Call once per frame, **after** your own rendering and *
 buffers, so the GUI appears on top.
 
 It saves and restores the OpenGL state it touches, so it does not disturb your rendering. It is a
-no-op when the window size is zero (minimised). Note that it also advances internal state — held
+no-op when the window size is zero (minimized). Note that it also advances internal state — held
 mouse buttons repeat from here.
 
 ### `TwWindowSize`

@@ -16,7 +16,7 @@ Related: [[Integration-Guide-SDL3]] · [[Getting-Started]] · [[API-Reference-Ma
 
 Define `TW_STATIC` when linking the static library; omit it for the shared one.
 
-## 2. Initialisation order
+## 2. Initialization order
 
 This order is not negotiable:
 

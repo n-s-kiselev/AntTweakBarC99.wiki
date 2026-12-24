@@ -1,7 +1,7 @@
 # Style and Theming
 
 **Purpose:** the per-bar visual style context — what `TwStyle`/`TwStyleGeometry` hold, when they are
-resolved, why colours are *not* part of them, and what a future public theme API is expected to look
+resolved, why colors are *not* part of them, and what a future public theme API is expected to look
 like.
 
 **Source covered:** `src/TwBar.h` (`TwStyleGeometry`, `TwStyle`, `TwStyle_Init`), `src/TwBar.c`
@@ -35,7 +35,7 @@ typedef struct TwStyle {
 } TwStyle;
 ```
 
-`TwStyle` currently wraps nothing but the geometry — the extra level of nesting exists so colours or
+`TwStyle` currently wraps nothing but the geometry — the extra level of nesting exists so colors or
 typography can join later without changing every consumer.
 
 | Where | Detail |
@@ -67,14 +67,14 @@ With `h` = the active font's `m_CharHeight`:
 | `roto_tick_overhang_px` | `max((5h+7)/14, 1)` | Bound tick length = ring width + 2× this |
 | `roto_max_tick_gap_px` | `max((6h+7)/14, 2)` | Distance between the two max ticks |
 | `roto_tick_width_px` | `max((2h+7)/14, 1)` | Bound tick stroke |
-| `roto_cursor_line_width_px` | `roto_tick_width_px` | Line from the centre to the handle |
+| `roto_cursor_line_width_px` | `roto_tick_width_px` | Line from the center to the handle |
 | `roto_cursor_line_gap_px` | `(4h+7)/14` | The line stops this far before the handle |
 | `roto_handle_diameter_px` | `2*((max(h-6,6)+2)/2)` (10 at 14 px) | Handle at the hidden cursor, the size of a title-bar button |
-| `roto_center_dot_diameter_px` | `max((4h+7)/14, 2)` | Centre dot |
+| `roto_center_dot_diameter_px` | `max((4h+7)/14, 2)` | Center dot |
 
-The RotoSlider's colours are `TW_ROTO_*` constants next to `CTwBar_DrawRotoSlider()` in
+The RotoSlider's colors are `TW_ROTO_*` constants next to `CTwBar_DrawRotoSlider()` in
 `src/TwBar.c`: white ring at alpha 0.6, yellow `#E8C340` for the min bound, light violet `#B07CFF`
-for the max bound, and the same white at alpha 0.6 for the cursor line, the handle and the centre
+for the max bound, and the same white at alpha 0.6 for the cursor line, the handle and the center
 dot. There is no backdrop disc: the widget is drawn straight over the bar and the scene.
 
 ## Font-scaled RotoSlider
@@ -89,7 +89,7 @@ context means:
   its 14 px size.
 
 > [!NOTE]
-> This is the one visible behaviour change of the style migration. Every other field reproduces its
+> This is the one visible behavior change of the style migration. Every other field reproduces its
 > previous expression exactly. Drawing and hit testing read the same fields, so the interactive
 > region and the artwork cannot drift apart.
 
@@ -100,19 +100,19 @@ and uses it for every dimension; the pointer-motion path compares the drag radiu
 The older `CTwBar.m_RotoMinRadius` member is now **dead** — it is seeded from the style at bar
 creation and never read again.
 
-## Colours are deliberately not here
+## Colors are deliberately not here
 
-There is **no `TwStyleColors`**. Colours remain the ~45 `color32 m_Col*` members on `CTwBar`,
+There is **no `TwStyleColors`**. Colors remain the ~45 `color32 m_Col*` members on `CTwBar`,
 resolved by `CTwBar_UpdateColors()` from the bar's `m_Color` tint and `m_DarkText` mode.
 
-This was an explicit decision rather than an omission: `CTwBar_UpdateColors()` already centralises
+This was an explicit decision rather than an omission: `CTwBar_UpdateColors()` already centralizes
 those values in one function, so copying them into a second structure would create two places to
 keep in sync — and the HLS offsets, alpha formulas and dark/light alternatives would have to be
 reproduced exactly to avoid visual drift. The refactoring review records the duplication as rejected
-for that reason, and leaves colour ownership to whenever a real theme API is built.
+for that reason, and leaves color ownership to whenever a real theme API is built.
 
 A handful of decorative ARGB literals still live inline in the drawing code (title sheen, border,
-button shadow, scrollbar tint, minimum focus alpha). They are known and catalogued; routing them
+button shadow, scrollbar tint, minimum focus alpha). They are known and cataloged; routing them
 through named palette defaults is deferred to the same future work.
 
 ## Adding a style field
@@ -141,7 +141,7 @@ The design that the internal context is built toward:
 - **Ownership** — the manager owns the default theme and its lifetime; a bar stores either a resolved
   copy or an explicitly owned override, never a borrowed pointer into caller memory.
 - **Precedence** — fixed: library defaults, then manager theme, then a bar-specific override.
-  Runtime state (bar position, value width, scroll offset, hover state, client colours) stays
+  Runtime state (bar position, value width, scroll offset, hover state, client colors) stays
   outside the theme.
 - **Units** — geometry fields are integer screen pixels *after* font resolution. Font-relative
   defaults resolve once when the font or theme changes; theme authors supply no hidden scale factors.

@@ -27,15 +27,15 @@ TwDefine(" GLOBAL   fontsize=3 ");
 |---|---|---|
 | `label` | text | Title shown in the bar's title bar. Defaults to the bar's name |
 | `help` | text | Text listed under the bar's name in the help bar |
-| `color` | `r g b` (0–255) | Background colour |
+| `color` | `r g b` (0–255) | Background color |
 | `alpha` | 0–255 | Background opacity; 0 is fully transparent |
-| `text` | `dark` \| `light` | Text/contrast scheme to use against the background colour |
+| `text` | `dark` \| `light` | Text/contrast scheme to use against the background color |
 
 ```c
 TwDefine(" Settings color='40 60 90' alpha=200 text=light ");
 ```
 
-![Bar colours](images/bar-colors-alpha.png)
+![Bar colors](images/bar-colors-alpha.png)
 
 ## Geometry
 
@@ -94,7 +94,7 @@ Setting them via `GLOBAL` is clearer.
 | `fontstyle` | `default` \| `fixed` | Proportional or fixed-width font |
 | `fontresizable` | bool | Whether the user may change the font size from the UI |
 | `fontscaling` | number > 0 | Scale factor applied when the fonts are generated — **before `TwInit()` only**, see below |
-| `colorscheme` | `0` \| `1` | `0` selects the legacy colour scheme, `1` the current one |
+| `colorscheme` | `0` \| `1` | `0` selects the legacy color scheme, `1` the current one |
 | `contained` | bool | Default `contained` for bars |
 | `buttonalign` | `left` \| `center` \| `right` | Alignment of button labels |
 | `overlap` | bool | Allow bars to overlap the window content area |
@@ -116,8 +116,8 @@ TwInit(TW_OPENGL_CORE, NULL);
 ```
 
 > [!WARNING]
-> `fontscaling` is special-cased at the very top of `TwDefine()` and is honoured **only while the
-> library is uninitialised**. After `TwInit()` has run it is not a recognised parameter at all — the
+> `fontscaling` is special-cased at the very top of `TwDefine()` and is honored **only while the
+> library is uninitialized**. After `TwInit()` has run it is not a recognized parameter at all — the
 > call fails rather than silently doing nothing. Scaling is applied when the font atlases are
 > generated, which happens inside `TwInit()`.
 

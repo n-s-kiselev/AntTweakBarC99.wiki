@@ -30,7 +30,7 @@ classDiagram
         sds m_Name, m_Label, m_Help
         int m_PosX, m_PosY, m_Width, m_Height
         CTwVarGroup m_VarRoot
-        color32 m_Col... (45 colours)
+        color32 m_Col... (45 colors)
         int m_VarX0, m_VarX1, m_VarX2
         CHierTagArray m_HierTags
         TwStyle m_Style
@@ -103,10 +103,10 @@ One per window; declared in `src/TwMgr.h`. It is the root of everything.
 | Window | `m_WndID`, `m_WndWidth`, `m_WndHeight` | Size is in framebuffer pixels, set by `TwWindowSize()` |
 | Font | `m_CurrentFont`, `m_FontResizable` | Points at one of the shared `g_Default*Font` objects |
 | Bars | `m_Bars` (`CTwBarPtrArray`), `m_Order` (`CIntArray`) | `m_Order` is the z-order: indices into `m_Bars`, back to front |
-| Minimised bars | `m_MinOccupied`, `m_NbMinimizedBars`, `m_IconPos`, `m_IconAlign`, `m_IconMarginX/Y` | Icon placement for minimised bars |
+| Minimized bars | `m_MinOccupied`, `m_NbMinimizedBars`, `m_IconPos`, `m_IconAlign`, `m_IconMarginX/Y` | Icon placement for minimized bars |
 | Mouse state | `m_LastMouseX/Y`, `m_LastMouseWheelPos`, `m_LastMousePressed*`, `m_RepeatMousePressed*`, `m_IsRepeatingMousePressed` | Includes the button autorepeat state replayed from `TwDraw()` |
 | Type registries | `m_Structs` (`CStructArray`), `m_Enums` (`CEnumArray`), `m_StructProxies`, `m_MemberProxies`, `m_NbCustoms` | See [[Type-System-and-Variable-Storage]] |
-| Built-in composite types | `m_TypeColor32`, `m_TypeColor3F`, `m_TypeColor4F`, `m_TypeQuat4F`, `m_TypeQuat4D`, `m_TypeDir3F`, `m_TypeDir3D` | Registered as "ext" structs at init, which is why colours and quaternions behave like structs |
+| Built-in composite types | `m_TypeColor32`, `m_TypeColor3F`, `m_TypeColor4F`, `m_TypeQuat4F`, `m_TypeQuat4D`, `m_TypeDir3F`, `m_TypeDir3D` | Registered as "ext" structs at init, which is why colors and quaternions behave like structs |
 | Help & info | `m_Help`, `m_HelpBar`, `m_HelpBarNotUpToDate`, `m_KeyPressedTextObj`, `m_InfoTextObj` | The help bar is itself an ordinary `TwBar` |
 | Popup | `m_PopupBar` | Non-`NULL` while an enum popup list is open |
 | Global look | `m_BarAlwaysOnTop`, `m_BarAlwaysOnBottom`, `m_UseOldColorScheme`, `m_Contained`, `m_ButtonAlign`, `m_OverlapContent`, `m_BarInitColorHue` | The `GLOBAL` parameters — see [[Bar-Parameters-Reference]] |
@@ -127,21 +127,21 @@ single-window application never sees this machinery: everything runs against
 
 ## `CTwBar` — one tweak bar
 
-Declared in `src/TwBar.h`. Large, because it carries identity, layout, a full colour scheme and all
+Declared in `src/TwBar.h`. Large, because it carries identity, layout, a full color scheme and all
 interaction state.
 
 | Group | Fields |
 |---|---|
 | Identity | `m_Name`, `m_Label`, `m_Help`, `m_Visible`, `m_IsHelpBar`, `m_MinNumber` |
 | Geometry | `m_PosX`, `m_PosY`, `m_Width`, `m_Height`, `m_ValuesWidth`, `m_Sep`, `m_LineSep`, `m_FirstLine` |
-| Behaviour flags | `m_Resizable`, `m_Movable`, `m_Iconifiable`, `m_Contained`, `m_UpdatePeriod` |
+| Behavior flags | `m_Resizable`, `m_Movable`, `m_Iconifiable`, `m_Contained`, `m_UpdatePeriod` |
 | Popup role | `m_IsPopupList`, `m_VarEnumLinkedToPopupList`, `m_BarLinkedToPopupList` |
 | **Variables** | `m_VarRoot` — a `CTwVarGroup` **by value**, the root of the tree |
-| Colours | 45 `color32 m_Col*` fields (`m_ColBg`, `m_ColValText`, `m_ColRoto`, `m_ColEditSelBg`, …) rebuilt by `CTwBar_UpdateColors()`, plus `m_Color`/`m_DarkText` which drive them |
+| Colors | 45 `color32 m_Col*` fields (`m_ColBg`, `m_ColValText`, `m_ColRoto`, `m_ColEditSelBg`, …) rebuilt by `CTwBar_UpdateColors()`, plus `m_Color`/`m_DarkText` which drive them |
 | Computed layout | `m_TitleWidth`, `m_VarX0`, `m_VarX1`, `m_VarX2`, `m_VarY0..Y2`, `m_ScrollY*`, `m_NbHierLines`, `m_NbDisplayedLines`, `m_UpToDate` |
 | Drag state | `m_MouseDrag`, `m_MouseDragVar`, `m_MouseDragTitle`, `m_MouseDragScroll`, `m_MouseDragResize**`, `m_MouseDragValWidth`, `m_MultilineScrollDragVar`, `m_MouseOriginX/Y` |
 | Hover state | `m_HighlightedLine`, `m_HighlightIncrBtn`, `m_HighlightRotoBtn`, `m_HighlightTitle`, … |
-| Minimised state | `m_IsMinimized`, `m_MinPosX`, `m_MinPosY`, `m_HighlightMaximize` |
+| Minimized state | `m_IsMinimized`, `m_MinPosX`, `m_MinPosY`, `m_HighlightMaximize` |
 | Row list | `m_HierTags` (`CHierTagArray`) — the flattened rows |
 | Cached text | `m_TitleTextObj`, `m_LabelsTextObj`, `m_ValuesTextObj`, `m_ShortcutTextObj`, `m_HeadersTextObj` — opaque `ITwGraph` text objects |
 | Widgets | `m_Roto` (`CRotoSlider`), `m_EditInPlace` (`CEditInPlace`), `m_CustomRecords` (`CustomMap`) |
@@ -160,7 +160,7 @@ typedef struct TwStyle { TwStyleGeometry geometry; } TwStyle;
 `TwStyleGeometry` holds 18 `int` fields in screen pixels — group indentation, label origin, the four
 content insets, title height, and the full RotoSlider metric set — each derived from the active
 font. `TwStyle_Init()` (a `static inline` in `src/TwBar.h`) resolves them, and is called only from
-`CTwBar_Create()` and `CTwMgr_SetFont()`, never per frame. There is deliberately no colour half; see
+`CTwBar_Create()` and `CTwMgr_SetFont()`, never per frame. There is deliberately no color half; see
 [[Style-and-Theming]] for the fields, defaults and reasoning.
 
 ### `TwBarLayout` — derived screen-space bounds

@@ -36,7 +36,7 @@ go on `CTwVar` in `src/TwBar.h`; type-specific state goes in the `CTwVal` union 
 bool m_AlignRight;   /* "align_right"/"align_left"; align_left is stored as !m_AlignRight */
 ```
 
-**2. Default** — initialise it in `CTwVar_InitBase()` (or `CTwVarAtom_SetDefaults()` for type
+**2. Default** — initialize it in `CTwVar_InitBase()` (or `CTwVarAtom_SetDefaults()` for type
 defaults), so existing layouts are unaffected unless the parameter is used.
 
 **3. Attribute id** — add to the right enum in `src/TwBar.c`:
@@ -45,7 +45,7 @@ defaults), so existing layouts are unaffected unless the parameter is used.
 |---|---|
 | every variable | `EVarAttribs` |
 | leaf variables only | `EVarAtomAttribs` |
-| groups / colours / quaternions | `EVarGroupAttribs` |
+| groups / colors / quaternions | `EVarGroupAttribs` |
 | bars | `EBarAttribs` |
 
 ```c
@@ -78,7 +78,7 @@ case V_ALIGN_RIGHT: tw_da_append(outDoubles, _Var->m_AlignRight ? 1 : 0); return
 case V_ALIGN_LEFT:  tw_da_append(outDoubles, _Var->m_AlignRight ? 0 : 1); return RET_DOUBLE;
 ```
 
-**7. Honour it** — make layout or drawing actually use the field. For `align_right` that was
+**7. Honor it** — make layout or drawing actually use the field. For `align_right` that was
 `CTwBar_ListLabels()`; see [[Widgets-and-Layout]] for which function owns which aspect.
 
 **8. Mark dirty** — any change that affects geometry must call `CTwBar_NotUpToDate(_Bar)`.
@@ -206,7 +206,7 @@ Exercise by hand, since the failure modes are visual:
 
 - [ ] Builds clean with no new warnings (`-Wall -Wextra` for the library).
 - [ ] Both renderers still work.
-- [ ] Existing behaviour is unchanged unless the change is the point.
+- [ ] Existing behavior is unchanged unless the change is the point.
 - [ ] `…HasAttrib`, `…SetAttrib` **and** `…GetAttrib` are all updated for a new parameter.
 - [ ] Geometry changes call `CTwBar_NotUpToDate()`.
 - [ ] Allocations are paired with frees, including on error paths.

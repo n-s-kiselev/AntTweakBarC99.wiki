@@ -59,8 +59,8 @@ the same address and each function casts `_This` back to reach its private field
 [[Naming-Conventions-and-C99-Patterns]] for the general idiom.
 
 Two entries are worth calling out because they were simplified during the port: `DrawLine()` keeps
-only the two-endpoint-colour form and `DrawRect()` only the four-corner form — callers wanting a
-flat colour pass the same value repeatedly, which removed a pair of C++ overloads that had no other
+only the two-endpoint-color form and `DrawRect()` only the four-corner form — callers wanting a
+flat color pass the same value repeatedly, which removed a pair of C++ overloads that had no other
 purpose.
 
 ## Choosing a backend
@@ -101,7 +101,7 @@ Fixed-function rendering, suitable for legacy contexts:
 No immediate mode at all; everything is shaders plus buffer objects:
 
 - **Shader programs**, compiled in `Init()`: a line/rect program, a plain triangle program, a
-  uniform-colour triangle program and a textured triangle program (`m_LineRectProgram`,
+  uniform-color triangle program and a textured triangle program (`m_LineRectProgram`,
   `m_TriProgram`, `m_TriUniProgram`, `m_TriTexProgram` and their vertex/fragment shader handles).
 - **VAOs and VBOs** per program (`m_LineRectVArray`, `m_LineRectVertices`, `m_LineRectColors`,
   `m_TriVArray`, …), filled each draw and submitted with `glDrawArrays()`.
@@ -153,7 +153,7 @@ Text is not re-tessellated every frame. The backend exposes an opaque handle:
 | `DeleteTextObj(obj)` | free it |
 
 In the OpenGL backend a text object is a `CTextObj` holding four growable arrays — glyph vertices,
-glyph UVs, background-quad vertices, and per-vertex colours — so drawing is a couple of array
+glyph UVs, background-quad vertices, and per-vertex colors — so drawing is a couple of array
 submissions regardless of how much text there is.
 
 Each bar keeps several: `m_TitleTextObj`, `m_LabelsTextObj`, `m_ValuesTextObj`, `m_ShortcutTextObj`

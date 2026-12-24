@@ -1,6 +1,6 @@
 # Wiki figures
 
-Files marked *(real capture)* below are screenshots of the library; every other file is still a **blank placeholder** (a grey panel with a diagonal
+Files marked *(real capture)* below are screenshots of the library; every other file is still a **blank placeholder** (a gray panel with a diagonal
 cross). Replace each one with a real screenshot or drawing, keeping the **same filename** — the wiki
 pages reference these names directly, so no page edits are needed after substitution.
 
@@ -17,7 +17,7 @@ Reference material already in the source repository that you may want to crop or
 
 | File | Size | Intended content |
 |---|---|---|
-| `home-hero.png` | 1648×1312 | The `Advanced_c99_glfw` window: Main (RotoSlider active, a full-width button and text), Lights, Graph (XY plot and colour picker) and the help bar, over the 3D scene (real capture) |
+| `home-hero.png` | 1648×1312 | The `Advanced_c99_glfw` window: Main (RotoSlider active, a full-width button and text), Lights, Graph (XY plot and color picker) and the help bar, over the 3D scene (real capture) |
 | `home-feature-rotoslider.png` | 682×702 | The reworked RotoSlider mid-drag on the Green value of `Advanced_c99_glfw`: ring, bound ticks, arc and handle (real capture) |
 | `home-feature-alignment.png` | 560×360 | A bar with default left-aligned rows (Width, Height), `align_right` rows (Red, Green, Blue) and `full_width` widgets (a button and a multiline text field) (real capture) |
 
@@ -25,7 +25,7 @@ Reference material already in the source repository that you may want to crop or
 
 | File | Size | Intended content |
 |---|---|---|
-| `getting-started-first-bar.png` | 1280×1024 | The window of the page's first-bar program, compiled from the page as is: one `Settings` bar over the `Background` colour (real capture) |
+| `getting-started-first-bar.png` | 1280×1024 | The window of the page's first-bar program, compiled from the page as is: one `Settings` bar over the `Background` color (real capture) |
 
 ## Widget-Gallery-and-RotoSlider
 
@@ -33,7 +33,7 @@ Reference material already in the source repository that you may want to crop or
 |---|---|---|
 | `widget-bool-checkbox.png` | 480×157 | A `TW_TYPE_BOOL32` row showing the checkbox in both states (real capture) |
 | `widget-numeric-slider.png` | 640×186 | Numeric rows: the value field, and the `-`/`+` and RotoSlider buttons of the hovered row (real capture) |
-| `widget-color-picker.png` | 520×302 | A `TW_TYPE_COLOR3F`/`COLOR32` row with the colour picker expanded (real capture) |
+| `widget-color-picker.png` | 520×302 | A `TW_TYPE_COLOR3F`/`COLOR32` row with the color picker expanded (real capture) |
 | `widget-quaternion-ball.png` | 520×331 | A `TW_TYPE_QUAT4F` row with the rotation ball widget open (real capture) |
 | `widget-direction-arrow.png` | 520×302 | A `TW_TYPE_DIR3F` row with the direction arrow widget open (real capture) |
 | `widget-enum-popup.png` | 520×192 | An enum row with its selection popup list open (real capture) |
@@ -46,7 +46,7 @@ Reference material already in the source repository that you may want to crop or
 | `widget-struct-summary.png` | 520×215 | A struct group folded, showing its summary string, and expanded below (real capture) |
 | `widget-help-bar.png` | 1168×400 | A bar and the help bar listing its `help` texts and shortcuts (real capture) |
 | `rotoslider-anatomy.png` | 572×592 | The RotoSlider mid-drag on "Light booster" in `Shapes_glfw`: ring, bound ticks, arc, line and handle; an annotated drawing may replace it (real capture) |
-| `rotoslider-interaction.png` | 2270×465 | Three frames of one drag on the Green value: the start (0.45), turned towards max (0.79, violet arc), then back below the start (0.33, yellow arc) (real capture) |
+| `rotoslider-interaction.png` | 2270×465 | Three frames of one drag on the Green value: the start (0.45), turned toward max (0.79, violet arc), then back below the start (0.33, yellow arc) (real capture) |
 
 ## Variable-Parameters-Reference
 
@@ -54,7 +54,7 @@ Reference material already in the source repository that you may want to crop or
 |---|---|---|
 | `params-label-alignment.png` | 1032×157 | Two identical bars, default left-aligned labels vs `align_right=true`; the over-long label keeps its start vs its end (real capture) |
 | `params-full-width.png` | 1032×215 | The same multiline `Notes` (`lines=4`) in two columns vs with `full_width=true`, next to an `align_right` row (real capture) |
-| `params-min-max-step.png` | 540×215 | Numeric rows: `Zoom` hovered with its `-`/`+`/RotoSlider buttons, a `hexa` integer, values at min and at max in their colours, a read-only value (real capture) |
+| `params-min-max-step.png` | 540×215 | Numeric rows: `Zoom` hovered with its `-`/`+`/RotoSlider buttons, a `hexa` integer, values at min and at max in their colors, a read-only value (real capture) |
 | `params-multiline-lines.png` | 600×244 | The same string as a single-line field and with `lines=5` (real capture) |
 
 ## Bar-Parameters-Reference
@@ -63,7 +63,7 @@ Reference material already in the source repository that you may want to crop or
 |---|---|---|
 | `bar-anatomy.png` | 960×360 | Annotated bar: title bar, fold/iconify buttons, label column, value column, scrollbar, resize grip |
 | `bar-position-size.png` | 660×440 | A bar in a small window, annotated with the `position` offsets and the `size` dimensions (real capture) |
-| `bar-colors-alpha.png` | 1192×205 | Three bars over coloured stripes: the default colour at the default `alpha=64`, `color` with `alpha=200`, a pale colour with `text=dark` (real capture) |
+| `bar-colors-alpha.png` | 1192×205 | Three bars over colored stripes: the default color at the default `alpha=64`, `color` with `alpha=200`, a pale color with `text=dark` (real capture) |
 | `bar-iconified.png` | 520×320 | A normal bar and an iconified one: its icon at the bottom left, hovered to show its title, above the help bar icon (real capture) |
 
 ## Widgets-and-Layout (internals)

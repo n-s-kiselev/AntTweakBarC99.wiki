@@ -16,7 +16,7 @@ events, and calls `TwDraw()` once per frame. Everything the library draws goes t
 renderer interface (`ITwGraph`), so the GUI code knows nothing about OpenGL versions, and nothing at
 all about GLFW3, SDL3 or SFML3.
 
-Three consequences worth internalising before reading any code:
+Three consequences worth internalizing before reading any code:
 
 - **State lives in globals.** `g_TwMgr` is the current manager; there is no context handle in the
   public API. This is inherited from the original C++ implementation.
@@ -147,7 +147,7 @@ sequenceDiagram
 
 `TwDraw()` is at `src/TwMgr.c`. Two details that surprise people: it **mutates state**, because
 mouse-button autorepeat is replayed from inside the draw call, and it is a **no-op when the window
-size is zero**, so a minimised window costs nothing. Resizing goes through `TwWindowSize()`
+size is zero**, so a minimized window costs nothing. Resizing goes through `TwWindowSize()`
 (`src/TwMgr.c`), which stores the new size, rebuilds the cached text objects and calls the
 backend's `Restore()`.
 
@@ -209,8 +209,8 @@ TwMouseMotion(x, y)                       src/TwMgr.c   public entry point
 
 `TwMouseButton()` and `TwMouseWheel()` join the same `TwMouseEvent()` path and additionally promote
 the handling bar with `TwSetTopBar()`. Keyboard input takes a sibling route: `TwKeyPressed()`
-(`src/TwMgr.c`) normalises the key through `TranslateKey()` (`src/TwMgr.c`) and then makes
-three dispatch passes — the bar under the mouse, then non-minimised bars in z-order, then minimised
+(`src/TwMgr.c`) normalizes the key through `TranslateKey()` (`src/TwMgr.c`) and then makes
+three dispatch passes — the bar under the mouse, then non-minimized bars in z-order, then minimized
 ones. Full detail in [[Input-and-Event-Handling]].
 
 ## Worked trace 2 — declaring a variable
@@ -224,9 +224,9 @@ TwAddVarRW(bar, "Count", TW_TYPE_INT32, &count, " min=1 max=100 ")
 └─ AddVar(...)                            src/TwMgr.c
    ├─ build the CTwVarAtom (or a struct proxy group) and set type defaults
    ├─ append it to bar->m_VarRoot.m_Vars
-   └─ if a def string was given, synthesise `bar`/`name` def and call:
+   └─ if a def string was given, synthesize `bar`/`name` def and call:
       └─ TwDefine(" `Bar`/`Count` min=1 max=100 ")   src/TwMgr.c
-         ├─ ParseToken()             tokenise name / attrib pairs
+         ├─ ParseToken()             tokenize name / attrib pairs
          ├─ GetBarVarFromString()    src/TwMgr.c  resolve bar + var
          ├─ BarVarHasAttrib()        src/TwMgr.c  attribute name → id
          └─ BarVarSetAttrib()        src/TwMgr.c  apply the value

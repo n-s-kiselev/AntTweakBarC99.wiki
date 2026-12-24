@@ -25,15 +25,15 @@ variable you bind.
 | `TW_TYPE_INT32` / `TW_TYPE_UINT32` | `int` / `unsigned int` | slider |
 | `TW_TYPE_FLOAT` | `float` | slider |
 | `TW_TYPE_DOUBLE` | `double` | slider |
-| `TW_TYPE_COLOR32` | 32-bit packed RGBA (`unsigned int`) | colour picker |
-| `TW_TYPE_COLOR3F` | `float[3]`, RGB | colour picker |
-| `TW_TYPE_COLOR4F` | `float[4]`, RGBA | colour picker |
+| `TW_TYPE_COLOR32` | 32-bit packed RGBA (`unsigned int`) | color picker |
+| `TW_TYPE_COLOR3F` | `float[3]`, RGB | color picker |
+| `TW_TYPE_COLOR4F` | `float[4]`, RGBA | color picker |
 | `TW_TYPE_CDSTRING` | `char *` allocated with `malloc`/`strdup` | editable text |
 | `TW_TYPE_CSSTRING(n)` | `char[n]`, fixed size | editable text |
 | `TW_TYPE_QUAT4F` / `TW_TYPE_QUAT4D` | `float[4]` / `double[4]`, `{qx,qy,qz,qs}` | rotation ball |
 | `TW_TYPE_DIR3F` / `TW_TYPE_DIR3D` | `float[3]` / `double[3]` | direction arrow |
 | `TW_TYPE_PLOTXY` | `TwPlotXY` (below) | XY plot: points joined by lines |
-| `TW_TYPE_COLORPICKER` | `float[4]` | Colour picker: hue strip, saturation × value square, alpha strip, hex code; r, g, b, a in 0..1 |
+| `TW_TYPE_COLORPICKER` | `float[4]` | Color picker: hue strip, saturation × value square, alpha strip, hex code; r, g, b, a in 0..1 |
 
 ### `TwPlotXY`
 
@@ -131,7 +131,7 @@ TwAddVarRW(bar, "Shading", shadeType, &shading, " keyincr=s ");
 TwType shadeType = TwDefineEnumFromString("ShadeMode", "Flat,Smooth,Wireframe");
 ```
 
-Behaviour worth knowing:
+Behavior worth knowing:
 
 - Re-registering the **same name** updates the existing type in place rather than creating a second
   one, so the `TwType` you already handed to variables stays valid.

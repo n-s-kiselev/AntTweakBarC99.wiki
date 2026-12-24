@@ -16,7 +16,7 @@ Layout runs in `CTwBar_Update()`, which is invoked when the bar is marked out of
 ```mermaid
 flowchart TD
     A["CTwBar_Update()"]
-    B["CTwBar_UpdateColors()<br/><i>rebuild the 45 colour fields</i>"]
+    B["CTwBar_UpdateColors()<br/><i>rebuild the 45 color fields</i>"]
     C["clamp position and size<br/><i>m_Contained, minimum width/height</i>"]
     D["column geometry<br/><i>m_VarX0 / m_VarX1 / m_VarX2, m_VarY0..Y2</i>"]
     E["CTwBar_BrowseHierarchy()<br/><i>visible tree → m_HierTags rows</i>"]
@@ -73,7 +73,7 @@ m_PosX
   │   │                        │                         │         │
   │   │      LABEL COLUMN      │      VALUE COLUMN       │  right  │
   │   │  (indent + label text) │  (value text, sliders,  │  margin │
-  │   │                        │   buttons, colour bars) │         │
+  │   │                        │   buttons, color bars)  │         │
 ```
 
 ![Column anatomy](images/layout-columns-anatomy.png)
@@ -178,7 +178,7 @@ buttons, separators, multiline text and custom widgets uniformly.
 
 | Parameter | Stored in | Effect |
 |---|---|---|
-| `full_width` | `CTwVar.m_FullWidth` | Widget spans label + value width; the row draws no separate label (a button centres its caption on its rect), and the atom is excluded from value-column fitting |
+| `full_width` | `CTwVar.m_FullWidth` | Widget spans label + value width; the row draws no separate label (a button centers its caption on its rect), and the atom is excluded from value-column fitting |
 | `align_right` | `CTwVar.m_AlignRight = true` | Label is right-aligned inside the label column; over-long labels keep their **end** and get a leading ellipsis |
 | `align_left` | `CTwVar.m_AlignRight = false` | The default; over-long labels keep their **start** and get a trailing ellipsis |
 
@@ -222,7 +222,7 @@ A string atom configured with `lines=N` (N ≥ 2), and the help bar's own read-o
 | `m_HighlightScroll`, `m_HighlightUpScroll`, `m_HighlightDnScroll` | hover state |
 
 Wrapping is done by `SplitString()` (defined in `src/TwMgr.c`, shared with the help bar), which
-honours explicit newlines and tabs and can report each emitted line's byte range in the original
+honors explicit newlines and tabs and can report each emitted line's byte range in the original
 string — needed because wrap-point whitespace is dropped, so ranges are not reconstructible from the
 split text alone. `CTwBar_MultilineWrapText()` caches the result per (atom, text, wrap width) so a
 static string is not re-wrapped every frame.

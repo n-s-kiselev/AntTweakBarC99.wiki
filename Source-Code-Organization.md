@@ -34,13 +34,13 @@ headers are private to the library and are **not** installed.
 
 | File | Lines | Role |
 |---|---:|---|
-| [`src/TwBar.c`](https://github.com/n-s-kiselev/AntTweakBarC99/blob/main/src/TwBar.c) | 8,524 | The tweak bar itself: variable tree, layout, drawing of every widget, mouse/keyboard behaviour, edit-in-place, RotoSlider. The largest file in the project — over a third of `src/`. |
+| [`src/TwBar.c`](https://github.com/n-s-kiselev/AntTweakBarC99/blob/main/src/TwBar.c) | 8,524 | The tweak bar itself: variable tree, layout, drawing of every widget, mouse/keyboard behavior, edit-in-place, RotoSlider. The largest file in the project — over a third of `src/`. |
 | [`src/TwMgr.c`](https://github.com/n-s-kiselev/AntTweakBarC99/blob/main/src/TwMgr.c) | 6,481 | The global manager: `TwInit`/`TwTerminate`/`TwDraw`, bar list and z-order, the type registries, definition-string parsing, event routing, multi-window support. |
 | [`src/TwFonts.c`](https://github.com/n-s-kiselev/AntTweakBarC99/blob/main/src/TwFonts.c) | 4,038 | Bitmap fonts. Almost entirely embedded glyph-atlas data tables plus `TwGenerateFont`/`TwGenerateDefaultFonts`. |
 | [`src/TwOpenGLCore.c`](https://github.com/n-s-kiselev/AntTweakBarC99/blob/main/src/TwOpenGLCore.c) | 1,153 | `TW_OPENGL_CORE` renderer — shaders, VAOs/VBOs, GLAD. |
 | [`src/TwOpenGL.c`](https://github.com/n-s-kiselev/AntTweakBarC99/blob/main/src/TwOpenGL.c) | 915 | `TW_OPENGL` renderer — fixed-function compatibility profile. |
 | [`src/TwEventGLFW.c`](https://github.com/n-s-kiselev/AntTweakBarC99/blob/main/src/TwEventGLFW.c) | 234 | The only event-translation helper shipped in the library (`TwEventMouseButtonGLFW` and friends). |
-| [`src/TwColors.c`](https://github.com/n-s-kiselev/AntTweakBarC99/blob/main/src/TwColors.c) | 155 | Colour conversions (RGB/HLS, `color32` packing). |
+| [`src/TwColors.c`](https://github.com/n-s-kiselev/AntTweakBarC99/blob/main/src/TwColors.c) | 155 | Color conversions (RGB/HLS, `color32` packing). |
 
 | Header | Lines | Role |
 |---|---:|---|
@@ -48,7 +48,7 @@ headers are private to the library and are **not** installed.
 | `src/TwMgr.h` | 604 | `CTwMgr`, `CStruct`/`CEnum` registries, internal manager API |
 | `src/MiniGLFW.h` | 111 | Private stand-in for GLFW's header so `TwEventGLFW.c` compiles without GLFW installed |
 | `src/TwPrecomp.h` | 101 | Common includes for `TwBar.c`/`TwMgr.c`; pulls in `sds.h` and the platform/GL headers |
-| `src/TwColors.h` | 93 | Colour helpers and `color32` |
+| `src/TwColors.h` | 93 | Color helpers and `color32` |
 | `src/TwGraph.h` | 89 | `ITwGraph` — the renderer interface, a function-pointer vtable |
 | `src/TwOpenGL.h` | 78 | `TwGraphOpenGL_Create()` and its struct |
 | `src/TwFonts.h` | 74 | `CTexFont` and the default-font globals |

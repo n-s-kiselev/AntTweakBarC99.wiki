@@ -46,8 +46,8 @@ Applicable to atoms, groups and struct variables alike.
 | `group` | group name | Puts the variable inside a (possibly new) group |
 | `visible` | bool | Show or hide the row |
 | `readonly` | bool | Prevent editing; the value is still displayed |
-| `order` | `ogl` \| `dx` | Legacy alias of `colororder` on colour variables (`ogl` = `rgba`, `dx` = `argb`); rejected on any other variable |
-| `full_width` | bool | Widget spans the label **and** value columns, with no separate label; a button shows its caption centred on it |
+| `order` | `ogl` \| `dx` | Legacy alias of `colororder` on color variables (`ogl` = `rgba`, `dx` = `argb`); rejected on any other variable |
+| `full_width` | bool | Widget spans the label **and** value columns, with no separate label; a button shows its caption centered on it |
 | `align_right` | bool | Right-align the label within the label column |
 | `align_left` | bool | Left-align the label (the default) |
 | `valuealign` | `default` \| `left` \| `center` \| `right` | Position of the value's text in the value column. `default`: `center` for enum lists, `left` for everything else |
@@ -71,9 +71,9 @@ align_right   ..e that will not fit
 `valuealign` does for the value column what `align_right` does for labels. A value that does not
 fit is always clipped on the right with a trailing ellipsis, whatever its alignment, so only values
 that fit move. An enum list's drop-down entries follow the list's own `valuealign`, so by default
-they are centred too. Values that are not one line of text (buttons, custom types, multiline text)
+they are centered too. Values that are not one line of text (buttons, custom types, multiline text)
 ignore it; buttons have their own bar parameter, `buttonalign`. While a row is hovered, its
-`+`/`-`, `[o]` or list buttons take room on the right, and centred or right-aligned text moves
+`+`/`-`, `[o]` or list buttons take room on the right, and centered or right-aligned text moves
 left to make space.
 
 The bar parameters `labelalign` and `valuealign` set the same values on every variable already in
@@ -111,7 +111,7 @@ For `TW_TYPE_CHAR`, the signed/unsigned integer types, `TW_TYPE_FLOAT` and `TW_T
 
 ![Numeric parameters](images/params-min-max-step.png)
 
-`min` and `max` bound the value, which is shown in another colour at a bound; the row stays a
+`min` and `max` bound the value, which is shown in another color at a bound; the row stays a
 value field with `-`/`+` buttons and the RotoSlider either way. `step` also governs how fast
 dragging changes the value.
 
@@ -205,7 +205,7 @@ TwDefine(" Settings/Scene opened=true ");
 Two further group parameters, `typeid` and `valptr`, exist for internal struct bookkeeping and are
 not intended for application use.
 
-## Colour variables
+## Color variables
 
 For `TW_TYPE_COLOR32`, `TW_TYPE_COLOR3F` and `TW_TYPE_COLOR4F`.
 
@@ -219,7 +219,7 @@ For `TW_TYPE_COLOR32`, `TW_TYPE_COLOR3F` and `TW_TYPE_COLOR4F`.
 TwAddVarRW(bar, "Tint", TW_TYPE_COLOR4F, tint, " colormode=hls coloralpha=true ");
 ```
 
-## Colour picker variables
+## Color picker variables
 
 For `TW_TYPE_COLORPICKER`.
 
@@ -244,7 +244,7 @@ For `TW_TYPE_QUAT4F`, `TW_TYPE_QUAT4D`, `TW_TYPE_DIR3F` and `TW_TYPE_DIR3D`.
 | `axisz` | same | Widget Z axis mapping |
 | `showval` | bool | Show the numeric components next to the widget |
 | `arrow` | `x y z` | Direction of the arrow drawn inside a rotation widget |
-| `arrowcolor` | `r g b` | Colour of that arrow |
+| `arrowcolor` | `r g b` | Color of that arrow |
 
 Use the axis parameters to match the widget to your coordinate convention — for example a
 Z-up, right-handed world:
@@ -262,7 +262,7 @@ how the mouse works with it.
 |---|---|---|
 | `lines` | integer ≥ 8 | Height of the widget in rows, the header row and the row of x buttons included (default 8) |
 | `xrange`, `yrange` | `lo hi` (lo < hi) \| `auto` | Limits for that axis's autoscale, which then fits the data within them; `auto` removes the limits. Either value also returns the axis to autoscale. Reading the parameter gives the range shown now |
-| `plotcolor` | `r g b` \| `a r g b` (0–255) | Colour of the line and the cursor dot; by default the bar's value text colour |
+| `plotcolor` | `r g b` \| `a r g b` (0–255) | Color of the line and the cursor dot; by default the bar's value text color |
 
 ```c
 TwAddVarRO(bar, "Orbit", TW_TYPE_PLOTXY, &orbit, " lines=12 yrange='-10 10' plotcolor='120 200 255' ");
@@ -282,9 +282,9 @@ type; `lines` also applies to strings (above).
 | `arrow` | quaternion | `x y z` |
 | `arrowcolor` | quaternion | `r g b` |
 | `axisx`, `axisy`, `axisz` | quaternion, direction | `[+-]x\|y\|z` |
-| `coloralpha` | colour, colour picker | bool |
-| `colormode` | colour | `rgb` \| `hls` |
-| `colororder` | colour | `rgba` \| `argb` |
+| `coloralpha` | color, color picker | bool |
+| `colormode` | color | `rgb` \| `hls` |
+| `colororder` | color | `rgba` \| `argb` |
 | `enum` | integer | `'0 {A}, 1 {B}'` |
 | `false` | bool | text |
 | `full_width` | all | bool |
@@ -299,7 +299,7 @@ type; `lines` also applies to strings (above).
 | `max` | numeric | number |
 | `min` | numeric | number |
 | `opened` | group | bool |
-| `order` | colour | `ogl` \| `dx` (legacy alias of `colororder`) |
+| `order` | color | `ogl` \| `dx` (legacy alias of `colororder`) |
 | `plotcolor` | XY plot | `r g b` \| `a r g b` |
 | `precision` | float, double | `-1` … `12` |
 | `readonly` | all | bool |
@@ -327,10 +327,10 @@ removed; using one is now a parse error ("Unknown attribute").
 | `val` | integer | `enum` |
 | `open` | group | `opened=true` |
 | `close` | group | `opened=false` |
-| `alpha` | colour | `coloralpha=true` |
-| `noalpha` | colour | `coloralpha=false` |
-| `hls` | colour | `colormode=hls` |
-| `rgb` | colour | `colormode=rgb` |
+| `alpha` | color | `coloralpha=true` |
+| `noalpha` | color | `coloralpha=false` |
+| `hls` | color | `colormode=hls` |
+| `rgb` | color | `colormode=rgb` |
 
 `order=ogl` / `order=dx` was kept — see the index above. The bar-scope removals are listed in
 [[Bar-Parameters-Reference]].

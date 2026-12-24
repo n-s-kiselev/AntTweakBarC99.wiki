@@ -58,7 +58,7 @@ Examples of locals renamed by that pass, which you will meet while reading `src/
 scratch buffers to `help_wrap_cache`, `full_width_wrap_cache`, `value_wrap_cache`,
 `edit_wrap_cache`, `full_width_value_string` and `summary_scratch`.
 
-## The C++ → C99 translation catalogue
+## The C++ → C99 translation catalog
 
 Every pattern below is a real, load-bearing idiom in this codebase. The headers themselves carry
 comments explaining each decision; this is the consolidated map.
@@ -89,7 +89,7 @@ There is no automatic construction, so every type spells it out. Two shapes coex
 
 | Shape | Meaning | Examples |
 |---|---|---|
-| `_Init` / `_Free` | initialise or release an object **in place** (caller owns the storage) | `CTwVarAtom_Init()`, `CEditInPlace_Init()`, `CRotoSlider_Init()`, `TwTexFont_Init()` |
+| `_Init` / `_Free` | initialize or release an object **in place** (caller owns the storage) | `CTwVarAtom_Init()`, `CEditInPlace_Init()`, `CRotoSlider_Init()`, `TwTexFont_Init()` |
 | `_New` / `_Create` / `_Destroy` | allocate and free — the replacement for `new` / `delete` | `CTwVarAtom_New()`, `CTwVarGroup_New()`, `CTwBar_Create()`, `CTwBar_Destroy()`, `CTwMgr_Create()` |
 
 Because C has no base-subobject construction, a derived type's init calls the base's explicitly —
@@ -124,7 +124,7 @@ bool CTwVar_IsReadOnly(const CTwVar *_Var);
 Call sites that already know the concrete type keep calling `CTwVarAtom_*` / `CTwVarGroup_*`
 directly — the dispatcher is only for the "unknown kind" case.
 
-Shared base behaviour that C++ inherited became explicit `…CommonAttrib` fallbacks:
+Shared base behavior that C++ inherited became explicit `…CommonAttrib` fallbacks:
 `CTwVar_HasCommonAttrib()`, `CTwVar_SetCommonAttrib()`, `CTwVar_GetCommonAttrib()`, called by each
 concrete type's own attribute handler. ("Common" states that these own the properties shared by
 atoms and groups; they were originally named `…AttribBase`.)
@@ -225,8 +225,8 @@ They are then collected in the `CTwVal` union carried by every atom.
 ### 10. Function overloads → one general form, or a suffixed name
 
 C has no overloading. Where two C++ overloads differed only in convenience, the general one was kept
-and callers adapted — `DrawLine()` keeps only the two-endpoint-colour form, `DrawRect()` only the
-four-corner form, and callers pass the same colour repeatedly.
+and callers adapted — `DrawLine()` keeps only the two-endpoint-color form, `DrawRect()` only the
+four-corner form, and callers pass the same color repeatedly.
 
 ### 11. Nested member types → file scope
 
