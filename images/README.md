@@ -62,7 +62,7 @@ Reference material already in the source repository that you may want to crop or
 
 | File | Size | Intended content |
 |---|---|---|
-| `bar-anatomy.png` | 960×360 | Annotated bar: title bar, fold/iconify buttons, label column, value column, scrollbar, resize grip |
+| `bar-anatomy.png` | 1340×560 | Annotated bar: title bar, `F`/`U` buttons, iconify button, label and value columns, hovered row with its −/+/RotoSlider buttons, open and folded groups, separator, scrollbar, resize corners, shortcut-key line (real capture, labels drawn in Inkscape) |
 | `bar-position-size.png` | 660×440 | A bar in a small window, annotated with the `position` offsets and the `size` dimensions (real capture) |
 | `bar-colors-alpha.png` | 1192×205 | Three bars over colored stripes: the default color at the default `alpha=64`, `color` with `alpha=200`, a pale color with `text=dark` (real capture) |
 | `bar-iconified.png` | 520×320 | A normal bar and an iconified one: its icon at the bottom left, hovered to show its title, above the help bar icon (real capture) |
