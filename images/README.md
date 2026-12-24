@@ -1,6 +1,6 @@
 # Wiki figures
 
-Every file in this directory except `widget-plotxy.png` is currently a **blank placeholder** (a grey panel with a diagonal
+Files marked *(real capture)* below are screenshots of the library; every other file is still a **blank placeholder** (a grey panel with a diagonal
 cross). Replace each one with a real screenshot or drawing, keeping the **same filename** — the wiki
 pages reference these names directly, so no page edits are needed after substitution.
 
@@ -17,53 +17,54 @@ Reference material already in the source repository that you may want to crop or
 
 | File | Size | Intended content |
 |---|---|---|
-| `home-hero.png` | 960×540 | One attractive full-window shot of an example (e.g. `Advanced_c99_glfw`) with several bars open — the page's lead image |
-| `home-feature-rotoslider.png` | 960×360 | The reworked RotoSlider mid-drag, showing the contrast rings and comet-tail arc |
-| `home-feature-alignment.png` | 960×360 | A bar demonstrating `align_right` and `full_width` next to default left-aligned rows |
+| `home-hero.png` | 1648×1312 | The `Advanced_c99_glfw` window: Main (RotoSlider active, a full-width button and text), Lights, Graph (XY plot and colour picker) and the help bar, over the 3D scene (real capture) |
+| `home-feature-rotoslider.png` | 682×702 | The reworked RotoSlider mid-drag on the Green value of `Advanced_c99_glfw`: ring, bound ticks, arc and handle (real capture) |
+| `home-feature-alignment.png` | 560×360 | A bar with default left-aligned rows (Width, Height), `align_right` rows (Red, Green, Blue) and `full_width` widgets (a button and a multiline text field) (real capture) |
 
 ## Getting-Started
 
 | File | Size | Intended content |
 |---|---|---|
-| `getting-started-first-bar.png` | 960×540 | The result of the page's ~20-line first-bar program: a small window with one bar |
+| `getting-started-first-bar.png` | 1280×1024 | The window of the page's first-bar program, compiled from the page as is: one `Settings` bar over the `Background` colour (real capture) |
 
 ## Widget-Gallery-and-RotoSlider
 
 | File | Size | Intended content |
 |---|---|---|
-| `widget-bool-checkbox.png` | 640×240 | A `TW_TYPE_BOOL32` row showing the checkbox in both states |
-| `widget-numeric-slider.png` | 640×240 | A float row with its slider, `-`/`+` buttons and the value field |
-| `widget-color-picker.png` | 640×240 | A `TW_TYPE_COLOR3F`/`COLOR32` row with the colour picker expanded |
-| `widget-quaternion-ball.png` | 640×240 | A `TW_TYPE_QUAT4F` row with the rotation ball widget open |
-| `widget-direction-arrow.png` | 640×240 | A `TW_TYPE_DIR3F` row with the direction arrow widget open |
-| `widget-enum-popup.png` | 640×240 | An enum row with its selection popup list open |
-| `widget-button-separator.png` | 640×240 | A button row and a separator row together |
-| `widget-string-editinplace.png` | 640×240 | A `TW_TYPE_CDSTRING` row during edit-in-place, caret visible |
-| `widget-multiline-text.png` | 640×240 | A multiline text widget (`lines=N`) with its scrollbar |
-| `widget-plotxy.png` | 560×430 | A `TW_TYPE_PLOTXY` widget showing a Lissajous figure (a real capture of `Advanced_c99_glfw`, not a placeholder) |
-| `widget-group-nesting.png` | 640×240 | Two levels of nested groups, one open and one folded, showing indentation |
-| `widget-struct-summary.png` | 640×240 | A struct group folded, showing its summary string, and expanded below |
-| `widget-help-bar.png` | 640×240 | The help bar showing wrapped help text for a hovered variable |
-| `rotoslider-anatomy.png` | 960×360 | Annotated drawing of the RotoSlider: centre, rings, comet tail, sweep arc, hidden cursor |
-| `rotoslider-interaction.png` | 960×360 | Sequence strip: press → drag past 180° → release, showing arc direction tracking |
+| `widget-bool-checkbox.png` | 480×157 | A `TW_TYPE_BOOL32` row showing the checkbox in both states (real capture) |
+| `widget-numeric-slider.png` | 640×186 | Numeric rows: the value field, and the `-`/`+` and RotoSlider buttons of the hovered row (real capture) |
+| `widget-color-picker.png` | 520×302 | A `TW_TYPE_COLOR3F`/`COLOR32` row with the colour picker expanded (real capture) |
+| `widget-quaternion-ball.png` | 520×331 | A `TW_TYPE_QUAT4F` row with the rotation ball widget open (real capture) |
+| `widget-direction-arrow.png` | 520×302 | A `TW_TYPE_DIR3F` row with the direction arrow widget open (real capture) |
+| `widget-enum-popup.png` | 520×192 | An enum row with its selection popup list open (real capture) |
+| `widget-button-separator.png` | 520×157 | A button row and a separator row together (real capture) |
+| `widget-string-editinplace.png` | 520×140 | A `TW_TYPE_CDSTRING` row during edit-in-place, caret visible (real capture) |
+| `widget-multiline-text.png` | 520×244 | A multiline text widget (`lines=N`) with its scrollbar (real capture) |
+| `widget-plotxy.png` | 514×394 | A `TW_TYPE_PLOTXY` widget showing a Lissajous figure (real capture) |
+| `widget-colorpicker.png` | 514×636 | Two `TW_TYPE_COLORPICKER` widgets, without and with alpha (real capture) |
+| `widget-group-nesting.png` | 520×273 | Two levels of nested groups, one open and one folded, showing indentation (real capture) |
+| `widget-struct-summary.png` | 520×215 | A struct group folded, showing its summary string, and expanded below (real capture) |
+| `widget-help-bar.png` | 1168×400 | A bar and the help bar listing its `help` texts and shortcuts (real capture) |
+| `rotoslider-anatomy.png` | 572×592 | The RotoSlider mid-drag on "Light booster" in `Shapes_glfw`: ring, bound ticks, arc, line and handle; an annotated drawing may replace it (real capture) |
+| `rotoslider-interaction.png` | 2270×465 | Three frames of one drag on the Green value: the start (0.45), turned towards max (0.79, violet arc), then back below the start (0.33, yellow arc) (real capture) |
 
 ## Variable-Parameters-Reference
 
 | File | Size | Intended content |
 |---|---|---|
-| `params-label-alignment.png` | 640×240 | Same bar twice: default left-aligned vs `align_right=true`, including an over-long label showing the ellipsis flipping side |
-| `params-full-width.png` | 640×240 | A `full_width=true` row spanning label+value width vs a normal two-column row |
-| `params-min-max-step.png` | 640×240 | A numeric row annotated with the effect of `min`, `max`, `step`, `precision` |
-| `params-multiline-lines.png` | 640×240 | The same string variable with `lines=1` and `lines=5` |
+| `params-label-alignment.png` | 1032×157 | Two identical bars, default left-aligned labels vs `align_right=true`; the over-long label keeps its start vs its end (real capture) |
+| `params-full-width.png` | 1032×215 | The same multiline `Notes` (`lines=4`) in two columns vs with `full_width=true`, next to an `align_right` row (real capture) |
+| `params-min-max-step.png` | 540×215 | Numeric rows: `Zoom` hovered with its `-`/`+`/RotoSlider buttons, a `hexa` integer, values at min and at max in their colours, a read-only value (real capture) |
+| `params-multiline-lines.png` | 600×244 | The same string as a single-line field and with `lines=5` (real capture) |
 
 ## Bar-Parameters-Reference
 
 | File | Size | Intended content |
 |---|---|---|
 | `bar-anatomy.png` | 960×360 | Annotated bar: title bar, fold/iconify buttons, label column, value column, scrollbar, resize grip |
-| `bar-position-size.png` | 640×240 | Effect of `position` and `size` on a bar |
-| `bar-colors-alpha.png` | 640×240 | The same bar with different `color`/`alpha`/`text` settings |
-| `bar-iconified.png` | 640×240 | A bar in normal and iconified state |
+| `bar-position-size.png` | 660×440 | A bar in a small window, annotated with the `position` offsets and the `size` dimensions (real capture) |
+| `bar-colors-alpha.png` | 1192×205 | Three bars over coloured stripes: the default colour at the default `alpha=64`, `color` with `alpha=200`, a pale colour with `text=dark` (real capture) |
+| `bar-iconified.png` | 520×320 | A normal bar and an iconified one: its icon at the bottom left, hovered to show its title, above the help bar icon (real capture) |
 
 ## Widgets-and-Layout (internals)
 
@@ -82,5 +83,5 @@ Reference material already in the source repository that you may want to crop or
 
 | File | Size | Intended content |
 |---|---|---|
-| `integration-glfw3-result.png` | 960×540 | The finished minimal GLFW3 integration app from the guide |
-| `integration-sdl3-result.png` | 960×540 | The finished minimal SDL3 integration app from the guide |
+| `integration-glfw3-result.png` | 1280×1024 | The `Triangle_glfw` example window, the smallest complete GLFW3 integration (real capture) |
+| `integration-sdl3-result.png` | 1280×1024 | The `Triangle_sdl` example window, the smallest complete SDL3 integration (real capture) |
