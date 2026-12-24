@@ -1,8 +1,8 @@
 # Widgets and Layout
 
 **Purpose:** how a bar's variable tree becomes rows, columns and pixels — the flattening pass, the
-column geometry, label and value fitting, the three layout parameters (`full_width`, `align_right`,
-`align_left`), multiline text, scrolling, and popups.
+column geometry, label and value fitting, the layout parameters (`full_width`, `align_right`,
+`align_left`, `valuealign`), multiline text, scrolling, and popups.
 
 **Source covered:** `src/TwBar.c` (`CTwBar_Update`, `CTwBar_BrowseHierarchy`,
 `CTwBar_ComputeLabelsWidth`, `CTwBar_ComputeValuesWidth`, `CTwBar_RowWidgetX0`,
@@ -174,15 +174,21 @@ the value column (`m_VarX1`); a `full_width` row's widget starts at the **label*
 still indented by its nesting level. Every widget kind goes through it, so the parameter widens
 buttons, separators, multiline text and custom widgets uniformly.
 
-## The three layout parameters
+## The layout parameters
 
 | Parameter | Stored in | Effect |
 |---|---|---|
 | `full_width` | `CTwVar.m_FullWidth` | Widget spans label + value width; the row draws no separate label (a button centers its caption on its rect), and the atom is excluded from value-column fitting |
 | `align_right` | `CTwVar.m_AlignRight = true` | Label is right-aligned inside the label column; over-long labels keep their **end** and get a leading ellipsis |
 | `align_left` | `CTwVar.m_AlignRight = false` | The default; over-long labels keep their **start** and get a trailing ellipsis |
+| `valuealign` | `CTwVar.m_ValueAlign`, an `ETwTextAlign` (`TW_ALIGN_AUTO` until set) | Places a value's text left, centered or right in the value column. Unset, an enum list is centered and everything else is left-aligned (`CTwVar_ValueAlign()`). A value clipped with `..` already fills the column and does not move |
+
+The bar parameters `labelalign` and `valuealign` copy one setting to every variable already in the
+bar.
 
 ![Label alignment](images/params-label-alignment.png)
+
+![Value alignment](images/params-value-alignment.png)
 
 ### How right alignment is achieved
 
@@ -199,6 +205,11 @@ Truncation is direction-aware, and this is the visible difference between the tw
 align_left   (default)    Very long label name th..
 align_right               ..e that will not fit
 ```
+
+Values are aligned the same way, in the string: `CTwBar_ListValues()` prepends the padding computed
+by `TwAppendAlignPadding()` to a value that fits, so the value column keeps its single `DrawText()`
+call. Buttons, custom types and multiline text are not drawn as one line of text and keep their
+place.
 
 The left-aligned path scans forward and appends dots; the right-aligned path is its mirror image —
 it scans backward from the end of the label, keeps the trailing characters that fit alongside the

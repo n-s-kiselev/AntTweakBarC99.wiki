@@ -85,6 +85,8 @@ valuealign=center   |     0.50     |
 valuealign=right    |          0.50|
 ```
 
+![Value alignment](images/params-value-alignment.png)
+
 ![full_width](images/params-full-width.png)
 
 `full_width` gives the whole label+value width to the widget itself. It suits buttons, separators

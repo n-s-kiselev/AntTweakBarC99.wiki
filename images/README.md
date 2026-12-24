@@ -53,6 +53,7 @@ Reference material already in the source repository that you may want to crop or
 | File | Size | Intended content |
 |---|---|---|
 | `params-label-alignment.png` | 1032×157 | Two identical bars, default left-aligned labels vs `align_right=true`; the over-long label keeps its start vs its end (real capture) |
+| `params-value-alignment.png` | 1384×215 | Three identical bars with `valuealign=left`, `center` and `right`: a float, an integer, a string, an enum and a checkbox (real capture) |
 | `params-full-width.png` | 1032×215 | The same multiline `Notes` (`lines=4`) in two columns vs with `full_width=true`, next to an `align_right` row (real capture) |
 | `params-min-max-step.png` | 540×215 | Numeric rows: `Zoom` hovered with its `-`/`+`/RotoSlider buttons, a `hexa` integer, values at min and at max in their colors, a read-only value (real capture) |
 | `params-multiline-lines.png` | 600×244 | The same string as a single-line field and with `lines=5` (real capture) |
