@@ -46,7 +46,7 @@ TwDefine(" Settings color='40 60 90' alpha=200 text=light ");
 | `valueswidth` | pixels, or `fit` | Width of the value column; `fit` auto-sizes it to the content |
 | `refresh` | seconds | How often the bar re-reads its variables (e.g. `0.5`) |
 | `resizable` | bool | Allow the user to resize the bar by its corner |
-| `movable` | bool | Allow the user to drag the bar by its title |
+| `movable` | bool | Allow the user to drag the bar by its title with the left button, or by any point inside it with the middle button |
 | `contained` | bool | Keep the bar inside the window bounds |
 | `labelalign` | `left` \| `right` | Sets `align_right` on every variable already in the bar (groups keep their labels on the left). Reads back the last value set; default `left` |
 | `valuealign` | `default` \| `left` \| `center` \| `right` | Sets `valuealign` on every variable already in the bar, struct members and group summaries included; `default` restores each type's default. Reads back the last value set; default `default` |
