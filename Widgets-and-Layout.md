@@ -276,13 +276,12 @@ Popup bars use the alternate geometry branch in `CTwBar_Update()`: `m_VarX0 = 2`
 
 ## The RotoSlider
 
-Dragging a numeric value with the middle button — or on the rotoslider button — starts the
-RotoSlider, a circular fine-adjustment widget. Its state is `CTwBar.m_Roto` (`CRotoSlider`):
+Pressing the left button on a numeric value's label, or on its `[o]` RotoSlider button, starts
+the RotoSlider, a circular fine-adjustment widget. Its state is `CTwBar.m_Roto` (`CRotoSlider`):
 `m_Var`, `m_PreciseValue`, `m_Value0`, `m_ValueAngle0`, `m_Angle0`, `m_AngleDT`, `m_Subdiv`, and the
 `CPoint` positions `m_Origin`/`m_Current`/`m_Previous`.
 
-The entry points are `CTwBar_RotoSliderOnLButtonDown()` / `OnMButtonDown()` / `OnMouseMove()` /
-`OnLButtonUp()` / `OnMButtonUp()`, with `CTwBar_DrawRotoSlider()` doing the rendering and
+The entry points are `CTwBar_RotoSliderOnLButtonDown()` / `OnMouseMove()` / `OnLButtonUp()`, with `CTwBar_DrawRotoSlider()` doing the rendering and
 `CTwBar_GetRotoSliderValue()` / `SetRotoSliderValue()` / `GetRotoSliderSteppedValue()` converting
 between angle and value. While it is active the cursor is hidden via `TW_CURSOR_HIDDEN`.
 

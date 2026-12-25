@@ -281,8 +281,6 @@ not something you add — every numeric variable has one.
 > the max bound. Moving the mouse far from the circle allows precise increase or decrease, while
 > moving near the circle allows fast increase or decrease.
 
-The middle mouse button starts it directly on a value.
-
 ![RotoSlider interaction](images/rotoslider-interaction.png)
 
 **Distance controls sensitivity**, which is the key idea: near the circle one turn covers a lot of
