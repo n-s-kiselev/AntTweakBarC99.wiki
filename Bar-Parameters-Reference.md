@@ -160,9 +160,9 @@ Besides the window's edges, a bar snaps to the other visible, expanded bars of t
   `snapdistance`; otherwise it just sits flush against it.
 
 The bars touch with no gap. Snapping is a magnet only: once released, every bar moves on its own
-again. While `snapdistance` is above 0, every movable bar shows a **U**
-button next to the **F** button in its title: a bright U means snapping is on for that bar, a faded
-U that it is off; clicking it toggles the bar's `snap` parameter. The flag only decides whether that
+again. While `snapdistance` is above 0, every movable bar shows an **S**
+button next to the **F** button in its title: a bright S means snapping is on for that bar, a faded
+S that it is off; clicking it toggles the bar's `snap` parameter. The flag only decides whether that
 bar snaps when it is moved or resized; other bars snap to it either way.
 
 ## Complete bar parameter index
